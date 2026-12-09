@@ -546,6 +546,14 @@
         .painel tbody tr:nth-child(even) td {
             background-color: #18212b;
         }
+        /* Contorno fino e parado em todas as células, para separar as licitações dos próximos
+           dias. É bem mais apagado que a borda das licitações de hoje, que continua em destaque. */
+        .painel tbody td {
+            border: 1px solid rgba(140, 170, 200, 0.22);
+        }
+        .painel tbody td.hoje {
+            border-color: var(--cor-hoje-borda);
+        }
         .hoje {
             background-color: var(--cor-hoje-fundo) !important;
             border: 1px solid var(--cor-hoje-borda);
