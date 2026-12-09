@@ -4,7 +4,7 @@ Coletor do Painel de Licitações EMSERH.
 Lê as licitações direto da API pública do portal da EMSERH
 (https://dash.emserh.ma.gov.br/items/licitacao), descobre o agente de licitação
 pela assinatura do Aviso de Licitação (PDF de 1 página) e grava
-dados/licitacoes.json no mesmo formato que a planilha antiga entregava ao painel:
+dados/licitacoes.json no formato que o painel lê:
 LICITACAO, DATA, HORA, AGENTE, STATUS, OBJETO.
 
 Roda sozinho no GitHub Actions 21 vezes por dia (horário de Brasília):

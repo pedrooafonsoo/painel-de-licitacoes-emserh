@@ -1168,7 +1168,7 @@
         }
         return '';
     }
-    // Converte qualquer objeto de linha do OpenSheet em array [LE/LP, DATA, HORA, AGENTE, STATUS, OBJETO]
+    // Converte cada licitação do arquivo de dados em array [LE/LP, DATA, HORA, AGENTE, STATUS, OBJETO]
     function toRow(o) {
         let rawRow;
         if (Array.isArray(o)) {
@@ -1625,7 +1625,7 @@
             }
             console.warn("Entrando no modo offline devido a erro:", err);
             if (!cachedData) {
-                 erro.textContent = '⚠️ ' + err.message;
+                 erro.textContent = '⚠️ Não foi possível buscar os dados agora. O painel tenta de novo sozinho em instantes.';
             }
             
             atualizarStatusRede();
@@ -1778,7 +1778,7 @@
             noDataCell.style.padding = '20px';
             noDataRow.appendChild(noDataCell);
             painelCorpo.appendChild(noDataRow);
-            infoPagina.textContent = `Página 0 de 0 — Total: 0 licitações`;
+            infoPagina.textContent = `Página 0 de 0 · Total: 0 licitações`;
             tituloPaginaDinamico.textContent = '';
             tituloPaginaDinamico.style.display = 'none';
             return;
@@ -1850,7 +1850,7 @@
             });
             painelCorpo.appendChild(tr);
         });
-        infoPagina.textContent = `Página ${paginaAtual + 1} de ${dadosPaginados.length} — Total: ${dadosPaginados.flat().length} licitações`;
+        infoPagina.textContent = `Página ${paginaAtual + 1} de ${dadosPaginados.length} · Total: ${dadosPaginados.flat().length} licitações`;
         if (!rotacaoEmAndamento && rotacaoAtiva) {
             clearTimeout(intervaloPagina);
             let duracaoAtual;
@@ -1952,7 +1952,7 @@
             }
             const keysToDismissOnInteraction = JSON.stringify(allLPConflictKeys);
             
-            // Mitigação contra Falha de Segurança DOM XSS (injeção de Scripts nocivos da planilha)
+            // Mitigação contra Falha de Segurança DOM XSS (texto vindo do portal nunca vira HTML)
             alertaLPDiv.innerHTML = '';
             const msgSpan = document.createElement('span');
             msgSpan.textContent = messageContent;
@@ -2074,14 +2074,17 @@
         }
         const mensagemAtualizar = document.getElementById('mensagem-atualizar');
         if (mensagemAtualizar) {
-            mensagemAtualizar.textContent = 'Atualizando dados... Isso pode levar até 30 segundos devido a limitações do OpenSheet.';
+            mensagemAtualizar.textContent = 'Buscando os dados mais recentes do portal da EMSERH...';
             mensagemAtualizar.classList.add('visivel');
-            setTimeout(() => {
-                mensagemAtualizar.classList.remove('visivel');
-                mensagemAtualizar.textContent = '';
-            }, 10000);
         }
-        carregarDados();
+        // A mensagem some assim que os dados chegam (ou em no máximo 10 segundos)
+        const esconder = () => {
+            if (!mensagemAtualizar) return;
+            mensagemAtualizar.classList.remove('visivel');
+            mensagemAtualizar.textContent = '';
+        };
+        const limite = setTimeout(esconder, 10000);
+        Promise.resolve(carregarDados()).finally(() => { clearTimeout(limite); setTimeout(esconder, 800); });
     }
     
     // --- INÍCIO: FUNÇÕES DE DOWNLOAD ---
@@ -2298,7 +2301,7 @@
             const id = chave.split('-')[0].toUpperCase();
             const ts = mapaDatas.get(id);
             if (ts === undefined) {
-                // Licitação não existe mais na planilha: pode limpar
+                // Licitação não existe mais nos dados: pode limpar
                 licitacoesNotificadas.delete(chave);
                 removidasN++;
             } else if (ts < limite) {

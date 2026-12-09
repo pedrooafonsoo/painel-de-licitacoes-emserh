@@ -1,5 +1,5 @@
-// sw.js — robusto, v16 (pesquisa de licitações anteriores; dados sempre rede primeiro)
-const CACHE_NAME = 'licitacoes-cache-16';
+// sw.js — robusto, v17 (dados do portal da EMSERH, sempre rede primeiro)
+const CACHE_NAME = 'licitacoes-cache-17';
 
 // URLs resolvidas pelo escopo do SW
 const INDEX_URL = new URL('./index.html', self.registration.scope).href;
@@ -54,9 +54,8 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // 2) Dados (arquivo gerado pelo coletor ou a planilha antiga): sempre rede primeiro
-  const ehDados = url.hostname.includes('opensheet.elk.sh')
-    || url.hostname.includes('raw.githubusercontent.com')
+  // 2) Dados (arquivos gerados pelo coletor): sempre rede primeiro
+  const ehDados = url.hostname.includes('raw.githubusercontent.com')
     || url.pathname.includes('/dados/');
   if (ehDados) {
     const cacheKey = url.origin + url.pathname;
