@@ -26,6 +26,8 @@ from pathlib import Path
 
 from pypdf import PdfReader
 
+from objeto import resumir_objeto
+
 logging.getLogger("pypdf").setLevel(logging.ERROR)
 
 API = "https://dash.emserh.ma.gov.br"
@@ -168,45 +170,6 @@ def descobrir_agente(item, cache):
         if registro.get("agente"):
             return nome_curto(registro["agente"])
     return SEM_AGENTE
-
-
-# Começos repetitivos do objeto ("Contratação de empresa especializada na prestação de
-# serviços médicos em ..."). São tirados um a um, do início, até não sobrar nenhum.
-PREFIXOS = [
-    r"c?ontrata[cç][aã]o( emergencial)?( de| da| do)?",
-    r"empresas?(\(s\))? especializadas?(\(s\))?( no ramo de)?",
-    r"empresas?(\(s\))?",
-    r"registro de pre[cç]os?( para)?",
-    r"presta[cç][aã]o( de| dos)? servi[cç]os? (m[eé]dicos?|de sa[uú]de)( ambulatoria(l|is))?( e| em| de| no| na)?",
-    r"presta[cç][aã]o( de| dos)?",
-    r"servi[cç]os? (m[eé]dicos?|de sa[uú]de)( ambulatoria(l|is))?( e| em| de| no| na)?",
-    r"m[eé]dicos?( em| de)",
-    r"sa[uú]de( ambulatoria(l|is))?( em| de)",
-    r"(na|no|para|em|de|da|do|a)",
-]
-RX_PREFIXOS = [re.compile(r"^" + p + r"[\s,:]+", re.I) for p in PREFIXOS]
-RX_FINALIDADE = re.compile(
-    r",?\s+(?:(?:para|a fim de|visando)\s+)?(?:atender|suprir|as\s+necessidades|uso\s+d|compor)\b", re.I
-)
-
-
-def resumir_objeto(objeto):
-    texto = re.sub(r"\s+", " ", objeto or "").strip()
-    mudou = True
-    while mudou:
-        mudou = False
-        for rx in RX_PREFIXOS:
-            novo = rx.sub("", texto, count=1)
-            if novo != texto and len(novo) > 3:
-                texto, mudou = novo, True
-    texto = RX_FINALIDADE.split(texto, maxsplit=1)[0]
-    texto = texto.strip(" .,;:-")
-    if len(texto) < 4 or re.match(r"(atender|suprir)\b", texto, re.I):
-        # o objeto era só "serviços médicos para atender a UPA X": fica o genérico
-        texto = "Serviços médicos" if re.search(r"m[eé]dic", objeto or "", re.I) else (objeto or "").strip()
-    if len(texto) > 140:
-        texto = texto[:137].rsplit(" ", 1)[0] + "..."
-    return texto.upper()
 
 
 def parecidos(a, b):
