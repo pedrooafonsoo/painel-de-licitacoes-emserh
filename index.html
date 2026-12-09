@@ -46,9 +46,10 @@
         /* LOGO AFONSO TECNOLOGIA - NA INTRO (COM FUSÃO) */
         .intro-logo-afonso {
             position: absolute;
-            bottom: 60px;
+            bottom: 52px;
             left: 25px;
-            width: 122px;
+            /* imagem recortada só na logo; cresce com a tela: 170px no celular, até 330px em tela grande */
+            width: clamp(170px, 19vw, 330px);
             height: auto;
             z-index: 10005;
             opacity: 0;
@@ -956,7 +957,7 @@
         <div class="emserh-desc">Empresa Maranhense de Serviços Hospitalares</div>
     </div>
     
-    <img src="logo-afonso.png" class="intro-logo-afonso" alt="Afonso Tecnologia">
+    <img src="logo-afonso-abertura.png" class="intro-logo-afonso" alt="Afonso Tecnologia">
     
 </div>
 <div class="conteudo-principal" id="painelReal">
