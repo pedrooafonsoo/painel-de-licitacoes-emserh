@@ -1,5 +1,5 @@
-// sw.js — robusto, v15 (dados vindos do portal da EMSERH, sempre rede primeiro)
-const CACHE_NAME = 'licitacoes-cache-15';
+// sw.js — robusto, v16 (pesquisa de licitações anteriores; dados sempre rede primeiro)
+const CACHE_NAME = 'licitacoes-cache-16';
 
 // URLs resolvidas pelo escopo do SW
 const INDEX_URL = new URL('./index.html', self.registration.scope).href;

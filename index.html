@@ -937,6 +937,7 @@
                     <option value="AGENDADA">Agendada</option>
                     <option value="ADIADA">Adiada</option>
                     <option value="EM RECURSO">Em Recurso</option>
+                    <option value="REABERTURA">Reabertura</option>
                     <option value="REALIZADA">Realizada</option>
                 </select>
             </div>
@@ -957,6 +958,9 @@
                     <button class="download-option" data-scope="all" data-format="excel">📊 Baixar Excel</button>
                     <button class="download-option" data-scope="all" data-format="word">📝 Baixar Word</button>
                 </div>
+            </div>
+            <div class="tooltip-wrapper" data-tooltip="Licitações anteriores e mudanças de data">
+                <button id="btnPesquisar" aria-label="Pesquisar licitações anteriores">🔎 Pesquisar</button>
             </div>
             <button id="btnAtualizar" aria-label="Forçar atualização da tabela">🔄 Atualizar</button>
             <div class="tooltip-wrapper" data-tooltip="Desativar som" id="soundTooltip">
@@ -1027,8 +1031,9 @@
       <p style="margin-bottom: 6px;"><strong>📌 O que você encontrará aqui:</strong></p>
       <ul style="padding-left: 18px; margin-bottom: 10px;">
         <li>Exibição clara do número da licitação, data, hora e agente responsável.</li>
-        <li>Objeto da licitação detalhado, com leitura facilitada.</li>
+        <li>Objeto resumido com o serviço e a unidade de destino.</li>
         <li>Status em destaque por cores: <strong>AGENDADA</strong>, <strong>ADIADA</strong>, <strong>EM RECURSO</strong>, <strong>REALIZADA</strong>, <strong>REABERTURA</strong>.</li>
+        <li>Licitações em <strong>REABERTURA</strong> voltam ao painel no dia e horário da nova sessão, e as que estão <strong>EM RECURSO</strong> aparecem destacadas, tudo de acordo com as notificações oficiais da Comissão.</li>
         <li>Destaque automático para as licitações do dia atual.</li>
         <li>Alerta visual e sonoro quando faltar 10 minutos para o início de alguma licitação.</li>
         <li>Notificação em caso de alteração de <strong>data</strong> ou <strong>horário</strong>.</li>
@@ -1039,9 +1044,12 @@
         <li>Controle manual para pausar ou alternar páginas.</li>
         <li>Botão para atualizar manualmente os dados exibidos.</li>
         <li>Barra de pesquisa para localizar licitações por número ou palavras-chave.</li>
+        <li>Botão <strong>🔎 Pesquisar</strong> com todas as licitações do portal desde 2016 e a linha do tempo de cada uma: datas, horários, adiamentos, remarcações, reaberturas, notificações e recursos, com o motivo e o link para o documento oficial.</li>
+        <li>Registro do que muda no portal entre uma coleta e outra: data, horário, situação, objeto e arquivos novos, trocados ou removidos.</li>
+        <li>Licitações excluídas do portal continuam na pesquisa, marcadas como <strong>EXCLUÍDA</strong> e com a data em que isso foi percebido.</li>
         <li>Possibilidade de executar o Download do painel em formato Word, Excel e PDF</li>
         <li>Filtro por status da licitação.</li>
-        <li>Atualização automática dos dados a cada 35 segundos.</li>
+        <li>Dados obtidos automaticamente do portal oficial da EMSERH, de meia em meia hora, das 8h às 19h.</li>
         <li>Detecção de novas licitações e aviso automático na tela.</li>
         <li>Funciona mesmo em caso de falha momentânea da internet (modo offline por até 24h).</li>
         <li>Compatível com celulares, tablets, notebooks e TVs.</li>
@@ -1060,11 +1068,12 @@
         <li>Nenhum login é necessário.</li>
         <li>Nenhum dado pessoal é coletado.</li>
         <li>Não há anúncios ou rastreadores.</li>
-        <li>O painel é leve, transparente e DEU MUITO TRABALHO CRIAR ISSO AQUI.</li>
+        <li>Informações públicas do portal oficial da EMSERH (emserh.ma.gov.br).</li>
+        <li>O painel é leve, transparente e feito com dedicação.</li>
       </ul>
       <!-- >>> LETRA Z: versão visível para diagnóstico de dispositivos com SW antigo -->
       <p style="margin-top: 12px; font-size: 11px; color: #888; text-align: center;">
-        Versão do painel: <strong id="painelVersao">v2.1</strong>
+        Versão do painel: <strong id="painelVersao">v3.0</strong>
       </p>
 
       <!-- Desenvolvido por -->
@@ -1090,7 +1099,7 @@
 
 <script>
     // =====================================================================
-    // PAINEL DE LICITAÇÕES EMSERH — versão v2.1
+    // PAINEL DE LICITAÇÕES EMSERH, versão v3.0
     // Mudanças desta versão (em relação à anterior, v2.0):
     //  * Fuso horário America/Sao_Paulo explícito em parseDateTime
     //  * HOJE_START_OF_DAY agora é dinâmico (não mais fixo em 2025)
@@ -2463,6 +2472,268 @@
         if (!inSeason) return;
         document.body.classList.add('tema-natal');
     })();
+</script>
+
+<!-- ===================== Pesquisa de licitações anteriores ===================== -->
+<style>
+    #btnPesquisar {
+        background: rgba(30, 75, 115, 0.3); color: var(--cor-texto-principal);
+        padding: 5px 14px; font-size: 14px; border: 1px solid rgba(95, 201, 243, 0.3);
+        border-radius: 999px; cursor: pointer; transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    #btnPesquisar:hover { background: rgba(42, 106, 163, 0.5); border-color: rgba(95, 201, 243, 0.6); }
+    #btnPesquisar:focus { outline: none; border: 2px solid yellow; }
+    #pesq-fundo {
+        position: fixed; inset: 0; background: rgba(2, 10, 20, 0.78); z-index: 10050;
+        display: none; align-items: flex-start; justify-content: center; padding: 3vh 12px;
+    }
+    #pesq-fundo.aberto { display: flex; }
+    #pesq-janela {
+        width: min(1100px, 100%); max-height: 94vh; display: flex; flex-direction: column;
+        background: linear-gradient(180deg, #0a1a28 0%, #121f30 100%); color: #fff;
+        border-radius: 12px; border: 1px solid rgba(30, 75, 115, 0.7);
+        box-shadow: 0 10px 40px rgba(0,0,0,0.7), 0 0 0 1px rgba(100,180,255,0.2);
+        font-family: 'Roboto', sans-serif;
+    }
+    #pesq-topo { padding: 16px 18px 10px; border-bottom: 1px solid rgba(100,180,255,0.15); }
+    #pesq-topo h2 { margin: 0 0 10px; font-family: 'Montserrat', sans-serif; font-size: 19px; color: #00ccff; width: 100%; display: flex; justify-content: space-between; align-items: center; }
+    #pesq-fechar { background: none; border: 1px solid rgba(95,201,243,0.4); color: #fff; border-radius: 999px; padding: 4px 12px; cursor: pointer; font-size: 14px; }
+    #pesq-fechar:hover { background: rgba(42,106,163,0.5); }
+    #pesq-filtros { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    #pesq-texto {
+        flex: 1 1 320px; padding: 9px 12px; font-size: 15px; border-radius: 8px;
+        border: 1px solid rgba(95,201,243,0.45); background: rgba(255,255,255,0.06); color: #fff;
+    }
+    #pesq-texto::placeholder { color: rgba(255,255,255,0.5); }
+    #pesq-filtros select {
+        padding: 8px 10px; border-radius: 8px; border: 1px solid rgba(95,201,243,0.35);
+        background: #0f2234; color: #fff; font-size: 14px;
+    }
+    #pesq-filtros label { font-size: 14px; display: flex; align-items: center; gap: 6px; cursor: pointer; }
+    #pesq-resumo { font-size: 13px; color: rgba(255,255,255,0.65); margin-top: 8px; }
+    #pesq-lista { overflow-y: auto; padding: 8px 18px 18px; }
+    .pesq-item { border-bottom: 1px solid rgba(100,180,255,0.12); }
+    .pesq-linha {
+        display: grid; grid-template-columns: 110px 125px 1fr 140px 105px; gap: 10px; align-items: center;
+        width: 100%; text-align: left; background: none; border: none; color: #fff; padding: 10px 4px;
+        cursor: pointer; font-size: 14px; font-family: inherit;
+    }
+    .pesq-linha:hover, .pesq-item.aberto .pesq-linha { background: rgba(42,106,163,0.18); }
+    .pesq-num { font-weight: 700; font-family: 'Montserrat', sans-serif; }
+    .pesq-obj { line-height: 1.3; }
+    .pesq-ag { font-size: 13px; color: rgba(255,255,255,0.8); }
+    .pesq-st { font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 999px; justify-self: start; background: rgba(255,255,255,0.1); }
+    .pesq-st.AGENDADA { background: #1e6b3a; } .pesq-st.ADIADA { background: #8a5a00; }
+    .pesq-st.REALIZADA { background: #24476b; } .pesq-st.REVOGADA { background: #6b2424; }
+    .pesq-st.REABERTURA { background: #0f6c78; } .pesq-st.EM_RECURSO { background: #7a2f8a; }
+    .pesq-st.EXCLUIDA { background: #4a4a4a; border: 1px dashed #ff8080; }
+    .pesq-alterado { display: inline-block; margin-left: 6px; font-size: 11px; background: #6a3fb0; border-radius: 999px; padding: 1px 7px; font-weight: 700; }
+    .pesq-mudou { display: inline-block; margin-left: 6px; font-size: 11px; background: #b36b00; border-radius: 999px; padding: 1px 7px; font-weight: 700; }
+    .pesq-detalhe { display: none; padding: 6px 12px 16px 24px; font-size: 14px; }
+    .pesq-item.aberto .pesq-detalhe { display: block; }
+    .pesq-detalhe .info { color: rgba(255,255,255,0.7); font-size: 13px; margin-bottom: 8px; }
+    .pesq-tempo { list-style: none; margin: 0; padding: 0 0 0 16px; border-left: 2px solid rgba(95,201,243,0.4); }
+    .pesq-tempo li { color: #fff; text-decoration: none; position: relative; margin: 0 0 10px; padding-left: 10px; line-height: 1.35; }
+    .pesq-tempo li::before { content: ''; position: absolute; left: -23px; top: 5px; width: 10px; height: 10px; border-radius: 50%; background: #5fc9f3; }
+    .pesq-tempo li.ev-adiada::before { background: #e0a000; } .pesq-tempo li.ev-remarcada::before { background: #3fd17a; }
+    .pesq-tempo li.ev-painel::before { background: #b88cff; }
+    .pesq-tempo .quando { color: rgba(255,255,255,0.6); font-size: 12px; display: block; }
+    .pesq-tempo .motivo { color: rgba(255,255,255,0.75); font-size: 13px; display: block; }
+    .pesq-tempo a { color: #7fd8ff; font-size: 12px; }
+    .pesq-vazio { padding: 30px; text-align: center; color: rgba(255,255,255,0.65); }
+    @media (max-width: 760px) {
+        .pesq-linha { grid-template-columns: 1fr auto; }
+        .pesq-obj { grid-column: 1 / -1; } .pesq-ag { display: none; }
+    }
+</style>
+
+<div id="pesq-fundo" role="dialog" aria-modal="true" aria-labelledby="pesq-titulo">
+  <div id="pesq-janela">
+    <div id="pesq-topo">
+      <h2><span id="pesq-titulo">🔎 Pesquisar licitações</span><button id="pesq-fechar" aria-label="Fechar pesquisa">✕ Fechar</button></h2>
+      <div id="pesq-filtros">
+        <input id="pesq-texto" type="search" autocomplete="off"
+               placeholder="Número, objeto, unidade ou agente. Ex.: 094/2026, ortopedia, Pedreiras">
+        <select id="pesq-ano" aria-label="Ano da sessão"><option value="">Todos os anos</option></select>
+        <select id="pesq-mod" aria-label="Modalidade"><option value="">Todas as modalidades</option></select>
+        <select id="pesq-st" aria-label="Situação">
+          <option value="">Qualquer situação</option><option>AGENDADA</option><option>ADIADA</option>
+          <option>REABERTURA</option><option>EM RECURSO</option><option>REALIZADA</option><option>REVOGADA</option><option value="EXCLUÍDA">EXCLUÍDA DO PORTAL</option>
+        </select>
+        <label><input type="checkbox" id="pesq-so-mudou"> Só as que mudaram de data ou horário</label>
+        <label><input type="checkbox" id="pesq-so-alterou"> Só as com arquivos ou dados alterados no portal</label>
+      </div>
+      <div id="pesq-resumo">Carregando o arquivo de licitações...</div>
+    </div>
+    <div id="pesq-lista"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+    const FONTES_ARQUIVO = [
+        'https://raw.githubusercontent.com/pedrooafonsoo/painel-de-licitacoes-emserh/main/dados/arquivo.json',
+        'dados/arquivo.json'
+    ];
+    const NOMES_MOD = { LE: 'Licitação Eletrônica', LP: 'Licitação Presencial', PE: 'Pregão Eletrônico',
+        PP: 'Pregão Presencial', CD: 'Contratação Direta', ARP: 'Ata de Registro de Preços', CC: 'Concorrência', CP: 'Chamamento Público' };
+    const MAX_NA_TELA = 150;
+    let lista = null, carregando = null;
+
+    const $ = id => document.getElementById(id);
+    const semAcento = s => (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const esc = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const iso = d => d ? d.split('/').reverse().join('-') : '';
+
+    // Quantas datas diferentes de sessão essa licitação já teve (avisos + mudanças vistas pelo painel)
+    function trocasDeData(x) {
+        const datas = [];
+        x.e.forEach(e => { if (e[2] && datas[datas.length - 1] !== e[2]) datas.push(e[2]); });
+        x.x.forEach(m => { if (m[1] === 'data' && m[3] && datas[datas.length - 1] !== m[3]) datas.push(m[3]); });
+        const adiou = x.e.some(e => e[1] === 'adiada_ud' || e[1] === 'adiamento');
+        return Math.max(datas.length - 1, 0) + (adiou && datas.length <= 1 ? 1 : 0);
+    }
+
+    async function carregarArquivo() {
+        if (lista) return lista;
+        if (carregando) return carregando;
+        carregando = (async () => {
+            for (const fonte of FONTES_ARQUIVO) {
+                try {
+                    const r = await fetch(fonte + '?t=' + Math.floor(Date.now() / 600000), { cache: 'no-cache' });
+                    if (!r.ok) continue;
+                    const dados = await r.json();
+                    lista = dados.licitacoes.map(x => {
+                        x._busca = semAcento([x.l, x.l.replace(/^\S+\s+0*/, ''), x.o, x.a, x.p, x.m, x.d, x.s].concat(x.e.map(e => e[3])).join(' '));
+                        x._iso = iso(x.d);
+                        x._trocas = trocasDeData(x);
+                        return x;
+                    }).sort((a, b) => (b._iso || '0').localeCompare(a._iso || '0'));
+                    montarFiltros(dados);
+                    return lista;
+                } catch (e) { /* tenta a próxima fonte */ }
+            }
+            carregando = null;
+            throw new Error('sem arquivo');
+        })();
+        return carregando;
+    }
+
+    function montarFiltros(dados) {
+        const anos = [...new Set(lista.map(x => x._iso.slice(0, 4)).filter(Boolean))].sort().reverse();
+        $('pesq-ano').insertAdjacentHTML('beforeend', anos.map(a => `<option>${a}</option>`).join(''));
+        const mods = [...new Set(lista.map(x => x.l.split(' ')[0]).filter(s => NOMES_MOD[s]))];
+        $('pesq-mod').insertAdjacentHTML('beforeend', mods.map(m => `<option value="${m}">${NOMES_MOD[m]}</option>`).join(''));
+        if (dados.avisos_por_ler > 50) {
+            $('pesq-resumo').dataset.aviso = ' (o histórico de avisos ainda está sendo completado)';
+        }
+    }
+
+    function textoEvento(e) {
+        const [assinado, tipo, sessao, motivo, uuid, recurso] = e;
+        const quando = assinado ? `<span class="quando">${esc(assinado)}</span>` : '';
+        const link = uuid ? ` <a href="https://dash.emserh.ma.gov.br/assets/${esc(uuid)}" target="_blank" rel="noopener">ver aviso</a>` : '';
+        const mot = motivo && tipo !== 'notificacao' ? `<span class="motivo">Motivo: ${esc(motivo)}</span>` : '';
+        const s = sessao ? `<strong>${esc(sessao)}</strong>` : '';
+        const frases = {
+            aviso: ['', sessao ? `Aviso publicado: sessão marcada para ${s}` : 'Aviso de licitação publicado'],
+            remarcacao: ['ev-remarcada', sessao ? `Remarcada para ${s}` : 'Aviso de remarcação publicado'],
+            adiamento: ['ev-adiada', sessao ? `Adiada, com nova data em ${s}` : 'Adiada'],
+            adiada_ud: ['ev-adiada', 'Adiada até ulterior deliberação (sem nova data)'],
+            suspensao: ['ev-adiada', 'Suspensa' + (sessao ? `, sessão prevista para ${s}` : '')],
+            reabertura: ['ev-remarcada', sessao ? `Reaberta, sessão em ${s}` : 'Reaberta'],
+            notificacao: [recurso === 'aberto' ? 'ev-adiada' : sessao ? 'ev-remarcada' : '',
+                'Notificação' + (motivo ? `: ${esc(motivo)}` : '') +
+                (sessao ? `<span class="motivo">Nova sessão marcada para ${s}</span>` : '') +
+                ({ aberto: '<span class="motivo">Recurso apresentado por empresa participante</span>',
+                   julgado: '<span class="motivo">Recurso ou impugnação julgado</span>',
+                   encerrado: '<span class="motivo">Prazo de recurso encerrado sem recurso</span>' }[recurso] || '')],
+        };
+        const [classe, frase] = frases[tipo] || frases.aviso;
+        const verPdf = tipo === 'notificacao' ? link.replace('ver aviso', 'ver notificação') : link;
+        return `<li class="${classe}">${quando}${frase}${verPdf}${mot}</li>`;
+    }
+
+    // Mudanças que o coletor percebeu comparando uma coleta com a anterior
+    function textoMudanca(m) {
+        const [quando, tipo, antes, depois, uuid1, uuid2] = m;
+        const pdf = (u, t) => u ? ` <a href="https://dash.emserh.ma.gov.br/assets/${esc(u)}" target="_blank" rel="noopener">${t}</a>` : '';
+        const frases = {
+            data: `Data ou horário mudou no portal: de <strong>${esc(antes)}</strong> para <strong>${esc(depois)}</strong>`,
+            situacao: `Situação mudou no portal: de <strong>${esc(antes)}</strong> para <strong>${esc(depois)}</strong>`,
+            objeto: `Objeto alterado no portal. Antes: ${esc(antes)}. Agora: ${esc(depois)}`,
+            arquivo_novo: `Arquivo incluído no portal: <strong>${esc(depois)}</strong>` + pdf(uuid1, 'abrir'),
+            arquivo_removido: `Arquivo retirado do portal: <strong>${esc(antes)}</strong>` + pdf(uuid1, 'tentar abrir a versão retirada'),
+            arquivo_trocado: `Arquivo substituído no portal por outro com o mesmo nome: <strong>${esc(antes)}</strong>` +
+                pdf(uuid1, 'versão anterior') + pdf(uuid2, 'versão nova'),
+            excluida: `<strong>Licitação excluída do portal.</strong> A data, o horário e o objeto desta linha são os últimos que o portal mostrou antes da exclusão`,
+        };
+        const classe = tipo === 'excluida' || tipo === 'arquivo_removido' ? 'ev-adiada' : 'ev-painel';
+        return `<li class="${classe}"><span class="quando">${esc(quando)} (percebido pelo coletor)</span>${frases[tipo] || esc(tipo)}</li>`;
+    }
+
+    function detalhe(x) {
+        const itens = x.e.map(textoEvento).concat(x.x.map(textoMudanca)).join('');
+        const info = [NOMES_MOD[x.l.split(' ')[0]] || x.m, x.p ? 'Processo ' + x.p : '', x.sp ? 'Situação no portal: ' + x.sp : '']
+            .filter(Boolean).map(esc).join(' · ');
+        return `<div class="info">${info}</div>` +
+            (itens ? `<ul class="pesq-tempo">${itens}</ul>`
+                   : '<div class="info">Nenhum aviso com data encontrado para esta licitação.</div>');
+    }
+
+    function filtrar() {
+        if (!lista) return;
+        const termos = semAcento($('pesq-texto').value).split(/\s+/).filter(Boolean);
+        const ano = $('pesq-ano').value, mod = $('pesq-mod').value, st = $('pesq-st').value;
+        const soMudou = $('pesq-so-mudou').checked;
+        const achadas = lista.filter(x =>
+            (!ano || x._iso.startsWith(ano)) && (!mod || x.l.startsWith(mod + ' ')) && (!st || x.s === st) &&
+            (!soMudou || x._trocas > 0) && (!$('pesq-so-alterou').checked || x.x.length > 0) && termos.every(t => x._busca.includes(t)));
+        const mostrar = achadas.slice(0, MAX_NA_TELA);
+        $('pesq-resumo').textContent = `${achadas.length.toLocaleString('pt-BR')} licitação(ões) encontrada(s)` +
+            (achadas.length > MAX_NA_TELA ? `, mostrando as ${MAX_NA_TELA} mais recentes. Refine a pesquisa para ver outras` : '') +
+            ($('pesq-resumo').dataset.aviso || '') + '.';
+        $('pesq-lista').innerHTML = mostrar.length ? mostrar.map((x, i) => `
+            <div class="pesq-item" data-i="${lista.indexOf(x)}">
+              <button class="pesq-linha" aria-expanded="false">
+                <span class="pesq-num">${esc(x.l)}${x._trocas ? `<span class="pesq-mudou" title="Data ou horário mudou">${x._trocas}× mudou</span>` : ''}${x.x.some(m => m[1] !== 'data') ? '<span class="pesq-alterado" title="Arquivos ou dados alterados no portal">alterada</span>' : ''}</span>
+                <span>${esc(x.d || 'sem data')} ${esc(x.h)}</span>
+                <span class="pesq-obj">${esc(x.o)}</span>
+                <span class="pesq-ag">${esc(x.a)}</span>
+                <span class="pesq-st ${esc(semAcento(x.s).toUpperCase().replace(/\s+/g, '_'))}">${esc(x.s || '?')}</span>
+              </button>
+              <div class="pesq-detalhe"></div>
+            </div>`).join('')
+            : '<div class="pesq-vazio">Nenhuma licitação encontrada com esses filtros.</div>';
+    }
+
+    $('pesq-lista').addEventListener('click', ev => {
+        const botao = ev.target.closest('.pesq-linha');
+        if (!botao) return;
+        const item = botao.parentElement;
+        const caixa = item.querySelector('.pesq-detalhe');
+        if (!caixa.innerHTML) caixa.innerHTML = detalhe(lista[+item.dataset.i]);
+        item.classList.toggle('aberto');
+        botao.setAttribute('aria-expanded', item.classList.contains('aberto'));
+    });
+
+    let espera;
+    $('pesq-texto').addEventListener('input', () => { clearTimeout(espera); espera = setTimeout(filtrar, 200); });
+    ['pesq-ano', 'pesq-mod', 'pesq-st', 'pesq-so-mudou', 'pesq-so-alterou'].forEach(id => $(id).addEventListener('change', filtrar));
+
+    function abrir() {
+        $('pesq-fundo').classList.add('aberto');
+        $('pesq-texto').focus();
+        carregarArquivo().then(filtrar).catch(() => {
+            $('pesq-resumo').textContent = 'Não consegui carregar o arquivo de licitações agora. Tente de novo em instantes.';
+        });
+    }
+    function fechar() { $('pesq-fundo').classList.remove('aberto'); }
+    $('btnPesquisar').addEventListener('click', abrir);
+    $('pesq-fechar').addEventListener('click', fechar);
+    $('pesq-fundo').addEventListener('click', ev => { if (ev.target.id === 'pesq-fundo') fechar(); });
+    document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && $('pesq-fundo').classList.contains('aberto')) fechar(); });
+})();
 </script>
 </body>
 </html>
