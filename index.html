@@ -361,6 +361,15 @@
             background: rgba(30, 75, 115, 0.3);
             white-space: nowrap;
         }
+        /* Tela bem larga: título na mesma linha dos botões, um pouco para a esquerda para
+           não ficar atrás do Baixar. Tela média (notebook): não cabe na mesma linha, então
+           o título desce para logo abaixo dos botões. */
+        @media (min-width: 1480px) {
+            #titulo-painel { position: relative; left: -90px; }
+        }
+        @media (min-width: 1000px) and (max-width: 1479px) {
+            #titulo-painel { margin-top: 4px; }
+        }
         #titulo-painel .t-main {
             color: #fff;
         }
@@ -531,6 +540,11 @@
         .lp {
             color: var(--cor-lp);
             font-weight: bold;
+        }
+        /* Linhas alternadas com um tom azulado bem escuro: ajuda a seguir a linha com o olho,
+           sem borda e sem brilho, para não competir com o destaque das licitações de hoje */
+        .painel tbody tr:nth-child(even) td {
+            background-color: #18212b;
         }
         .hoje {
             background-color: var(--cor-hoje-fundo) !important;
@@ -1034,6 +1048,7 @@
         <li>Status em destaque por cores: <strong>AGENDADA</strong>, <strong>ADIADA</strong>, <strong>EM RECURSO</strong>, <strong>REALIZADA</strong>, <strong>REABERTURA</strong>.</li>
         <li>Licitações em <strong>REABERTURA</strong> voltam ao painel no dia e horário da nova sessão, e as que estão <strong>EM RECURSO</strong> aparecem destacadas, tudo de acordo com as notificações oficiais da Comissão.</li>
         <li>Destaque automático para as licitações do dia atual.</li>
+        <li>As primeiras páginas mostram o que vai acontecer, começando pelo dia de hoje. Adiadas, em recurso e realizadas ficam separadas nas últimas páginas.</li>
         <li>Alerta visual e sonoro quando faltar 10 minutos para o início de alguma licitação.</li>
         <li>Notificação em caso de alteração de <strong>data</strong> ou <strong>horário</strong>.</li>
         <li>Detecção automática de <strong>conflitos</strong> (mesma data, hora e objeto ou em caso de LP, mesma data e horário).</li>
@@ -1524,10 +1539,13 @@
         const normalAndFutureTenders = [];
         const postponedTenders = [];
         const realizedTenders = [];
+        const appealTenders = [];   // EM RECURSO: vão para as páginas finais, não disputam a primeira
         dadosFiltrados.forEach(l => {
             const statusL = (l[4] || '').toUpperCase();
             if (statusL.includes('ADIADA')) {
                 postponedTenders.push(l);
+            } else if (statusL.includes('EM RECURSO')) {
+                appealTenders.push(l);
             } else if (statusL.includes('REALIZADA')) {
                 realizedTenders.push(l);
             } else {
@@ -1542,7 +1560,8 @@
             dadosPaginados.push(normalAndFutureTenders.slice(i, i + tamanhoPagina));
             totalPaginasNormais++;
         }
-        const specialTenders = postponedTenders.concat(realizedTenders);
+        appealTenders.sort((a, b) => (parseDateTime(b[1], b[2]) || 0) - (parseDateTime(a[1], a[2]) || 0));
+        const specialTenders = postponedTenders.concat(appealTenders, realizedTenders);
         for (let i = 0; i < specialTenders.length; i += tamanhoPagina) {
             dadosPaginados.push(specialTenders.slice(i, i + tamanhoPagina));
         }
@@ -1672,7 +1691,7 @@
             const dateTimeL = parseDateTime(dataL, horaL);
             if (dateTimeL && (AGORA.getTime() - dateTimeL.getTime()) >= TWO_HOURS_MS && statusL.includes('AGENDADA')) {
                 realizedTenders.push([...l.slice(0, 4), 'REALIZADA', l[5]]);
-            } else if (statusL.includes('ADIADA')) {
+            } else if (statusL.includes('ADIADA') || statusL.includes('EM RECURSO')) {
                 postponedTenders.push(l);
             } else if (statusL.includes('REALIZADA')) {
                 realizedTenders.push(l);
@@ -1784,7 +1803,7 @@
         }
         const hojeString = AGORA.toLocaleDateString('pt-BR');
         if (paginaAtual >= totalPaginasNormais) {
-            tituloPaginaDinamico.innerHTML = '<span style="color: var(--cor-adiada); text-shadow: 0 0 8px rgba(255, 0, 0, 0.35);">ADIADAS</span> <span style="color: white; margin: 0 4px;">|</span> <span style="color: var(--cor-agendada); text-shadow: 0 0 8px rgba(34, 221, 110, 0.3);">REALIZADAS</span>';
+            tituloPaginaDinamico.innerHTML = '<span style="color: var(--cor-adiada); text-shadow: 0 0 8px rgba(255, 0, 0, 0.35);">ADIADAS</span> <span style="color: white; margin: 0 4px;">|</span> <span style="color: #ff9800; text-shadow: 0 0 8px rgba(255, 152, 0, 0.4);">EM RECURSO</span> <span style="color: white; margin: 0 4px;">|</span> <span style="color: var(--cor-agendada); text-shadow: 0 0 8px rgba(34, 221, 110, 0.3);">REALIZADAS</span>';
             tituloPaginaDinamico.style.display = 'block';
         } else {
             tituloPaginaDinamico.textContent = '';
@@ -1879,7 +1898,7 @@
             const objeto = (l[5] || '').trim().toUpperCase();
 
             // Apenas verifica conflitos em licitações ativas (não adiadas ou realizadas)
-            if (status !== 'ADIADA' && status !== 'REALIZADA') {
+            if (status !== 'ADIADA' && status !== 'REALIZADA' && status !== 'EM RECURSO') {
                 // Verificação de conflito geral (mesma data, hora e objeto)
                 const chaveGeral = `${formatarDataBrasileira(dataStr)}|${horaStr.trim()}|${objeto}`;
                 if (mapa.has(chaveGeral)) {
@@ -2120,16 +2139,19 @@
             const normalAndFutureTenders = [];
             const postponedTenders = [];
             const realizedTenders = [];
+            const appealTenders = [];
             dadosFiltrados.forEach(l => {
                 const statusL = (l[4] || '').toUpperCase();
                 if (statusL.includes('ADIADA')) postponedTenders.push(l);
+                else if (statusL.includes('EM RECURSO')) appealTenders.push(l);
                 else if (statusL.includes('REALIZADA')) realizedTenders.push(l);
                 else normalAndFutureTenders.push(l);
             });
+            appealTenders.sort((a, b) => (parseDateTime(b[1], b[2]) || 0) - (parseDateTime(a[1], a[2]) || 0));
             normalAndFutureTenders.sort((a, b) => (parseDateTime(a[1], a[2]) || 0) - (parseDateTime(b[1], b[2]) || 0));
             postponedTenders.sort((a, b) => (parseDateTime(b[1], b[2]) || 0) - (parseDateTime(a[1], a[2]) || 0));
             realizedTenders.sort((a, b) => (parseDateTime(b[1], b[2]) || 0) - (parseDateTime(a[1], a[2]) || 0));
-            return [...normalAndFutureTenders, ...postponedTenders, ...realizedTenders];
+            return [...normalAndFutureTenders, ...postponedTenders, ...appealTenders, ...realizedTenders];
         }
     }
     function gerarExcel(dados, nomeArquivo) {
