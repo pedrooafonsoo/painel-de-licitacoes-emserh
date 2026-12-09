@@ -1,0 +1,24 @@
+{
+  "name": "PAINEL DE LICITAÇÕES - EMSERH",
+  "short_name": "Painel EMSERH",
+  "description": "Painel de exibição pública de licitações da Empresa Maranhense de Serviços Hospitalares.",
+  "lang": "pt-BR",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "orientation": "any",
+  "splash_screen": {
+    "background_color": "#000000",
+    "image": "splash-512x512.png"
+  },
+  "icons": [
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

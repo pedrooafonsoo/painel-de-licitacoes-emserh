@@ -1,0 +1,2468 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8"/>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#000000">
+    <meta name="description" content="Sistema de exibição pública de licitações da Empresa Maranhense de Serviços Hospitalares.">
+    <link rel="apple-touch-icon" href="icon-512.png">
+    <link rel="icon" href="icon-512.png" type="image/png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>Painel de Licitações - EMSERH</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto&amp;family=Montserrat:wght@700&amp;display=swap" rel="stylesheet"/>
+    <style>
+        body {
+            margin: 0;
+            background-color: #000;
+            color: white;
+            font-family: 'Roboto', sans-serif;
+        }
+        .intro-container {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+        
+        /* LOGO AFONSO TECNOLOGIA - NA INTRO (COM FUSÃO) */
+        .intro-logo-afonso {
+            position: absolute;
+            bottom: 60px;
+            left: 25px;
+            width: 122px;
+            height: auto;
+            z-index: 10005;
+            opacity: 0;
+            animation: fadeInLogo 1.5s ease-out forwards;
+            animation-delay: 0.5s;
+            
+            /* FUSÃO COM O FUNDO PRETO */
+            mix-blend-mode: screen; 
+            filter: contrast(1.5) brightness(0.8);
+            -webkit-mask-image: radial-gradient(ellipse at center, black 60%, transparent 100%);
+            mask-image: radial-gradient(ellipse at center, black 60%, transparent 100%);
+        }
+        @keyframes fadeInLogo {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .painel-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+        /* Container do painel para controlar a sobreposição */
+        .painel-container {
+            position: relative;
+            z-index: 2;
+            padding-top: 40px;
+        }
+        
+        /* Faixa de neve estática sobre o cabeçalho */
+        .snow-header-strip {
+            display: none;
+            position: absolute;     /* relativa ao .painel-container (position:relative) */
+            top: 4px;              /* base das nuvens cai ~10px sobre o topo do thead (padding-top: 40px) */
+            left: 0;
+            width: 100%;
+            height: 55px;
+            pointer-events: none;
+            z-index: 10000;
+            background-image: url('./neve.png');
+            background-repeat: repeat-x;
+            background-size: auto 55px;
+        }
+        
+        /* Só exibe a faixa quando o tema de Natal estiver ativo */
+        body.tema-natal .snow-header-strip {
+            display: block;
+        }
+        .linha-divisoria {
+            width: 80%;
+            height: 2px;
+            background-color: #444;
+            opacity: 0;
+            animation: expandirLinha 1.8s ease-out forwards;
+        }
+        .linha-divisoria.topo {
+            animation-delay: 0.3s;
+        }
+        .linha-divisoria.base {
+            animation-delay: 0.3s;
+        }
+        .painel-text {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            font-size: 42px;
+            font-weight: bold;
+            text-shadow: 0 0 12px rgba(255,255,255,0.4), 0 0 24px rgba(255,255,255,0.2);
+        }
+        .painel-text span {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(60px) scale(0.8);
+            animation: surgirLuz 1.2s ease-out forwards;
+        }
+        @keyframes surgirLuz {
+            0% {
+                opacity: 0;
+                transform: translateY(60px) scale(0.8);
+                text-shadow: none;
+            }
+            60% {
+                opacity: 1;
+                transform: translateY(-6px) scale(1.05);
+                text-shadow: 0 0 10px rgba(255,255,255,0.6), 0 0 20px rgba(0, 183, 255, 0.3);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                text-shadow: 0 0 6px rgba(255,255,255,0.3);
+            }
+        }
+        @keyframes expandirLinha {
+            from { opacity: 0; transform: scaleX(0); }
+            to { opacity: 1; transform: scaleX(2); }
+        }
+        .emserh-text {
+            margin-top: 20px;
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            opacity: 0;
+            animation: slideUp 1s ease-out forwards;
+            animation-delay: 2.3s;
+        }
+        .emserh-logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 40px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+        .emserh-logo .texto-verde {
+            color: #7ed957;
+            display: inline-block;
+        }
+        .emserh-logo .texto-verde:last-child {
+            transform: scaleX(1.04);
+        }
+        .emserh-logo .plus {
+            color: #00a3ff;
+            margin-left: -7.5px;
+            font-size: 56.1px;
+            line-height: 1;
+            position: relative;
+            top: 0.1px;
+            display: inline-block;
+            transform: scaleY(1.06) scaleX(1.11);
+        }
+        .emserh-desc {
+            font-size: 14px;
+            color: #5fc9f3;
+            margin-top: 4px;
+        }
+        @keyframes slideUp {
+            from {
+                transform: translateY(60px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        .fade-out {
+            animation: fadeOut 0.6s ease-out forwards;
+        }
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                transform: scale(1.02);
+                filter: blur(4px);
+            }
+        }
+
+        /* === TRANSIÇÃO CORTINA (intro → painel) com imagem === */
+        #curtain-top, #curtain-bottom {
+            position: fixed;
+            left: 0;
+            width: 100vw;
+            height: 50vh;
+            background-size: auto 100vh;
+            background-repeat: no-repeat;
+            background-color: #000;
+            z-index: 10010;
+            pointer-events: none;
+            opacity: 0;
+            will-change: transform, opacity, filter;
+        }
+        #curtain-top {
+            top: -50vh;
+            background-position: center top;
+            /* borda brilhante na junção central */
+            box-shadow: 0 4px 28px rgba(95, 201, 243, 0.55), 0 2px 8px rgba(0,0,0,0.8);
+        }
+        #curtain-bottom {
+            top: 100vh;
+            background-position: center bottom;
+            box-shadow: 0 -4px 28px rgba(95, 201, 243, 0.55), 0 -2px 8px rgba(0,0,0,0.8);
+        }
+        .curtain-active #curtain-top {
+            animation: curtainInTop 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+                       curtainOutTop 0.6s cubic-bezier(0.65, 0, 0.35, 1) forwards 1.1s;
+        }
+        .curtain-active #curtain-bottom {
+            animation: curtainInBottom 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+                       curtainOutBottom 0.6s cubic-bezier(0.65, 0, 0.35, 1) forwards 1.1s;
+        }
+        @keyframes curtainInTop {
+            0%   { top: -50vh; opacity: 0;   transform: scaleX(1.04); filter: blur(6px); }
+            60%  { opacity: 1;                transform: scaleX(1.01); filter: blur(1px); }
+            100% { top: 0;     opacity: 1;   transform: scaleX(1);    filter: blur(0);   }
+        }
+        @keyframes curtainInBottom {
+            0%   { top: 100vh; opacity: 0;   transform: scaleX(1.04); filter: blur(6px); }
+            60%  { opacity: 1;               transform: scaleX(1.01); filter: blur(1px); }
+            100% { top: 50vh;  opacity: 1;   transform: scaleX(1);    filter: blur(0);   }
+        }
+        @keyframes curtainOutTop {
+            0%   { top: 0;     opacity: 1; transform: scaleX(1);    filter: blur(0); }
+            40%  {             opacity: 1; transform: scaleX(1.02); filter: blur(3px); }
+            100% { top: -50vh; opacity: 0; transform: scaleX(1.05); filter: blur(10px); }
+        }
+        @keyframes curtainOutBottom {
+            0%   { top: 50vh;  opacity: 1; transform: scaleX(1);    filter: blur(0); }
+            40%  {             opacity: 1; transform: scaleX(1.02); filter: blur(3px); }
+            100% { top: 100vh; opacity: 0; transform: scaleX(1.05); filter: blur(10px); }
+        }
+        :root {
+            --cor-fundo-principal: #111;
+            --cor-fundo-secundario: #222;
+            /* Azul um pouco mais saturado/profundo que o #1e4059 original, mantendo o mesmo tom */
+            --cor-fundo-cabecalho: #1e4b73;
+            --cor-fundo-cabecalho-claro: #2a6aa3;   /* usado em gradientes */
+            --cor-texto-principal: #fff;
+            --cor-adiada: red;
+            --cor-em-recurso-fundo: #e6b800;
+            --cor-em-recurso-texto: #000;
+            --cor-agendada: #00ff00;
+            --cor-le: #66ccff;
+            --cor-lp: #e0e0e0;
+            --cor-hoje-fundo: #333;
+            --cor-hoje-borda: #888;
+            --cor-erro: #ff5252;
+            --cor-botoes-principal: #1e4b73;
+            --cor-botoes-atualizar: #1e4b73;
+            --cor-info-pagina: #ccc;
+            --cor-alerta-conflito: yellow;
+            --cor-toast-fundo: #1e4b73;
+            --cor-alerta-iminente-fundo: #ff0000;
+            --cor-alerta-iminente-texto: #fff;
+            --cor-proximidade-fundo: rgba(255, 255, 0, 0.2);
+        }
+
+        .conteudo-principal {
+            display: none;
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--cor-fundo-principal);
+            color: var(--cor-texto-principal);
+            margin: 0;
+            padding: 0;
+            text-align: center;
+            position: relative;
+            height: 100vh;
+            overflow-y: auto;
+            transition: filter 1s ease;
+            box-sizing: border-box;
+        }
+
+        .rodape-painel-scroll {
+            padding: 10px 20px;
+        }
+
+        #controles-pagina {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        #controles-pagina button, #btnFullscreen {
+            background: rgba(30, 75, 115, 0.3);
+            color: var(--cor-texto-principal);
+            border: 1px solid rgba(95, 201, 243, 0.3);
+            border-radius: 999px;
+            padding: 8px 16px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.2s ease, border-color 0.2s ease, transform 0.1s ease;
+        }
+        #controles-pagina button:hover, #btnFullscreen:hover {
+            background: rgba(42, 106, 163, 0.5);
+            border-color: rgba(95, 201, 243, 0.6);
+        }
+        #controles-pagina button:active, #btnFullscreen:active {
+            transform: translateY(1px);
+        }
+
+        #info-pagina {
+            margin-top: 10px;
+            text-align: center;
+            font-size: 20px;
+            color: var(--cor-info-pagina);
+        }
+        
+        .watermark {
+            position: fixed;
+            bottom: 30px;
+            left: 12px;
+            font-size: 14px;
+            color: #555;
+            z-index: 10001;
+            pointer-events: none;
+        }
+
+        #infoIcon {
+            font-size: 16px;
+        }
+
+        h2 {
+            margin: -32px auto 0;
+            font-size: 32px;
+            text-align: center;
+            width: fit-content;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+        }
+        #titulo-painel {
+            margin: -25px auto 0;
+            text-align: center;
+            width: fit-content;
+            display: block;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            padding: 5px 22px;
+            border: 1px solid rgba(95, 201, 243, 0.3);
+            border-radius: 999px;
+            background: rgba(30, 75, 115, 0.3);
+            white-space: nowrap;
+        }
+        #titulo-painel .t-main {
+            color: #fff;
+        }
+        /* Gorro de Papai Noel na letra P — só aparece no tema natal */
+        .letra-natal-p {
+            position: relative;
+            display: inline-block;
+        }
+        body.tema-natal .letra-natal-p::before {
+            content: '';
+            position: absolute;
+            bottom: 90%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 22px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 30'%3E%3Cpolygon points='14,1 22,22 6,22' fill='%23cc1111'/%3E%3Crect x='4' y='21' width='20' height='6' rx='3' fill='white'/%3E%3Ccircle cx='14' cy='3' r='4' fill='white'/%3E%3C/svg%3E");
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: bottom center;
+            pointer-events: none;
+        }
+        #titulo-painel .t-sep {
+            color: rgba(95, 201, 243, 0.45);
+            margin: 0 6px;
+        }
+        #titulo-painel .t-inst {
+            color: #5fc9f3;
+        }
+        #controles-topo {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 2px 10px;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        #filtros {
+            display: flex;
+            gap: 5px;
+            align-items: center;
+        }
+        #filtros input, #filtros select {
+            padding: 4px 12px;
+            border-radius: 999px;
+            border: 1px solid rgba(95, 201, 243, 0.3);
+            background: rgba(30, 75, 115, 0.3);
+            color: var(--cor-texto-principal);
+            font-size: 13px;
+            width: 130px;
+            text-align: center;
+        }
+        #filtros input { width: 170px; }
+        #filtros select option {
+            background: #0e2a44;
+            color: #fff;
+        }
+        .tooltip-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+        .tooltip-wrapper::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            top: calc(100% + 6px);
+            left: 0;
+            transform: none;
+            background: rgba(14, 42, 68, 0.95);
+            color: #5fc9f3;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 5px 14px;
+            border-radius: 999px;
+            border: 1px solid rgba(95, 201, 243, 0.3);
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+            z-index: 200;
+        }
+        .tooltip-wrapper:hover::after { opacity: 1; }
+        .tooltip-right::after { left: auto; right: 0; }
+        .painel {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 4px;
+            min-width: 1200px;
+        }
+        .painel thead th,
+        .painel tbody td {
+            background-color: var(--cor-fundo-secundario);
+            padding: 5px 10px;
+            font-size: 26px;
+            border-radius: 4px;
+            /* Sombra mais refinada: preta no fundo + brilho azulado sutil nas bordas */
+            box-shadow: 0 2px 8px rgba(0,0,0,0.55), 0 0 1px rgba(100,180,255,0.15);
+            white-space: normal;
+            overflow-wrap: break-word;
+            text-align: center;
+            transition: all 0.5s linear;
+            opacity: 0;
+            transform: translateY(6px);
+            animation: fadeRise 0.45s ease-out forwards;
+        }
+        .painel thead th {
+            font-weight: bold;
+            background: rgba(30, 75, 115, 0.55);
+            border: 1px solid rgba(95, 201, 243, 0.3);
+            color: var(--cor-texto-principal);
+            letter-spacing: 0.5px;
+        }
+        .painel tbody tr:nth-child(1)  td { animation-delay: 0.03s; }
+        .painel tbody tr:nth-child(2)  td { animation-delay: 0.06s; }
+        .painel tbody tr:nth-child(3)  td { animation-delay: 0.09s; }
+        .painel tbody tr:nth-child(4)  td { animation-delay: 0.12s; }
+        .painel tbody tr:nth-child(5)  td { animation-delay: 0.15s; }
+        .painel tbody tr:nth-child(6)  td { animation-delay: 0.18s; }
+        .painel tbody tr:nth-child(7)  td { animation-delay: 0.21s; }
+        .painel tbody tr:nth-child(8)  td { animation-delay: 0.24s; }
+        .painel tbody tr:nth-child(9)  td { animation-delay: 0.27s; }
+        .painel tbody tr:nth-child(10) td { animation-delay: 0.30s; }
+        .painel tbody tr:nth-child(11) td { animation-delay: 0.33s; }
+        .painel tbody tr:nth-child(12) td { animation-delay: 0.36s; }
+        .painel tbody tr:nth-child(13) td { animation-delay: 0.39s; }
+        .painel tbody tr:nth-child(14) td { animation-delay: 0.42s; }
+        .painel tbody tr:nth-child(15) td { animation-delay: 0.45s; }
+        .painel tbody tr:nth-child(16) td { animation-delay: 0.48s; }
+        .painel tbody tr:nth-child(17) td { animation-delay: 0.51s; }
+        @keyframes fadeRise {
+            from { opacity: 0; transform: translateY(6px); }
+            to   { opacity: 1; transform: translateY(0);   }
+        }
+        .proximidade { background-color: var(--cor-proximidade-fundo); border: 2px solid yellow; }
+        .adiada {
+            color: var(--cor-adiada);
+            font-weight: bold;
+            text-shadow: 0 0 8px rgba(255, 0, 0, 0.35);
+        }
+        .reabertura {
+            color: #ffff00;
+            font-weight: bold;
+            text-shadow: 0 0 8px rgba(255, 255, 0, 0.4);
+        }
+        .em-recurso {
+            background-color: var(--cor-em-recurso-fundo);
+            color: #000;
+            font-weight: bold;
+        }
+        .agendada {
+            color: var(--cor-agendada);
+            font-weight: bold;
+            text-shadow: 0 0 8px rgba(34, 221, 110, 0.3);
+        }
+        .realizada {
+            color: var(--cor-agendada);
+            font-weight: bold;
+            text-shadow: 0 0 8px rgba(34, 221, 110, 0.3);
+        }
+        .le {
+            color: var(--cor-le);
+            font-weight: bold;
+            text-shadow: 0 0 6px rgba(102, 204, 255, 0.25);
+        }
+        .lp {
+            color: var(--cor-lp);
+            font-weight: bold;
+        }
+        .hoje {
+            background-color: var(--cor-hoje-fundo) !important;
+            border: 1px solid var(--cor-hoje-borda);
+            /* Pulso azul ciano muito suave - dá "vida" à linha do dia sem irritar */
+            animation: pulsoHoje 3s ease-in-out infinite, fadeRise 0.45s ease-out forwards !important;
+            position: relative;
+            overflow: hidden;
+        }
+        /* Onda de luz varrendo lentamente a linha do dia */
+        .hoje::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -80%;
+            width: 55%;
+            height: 100%;
+            background: linear-gradient(
+                115deg,
+                transparent       0%,
+                rgba(95, 201, 243, 0.07)  30%,
+                rgba(180, 235, 255, 0.18) 50%,
+                rgba(95, 201, 243, 0.07)  70%,
+                transparent       100%
+            );
+            animation: ondaHoje 5s ease-in-out infinite;
+            pointer-events: none;
+            border-radius: inherit;
+        }
+        @keyframes ondaHoje {
+            0%   { left: -80%; opacity: 0; }
+            10%  { opacity: 1; }
+            90%  { opacity: 1; }
+            100% { left: 160%; opacity: 0; }
+        }
+        @keyframes pulsoHoje {
+            0%, 100% { box-shadow: 0 2px 8px rgba(0,0,0,0.55), 0 0 1px rgba(100,180,255,0.15); }
+            50%      { box-shadow: 0 2px 10px rgba(0,0,0,0.55), 0 0 6px rgba(100,180,255,0.35); }
+        }
+        #btnAtualizar, #btnToggleSound, #infoIcon {
+            background: rgba(30, 75, 115, 0.3);
+            color: var(--cor-texto-principal);
+            padding: 5px 14px;
+            font-size: 14px;
+            border: 1px solid rgba(95, 201, 243, 0.3);
+            border-radius: 999px;
+            cursor: pointer;
+            display: inline-block;
+            transition: background 0.2s ease, border-color 0.2s ease, transform 0.1s ease;
+        }
+        #btnAtualizar:hover, #btnToggleSound:hover, #infoIcon:hover {
+            background: rgba(42, 106, 163, 0.5);
+            border-color: rgba(95, 201, 243, 0.6);
+        }
+        #btnAtualizar:active, #btnToggleSound:active, #infoIcon:active {
+            transform: translateY(1px);
+        }
+        #btnAtualizar:focus, #controles-pagina button:focus, #btnFullscreen:focus, #btnToggleSound:focus {
+            outline: none;
+            border: 2px solid yellow;
+        }
+        #erro {
+            color: var(--cor-erro);
+            font-weight: bold;
+            margin: 2px auto;
+            width: fit-content;
+        }
+        #toast {
+            position: fixed;
+            bottom: 30px;
+            right: 20px;
+            background: linear-gradient(180deg, var(--cor-toast-fundo) 0%, var(--cor-fundo-cabecalho-claro) 100%);
+            color: white;
+            padding: 10px 16px;
+            border-radius: 6px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.7), 0 0 0 1px rgba(100,180,255,0.2);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.5s, visibility 0.5s;
+            z-index: 9999;
+            font-size: 24px;
+        }
+        #alerta-iminente {
+            position: fixed;
+            bottom: 25px;
+            left: 20px;
+            background-color: var(--cor-alerta-iminente-fundo);
+            color: var(--cor-alerta-iminente-texto);
+            padding: 10px 20px;
+            border-radius: 6px;
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0.7);
+            font-weight: bold;
+            font-size: 36px;
+            display: none;
+            animation: blink 2s infinite alternate;
+            z-index: 9998;
+        }
+        @keyframes blink { 0% { opacity: 1; } 75% { opacity: 1; } 100% { opacity: 0.5; } }
+        #destaque-hoje {
+            background-color: var(--cor-hoje-fundo);
+            padding: 8px 12px;
+            font-size: 14px;
+            color: #00ccff;
+            font-weight: bold;
+            display: none;
+            margin: 2px auto;
+            width: fit-content;
+        }
+        #relogio {
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 14px;
+            border: 1px solid rgba(95, 201, 243, 0.3);
+            border-radius: 999px;
+            background: rgba(30, 75, 115, 0.3);
+        }
+        /* >>> LETRA U: Ponto que pisca 1x/s. Se travar, quem olha a TV percebe. */
+        #pulso-vivo {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #00ff00;
+            margin-left: 4px;
+            box-shadow: 0 0 4px #00ff00;
+            animation: pulsoVivo 1s infinite;
+        }
+        @keyframes pulsoVivo {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.25; }
+        }
+        #icone-relogio {
+            font-size: 21px;
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+            visibility: visible !important;
+            opacity: 1 !important;
+            color: white !important;
+        }
+        #clock { padding-top: 1px; }
+        #alerta-conflito {
+            color: var(--cor-alerta-conflito);
+            font-weight: bold;
+            margin: 2px auto;
+            font-size: 17px;
+            white-space: normal;
+            min-height: 20px;
+            line-height: 1.2;
+            text-align: center;
+            padding: 5px 10px;
+            background-color: rgba(255, 255, 0, 0.1);
+            border-left: 5px solid var(--cor-alerta-conflito);
+            width: fit-content;
+        }
+        
+        #alerta-lp-duplicado {
+            color: var(--cor-alerta-conflito);
+            font-weight: bold;
+            margin: 2px auto;
+            font-size: 17px;
+            line-height: 1.2;
+            text-align: center;
+            padding: 5px 10px;
+            background-color: rgba(255, 255, 0, 0.1);
+            border-left: 5px solid var(--cor-alerta-conflito);
+            width: fit-content;
+            display: none; /* O JavaScript controlará a exibição */
+        }
+
+        #alerta-lp-duplicado .fechar {
+            margin-left: 10px;
+            cursor: pointer;
+            font-size: 20px;
+            color: #fff;
+            vertical-align: middle;
+        }
+
+        #tituloPaginaDinamico {
+            font-size: 22px;
+            font-weight: bold;
+            color: yellow;
+            margin: -5px auto 0;
+            text-align: center;
+            min-height: 25px;
+            background: rgba(30, 75, 115, 0.3);
+            padding: 8px 15px;
+            border-radius: 999px;
+            border: 1px solid rgba(95, 201, 243, 0.3);
+            display: block;
+            width: fit-content;
+            letter-spacing: 1px;
+        }
+        .alerta-duplicidade {
+            color: var(--cor-erro);
+            font-weight: bold;
+            background-color: rgba(255, 0, 0, 0.2);
+            padding: 10px;
+            margin: 2px auto;
+            border-radius: 5px;
+            display: none;
+            text-align: center;
+            border: 1px solid red;
+            width: fit-content;
+        }
+        #loading {
+            display: none;
+            color: var(--cor-erro);
+            font-weight: bold;
+            margin: 2px auto;
+            animation: blinkLoading 1s infinite;
+            width: fit-content;
+        }
+        @keyframes blinkLoading { 50% { opacity: 0.5; } }
+        #mensagem-atualizar-container {
+            text-align: center;
+            margin-top: 5px;
+        }
+        #mensagem-atualizar {
+            font-size: 14px;
+            color: var(--cor-info-pagina);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        #mensagem-atualizar.visivel {
+            opacity: 1;
+            visibility: visible;
+        }
+        #infoWindow {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            /* Fundo levemente azulado em vez de preto puro, pra combinar com a paleta */
+            background: linear-gradient(180deg, #0a1a28 0%, #121f30 100%);
+            color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            /* Sombra maior pra parecer "flutuante" + borda azul discreta */
+            box-shadow: 0 10px 40px rgba(0,0,0,0.7), 0 0 0 1px rgba(100,180,255,0.25);
+            border: 1px solid rgba(30, 75, 115, 0.6);
+            z-index: 10001;
+            width: 400px;
+            text-align: center;
+            display: none;
+        }
+        #fecharInfo {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: linear-gradient(180deg, #1e4b73 0%, #2a6aa3 100%);
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: filter 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+            box-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+        #fecharInfo:hover {
+            filter: brightness(1.15);
+            box-shadow: 1px 2px 6px rgba(0,0,0,0.7), 0 0 4px rgba(100,180,255,0.3);
+        }
+        #fecharInfo:active {
+            transform: translateY(1px);
+            filter: brightness(0.95);
+        }
+        #btnDownload {
+            background: rgba(30, 75, 115, 0.3);
+            color: var(--cor-texto-principal);
+            padding: 5px 14px;
+            font-size: 14px;
+            border: 1px solid rgba(95, 201, 243, 0.3);
+            border-radius: 999px;
+            cursor: pointer;
+            transition: background 0.2s ease, border-color 0.2s ease, transform 0.1s ease;
+        }
+        #btnDownload:hover {
+            background: rgba(42, 106, 163, 0.5);
+            border-color: rgba(95, 201, 243, 0.6);
+        }
+        #btnDownload:active {
+            transform: translateY(1px);
+        }
+        .download-option {
+            display: block;
+            width: 100%;
+            padding: 8px 12px;
+            background-color: #2c5b7c;
+            color: white;
+            border: none;
+            text-align: left;
+            cursor: pointer;
+            margin: 4px 0;
+            border-radius: 3px;
+            font-size: 14px;
+            transition: background-color 0.2s ease;
+        }
+        .download-option:hover {
+            background-color: #3a7aab;
+        }
+        /* CORREÇÃO: Regra para telas grandes que havia sido removida */
+        @media (min-width: 1920px) {
+            .painel thead th, .painel tbody td { font-size: 30px; }
+        }
+
+        /* Neve de Natal */
+        #snow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none; /* não interfere em cliques */
+            z-index: 100;         /* abaixo de toasts (9999), alerta (9998) e acima do painel */
+            overflow: hidden;
+        }
+        #snow .flake {
+            position: absolute;
+            top: -10px;
+            background: radial-gradient(circle, #fff 0%, #fff 70%, rgba(255,255,255,0) 80%);
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            opacity: 0.8;
+            filter: drop-shadow(0 0 2px rgba(255,255,255,0.8));
+            animation: fall linear infinite;
+        }
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) translateX(10vw) rotate(360deg);
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            #snow { display: none; }
+        }
+
+        /* Tema de Natal (intro / logo) */
+        body.tema-natal .intro-container {
+            background: radial-gradient(circle at top, #1f2933 0%, #020617 45%, #000 100%);
+        }
+        body.tema-natal .linha-divisoria {
+            background: linear-gradient(90deg, #22c55e, #ef4444, #22c55e);
+            box-shadow: 0 0 10px rgba(248, 250, 252, 0.7);
+        }
+        body.tema-natal .painel-text span {
+            color: #f9fafb;
+            text-shadow:
+                0 0 10px rgba(248, 250, 252, 0.9),
+                0 0 20px rgba(248, 113, 113, 0.6);
+        }
+        /* EMSERH+ em verde/vermelho natalino */
+        body.tema-natal .emserh-logo .texto-verde {
+            color: #22c55e;
+        }
+        body.tema-natal .emserh-logo .plus {
+            color: #ef4444;
+        }
+        /* Arvorezinha discreta ao lado da logo */
+        body.tema-natal .emserh-logo::after {
+            content: "🎄";
+            margin-left: 8px;
+            font-size: 26px;
+            position: relative;
+            top: -4px;
+        }
+        /* Slogan em dourado */
+        body.tema-natal .emserh-desc {
+            color: #facc15;
+        }
+    </style>
+</head>
+<body>
+<!-- Transição cortina com a foto "EMSERH 11 anos" retirada em 12/2026 (empresa já vai para 12 anos).
+     O CSS #curtain-* ficou no arquivo, sem uso, caso queira reaproveitar com outra foto. -->
+
+<div class="intro-container" id="intro">
+    <div class="painel-wrapper">
+        <div class="linha-divisoria topo"></div>
+        <div class="painel-text" id="painelAnimado"></div>
+        <div class="linha-divisoria base"></div>
+    </div>
+    <div class="emserh-text">
+        <div class="emserh-logo">
+            <span class="texto-verde">EMSERI</span><span class="plus">+</span>
+        </div>
+        <div class="emserh-desc">Empresa Maranhense de Serviços Hospitalares</div>
+    </div>
+    
+    <img src="logo-afonso.png" class="intro-logo-afonso" alt="Afonso Tecnologia">
+    
+</div>
+<div class="conteudo-principal" id="painelReal">
+    <div id="controles-topo">
+        <div id="filtros">
+            <div class="tooltip-wrapper" data-tooltip="LE · LP · Objeto · Agente">
+                <input type="text" id="filtroLicitação" placeholder="Pesquisar..." style="padding: 4px;">
+            </div>
+            <div class="tooltip-wrapper" data-tooltip="Filtrar por status">
+                <select id="filtroStatus" style="padding: 4px;">
+                    <option value="">Todas</option>
+                    <option value="AGENDADA">Agendada</option>
+                    <option value="ADIADA">Adiada</option>
+                    <option value="EM RECURSO">Em Recurso</option>
+                    <option value="REALIZADA">Realizada</option>
+                </select>
+            </div>
+            <div class="tooltip-wrapper" data-tooltip="Informações sobre o painel">
+                <button id="infoIcon" aria-label="Informações sobre o painel">ℹ️</button>
+            </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px;">
+            <div id="download-container" class="tooltip-wrapper" data-tooltip="Exportar painel em PDF, Excel ou Word" style="position: relative;">
+                <button id="btnDownload" aria-label="Baixar painel">⬇️ Baixar</button>
+                <div id="download-menu" style="display: none; position: absolute; top: 100%; right: 0; background: linear-gradient(180deg, #1e4b73 0%, #2a6aa3 100%); border-radius: 4px; box-shadow: 0 4px 16px rgba(0,0,0,0.7); z-index: 100; padding: 5px; min-width: 220px; border: 1px solid rgba(100,180,255,0.2);">
+                    <p style="margin: 5px; font-size: 12px; border-bottom: 1px solid #555; padding-bottom: 5px;">Página Atual:</p>
+                    <button class="download-option" data-scope="page" data-format="pdf">📄 Baixar PDF</button>
+                    <button class="download-option" data-scope="page" data-format="excel">📊 Baixar Excel</button>
+                    <button class="download-option" data-scope="page" data-format="word">📝 Baixar Word</button>
+                    <p style="margin: 10px 5px 5px; font-size: 12px; border-bottom: 1px solid #555; padding-bottom: 5px;">Painel Completo (Filtrado):</p>
+                    <button class="download-option" data-scope="all" data-format="pdf">📄 Baixar PDF</button>
+                    <button class="download-option" data-scope="all" data-format="excel">📊 Baixar Excel</button>
+                    <button class="download-option" data-scope="all" data-format="word">📝 Baixar Word</button>
+                </div>
+            </div>
+            <button id="btnAtualizar" aria-label="Forçar atualização da tabela">🔄 Atualizar</button>
+            <div class="tooltip-wrapper" data-tooltip="Desativar som" id="soundTooltip">
+                <button id="btnToggleSound" aria-label="Alternar som de alerta">🔊</button>
+            </div>
+            <div class="tooltip-wrapper tooltip-right" data-tooltip="Horário de Brasília">
+                <div id="relogio"><span id="icone-relogio">🕒</span><span id="clock"></span><span id="pulso-vivo" aria-hidden="true"></span></div>
+            </div>
+        </div>
+    </div>
+    <div id="titulo-painel" role="heading" aria-level="2">
+        <span class="t-main"><span class="letra-natal-p">P</span>AINEL DE LICITAÇÕES</span>
+        <span class="t-sep" aria-hidden="true">·</span>
+        <span class="t-inst">CL/EMSERH</span>
+    </div>
+    <div id="mensagem-atualizar-container">
+        <span id="mensagem-atualizar"></span>
+    </div>
+    <div id="destaque-hoje"></div>
+    <div id="erro"></div>
+    <div id="loading">Carregando...</div>
+    <div id="alerta-conflito"></div>
+    <div id="alerta-lp-duplicado"></div>
+    <div id="alertaDuplicidade" class="alerta-duplicidade" role="alert" aria-live="assertive"></div>
+    <div id="tituloPaginaDinamico"></div>
+    <div class="painel-container">
+        <div class="snow-header-strip" aria-hidden="true"></div>
+        <table class="painel" id="painelTabela" role="grid">
+            <thead>
+                <tr>
+                    <th scope="col">LICITAÇÃO</th>
+                    <th scope="col">DATA</th>
+                    <th scope="col">HORA</th>
+                    <th scope="col">AGENTE</th>
+                    <th scope="col">STATUS</th>
+                    <th scope="col" colspan="2">OBJETO</th>
+                </tr>
+            </thead>
+            <tbody id="painelCorpo"></tbody>
+        </table>
+    </div>
+    
+    <div class="rodape-painel-scroll">
+        <div id="controles-pagina">
+            <button aria-label="Página anterior" onclick="paginaAnterior()">⬅️ Anterior</button>
+            <button id="btnPause" aria-label="Pausar rotação" onclick="alternarRotacao()">⏸️ Pausar</button>
+            <button aria-label="Próxima página" onclick="proximaPagina()">Próxima ➡️</button>
+            <button id="btnFullscreen" aria-label="Alternar tela cheia" onclick="alternarTelaCheia()">Tela Cheia</button>
+        </div>
+        <div id="info-pagina"></div>
+    </div>
+</div>
+
+<div class="watermark">Idealizado por Pedro Afonso</div>
+<div id="toast"></div>
+<div id="alerta-iminente" role="alert"></div>
+<audio id="alertaSom" preload="auto">
+    <source src="./beep.mp3" type="audio/mpeg">
+    <source src="https://www.soundjay.com/buttons/beep-01a.mp3" type="audio/mpeg">
+</audio>
+
+<div id="snow" aria-hidden="true"></div>
+
+<div id="infoWindow">
+    <div id="infoContent" style="max-height: 90vh; overflow-y: auto; padding-right: 10px;">
+      <h2 style="margin: 10px auto 8px; color: #00ccff; text-align: center; font-size: 20px;">Bem-vindo ao Painel de Licitações</h2>
+      <p style="margin-bottom: 10px; text-align: justify;">Este painel foi projetado para facilitar a visualização e o acompanhamento das licitações, reunindo diversas funcionalidades automáticas e inteligentes que tornam o processo mais acessível e eficiente.</p>
+      <p style="margin-bottom: 6px;"><strong>📌 O que você encontrará aqui:</strong></p>
+      <ul style="padding-left: 18px; margin-bottom: 10px;">
+        <li>Exibição clara do número da licitação, data, hora e agente responsável.</li>
+        <li>Objeto da licitação detalhado, com leitura facilitada.</li>
+        <li>Status em destaque por cores: <strong>AGENDADA</strong>, <strong>ADIADA</strong>, <strong>EM RECURSO</strong>, <strong>REALIZADA</strong>, <strong>REABERTURA</strong>.</li>
+        <li>Destaque automático para as licitações do dia atual.</li>
+        <li>Alerta visual e sonoro quando faltar 10 minutos para o início de alguma licitação.</li>
+        <li>Notificação em caso de alteração de <strong>data</strong> ou <strong>horário</strong>.</li>
+        <li>Detecção automática de <strong>conflitos</strong> (mesma data, hora e objeto ou em caso de LP, mesma data e horário).</li>
+        <li>Identificação de <strong>licitações duplicadas</strong>.</li>
+        <li>Rotação automática entre páginas quando há muitas licitações.</li>
+        <li>Código otimizado para que cada página tenha capacidade de apresentar 17 licitações.</li>
+        <li>Controle manual para pausar ou alternar páginas.</li>
+        <li>Botão para atualizar manualmente os dados exibidos.</li>
+        <li>Barra de pesquisa para localizar licitações por número ou palavras-chave.</li>
+        <li>Possibilidade de executar o Download do painel em formato Word, Excel e PDF</li>
+        <li>Filtro por status da licitação.</li>
+        <li>Atualização automática dos dados a cada 35 segundos.</li>
+        <li>Detecção de novas licitações e aviso automático na tela.</li>
+        <li>Funciona mesmo em caso de falha momentânea da internet (modo offline por até 24h).</li>
+        <li>Compatível com celulares, tablets, notebooks e TVs.</li>
+        <li>Instalável como aplicativo na tela inicial do seu dispositivo.</li>
+        <li>Instalável via Google Chrome em seu notebook pela opção "menu" e "Transmitir, guardar e partilhar".</li>
+      </ul>
+      <p style="margin-bottom: 6px;"><strong>📱 Como instalar este painel como aplicativo:</strong></p>
+      <p style="margin-bottom: 4px;"><strong>No computador (Chrome / Edge):</strong></p>
+      <p style="margin-bottom: 10px; text-align: justify;">Clique no ícone ⊕ ou ⬇ que aparece à direita da barra de endereço e selecione <em>"Instalar"</em>. Se não aparecer, use o menu (⋮) → <em>Salvar e compartilhar</em> → <em>Instalar página como app</em>.</p>
+      <p style="margin-bottom: 4px;"><strong>No celular Android (Chrome):</strong></p>
+      <p style="margin-bottom: 10px; text-align: justify;">Toque no menu (⋮) no canto superior direito e selecione <em>"Adicionar à tela inicial"</em> ou <em>"Instalar aplicativo"</em>.</p>
+      <p style="margin-bottom: 4px;"><strong>No iPhone / iPad (Safari):</strong></p>
+      <p style="margin-bottom: 10px; text-align: justify;">Toque no botão de compartilhar ⬆ na barra inferior e selecione <em>"Adicionar à Tela de Início"</em>.</p>
+      <p style="margin-bottom: 6px;"><strong>🔐 Segurança e privacidade:</strong></p>
+      <ul style="padding-left: 18px;">
+        <li>Nenhum login é necessário.</li>
+        <li>Nenhum dado pessoal é coletado.</li>
+        <li>Não há anúncios ou rastreadores.</li>
+        <li>O painel é leve, transparente e DEU MUITO TRABALHO CRIAR ISSO AQUI.</li>
+      </ul>
+      <!-- >>> LETRA Z: versão visível para diagnóstico de dispositivos com SW antigo -->
+      <p style="margin-top: 12px; font-size: 11px; color: #888; text-align: center;">
+        Versão do painel: <strong id="painelVersao">v2.1</strong>
+      </p>
+
+      <!-- Desenvolvido por -->
+      <div style="margin-top: 18px; border-top: 1px solid rgba(95,201,243,0.2); padding-top: 14px;">
+        <p style="font-size: 11px; color: #888; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px;">Desenvolvido por</p>
+        <div style="background: rgba(30,75,115,0.25); border: 1px solid rgba(95,201,243,0.2); border-radius: 10px; padding: 12px 16px; text-align: center;">
+            <p style="margin: 0; font-size: 16px; font-weight: bold; color: #fff;">Pedro Afonso</p>
+            <p style="margin: 2px 0 8px; font-size: 12px; color: #5fc9f3;">Afonso Tecnologia · Projetos em operação</p>
+            <a href="https://linktr.ee/afonso.tecnologia" target="_blank" rel="noopener"
+               style="font-size: 13px; color: #5fc9f3; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 5px;">
+              🔗 linktr.ee/afonso.tecnologia
+            </a>
+        </div>
+      </div>
+
+      <div style="margin-top: 16px; text-align: center;">
+        <button id="fecharInfo">Fechar</button>
+      </div>
+    </div>
+</div>
+
+<!-- Libs de download (XLSX, jsPDF, docx) carregadas sob demanda em iniciarDownload() -->
+
+<script>
+    // =====================================================================
+    // PAINEL DE LICITAÇÕES EMSERH — versão v2.1
+    // Mudanças desta versão (em relação à anterior, v2.0):
+    //  * Fuso horário America/Sao_Paulo explícito em parseDateTime
+    //  * HOJE_START_OF_DAY agora é dinâmico (não mais fixo em 2025)
+    //  * Janela do alerta "EM BREVE" ajustada: -5min -> -1min
+    //  * Comparação de mudança de data/hora normaliza antes de comparar
+    //  * fetch com backoff exponencial (1/2/4/8s) + jitter ±30%
+    //  * AbortController cancela fetch anterior ao disparar novo
+    //  * Ponto verde piscante ao lado do relógio (visual de "painel vivo")
+    //  * Removido indicador "On/Off" (redundante com o pulso verde)
+    //  * Watchdog respeita pausa manual (não recarrega se rotação pausada)
+    //  * Reload preventivo na madrugada se painel rodando há +24h
+    //  * Faxina horária dos Sets (remove licitações com data > 48h)
+    //  * Libs XLSX/jsPDF/docx carregadas só ao clicar em "Baixar"
+    //  * Preload de dados em paralelo à intro
+    //  * Persiste licitacoesAnteriores/Notificadas/Alertadas no localStorage
+    //  * btnAtualizar desabilita por 2s após clique
+    // =====================================================================
+
+    // >>> LETRAS B + C: fetch com backoff exponencial, jitter aleatório e AbortController
+    // Evita "thundering herd" quando a rede volta (23 dispositivos não reconectam juntos)
+    // e dá mais tempo ao servidor se recuperar (1s, 2s, 4s, 8s em vez de 1s, 2s, 3s).
+    async function fetchWithRetry(url, retries = 4, baseDelay = 1000, signal = null) {
+        for (let i = 0; i < retries; i++) {
+            try {
+                const opts = { cache: 'no-store' };
+                if (signal) opts.signal = signal;
+                const resp = await fetch(url, opts);
+                if (!resp.ok) {
+                    const textoErro = await resp.text();
+                    throw new Error(`HTTP ${resp.status}: ${textoErro}`);
+                }
+                return resp;
+            } catch (err) {
+                // Se foi abortado intencionalmente, não tenta de novo
+                if (err && err.name === 'AbortError') throw err;
+                if (i < retries - 1) {
+                    const expoDelay = baseDelay * Math.pow(2, i);   // 1s, 2s, 4s, 8s
+                    const jitter = 0.7 + Math.random() * 0.6;        // ±30%
+                    await new Promise(res => setTimeout(res, expoDelay * jitter));
+                } else {
+                    throw err;
+                }
+            }
+        }
+    }
+    // --- end addition ---
+
+    // >>> LETRA C: AbortController compartilhado para cancelar fetch anterior se um novo for disparado
+    let _abortControllerAtual = null;
+    function novoAbortSignal() {
+        if (_abortControllerAtual) {
+            try { _abortControllerAtual.abort(); } catch (e) {}
+        }
+        _abortControllerAtual = new AbortController();
+        return _abortControllerAtual.signal;
+    }
+
+    /* ===========================
+       Normalização por cabeçalho
+       =========================== */
+    const NORM = s => (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().trim();
+    function pick(o, name) {
+        const alvo = NORM(name);
+        for (const k in o) {
+            if (NORM(k) === alvo) return (o[k] ?? '').toString().trim();
+        }
+        return '';
+    }
+    // Converte qualquer objeto de linha do OpenSheet em array [LE/LP, DATA, HORA, AGENTE, STATUS, OBJETO]
+    function toRow(o) {
+        let rawRow;
+        if (Array.isArray(o)) {
+            // Garante 6 posições
+            rawRow = [o[0]||'', o[1]||'', o[2]||'', o[3]||'', o[4]||'', o[5]||''];
+        } else {
+            rawRow = [
+                pick(o,'LICITACAO'),
+                pick(o,'DATA'),
+                pick(o,'HORA'),
+                pick(o,'AGENTE'),
+                pick(o,'STATUS'),
+                pick(o,'OBJETO')
+            ];
+        }
+        // Aplica a normalização na base de dados para todo o sistema (Render, Alertas, PDFs)
+        return [
+            normalizarLicitacao(rawRow[0]),
+            formatarDataBrasileira(rawRow[1]),
+            normalizarHora(rawRow[2]),
+            (rawRow[3] || '').toUpperCase(),
+            (rawRow[4] || '').toUpperCase(),
+            (rawRow[5] || '').toUpperCase()
+        ];
+    }
+    
+    let soundEnabled = true;
+    let audioUnlocked = false;
+    let rotacaoEmAndamento = false;
+    function debounce(func, wait) {
+        let timeout;
+        return function (...args) {
+            clearTimeout(timeout);
+            timeout = setTimeout(() => func.apply(this, args), wait);
+        };
+    }
+    let dadosPaginados = [];
+    let paginaAtual = 0;
+    let tamanhoPagina = 17;
+    let intervaloPagina; // Revertido para o nome original
+    let rotacaoAtiva = true;
+    // >>> LETRA W: restaura histórico para não dar toasts falsos após F5/reload
+    let licitacoesAnteriores = (() => {
+        try {
+            const raw = localStorage.getItem('licitacoesAnteriores');
+            return raw ? JSON.parse(raw) : [];
+        } catch (e) { return []; }
+    })();
+    // Também persistimos os Sets para evitar re-emitir alertas após reload
+    let licitacoesNotificadas = (() => {
+        try {
+            const raw = localStorage.getItem('licitacoesNotificadas');
+            return raw ? new Set(JSON.parse(raw)) : new Set();
+        } catch (e) { return new Set(); }
+    })();
+    let toastTimeout;
+    let alertaIminenteTimeout;
+    let licitacoesAlertadas = (() => {
+        try {
+            const raw = localStorage.getItem('licitacoesAlertadas');
+            return raw ? new Set(JSON.parse(raw)) : new Set();
+        } catch (e) { return new Set(); }
+    })();
+    let totalPaginasNormais = 0;
+    let cachedData = localStorage.getItem('licitacoesCache') ? JSON.parse(localStorage.getItem('licitacoesCache')) : null;
+    let lastUpdate = localStorage.getItem('lastUpdate') || 0;
+    
+    // >>> ALTERAÇÃO: Inicializa o watchdog
+    let ultimaViradaDePagina = Date.now(); 
+
+    // Calculado dinamicamente a cada atualização do relógio (início do dia atual, 00:00:00)
+    let HOJE_START_OF_DAY = (() => { const d = new Date(); d.setHours(0,0,0,0); return d; })();
+    let AGORA = new Date();
+    const duracoesPagina = { primeiraPagina: 15000, segundaPagina: 12000, padraoOutrasPaginas: 8000 };
+    const TWO_HOURS_MS = 2 * 60 * 60 * 1000;
+
+    // Conjunto para armazenar os conflitos de LP que foram dispensados pelo usuário
+    let dismissedLPConflicts = new Set();
+
+    // (Letra H revertida: indicador "atualizado há Xs" removido do DOM.
+    //  A função é mantida como no-op para não quebrar os locais que a chamam.)
+    let _ultimaAtualizacaoSucesso = 0;
+    function atualizarIndicadorUltimaAtualizacao() { /* noop */ }
+
+    function formatarDataBrasileira(dataString) {
+        if (!dataString || typeof dataString !== 'string') return '';
+        const s = dataString.trim();
+        // Formato ISO: AAAA-MM-DD (comum ao copiar de planilhas)
+        if (/^\d{4}-\d{2}-\d{2}$/.test(s)) {
+            const [ano, mes, dia] = s.split('-');
+            return `${dia}/${mes}/${ano}`;
+        }
+        if (!s.includes('/')) return '';
+        const partes = s.split('/');
+        let ano = partes[2] || '2025';
+        if (ano.length === 2) ano = '20' + ano;
+        return `${partes[0].padStart(2, '0')}/${partes[1].padStart(2, '0')}/${ano}`;
+    }
+    // Normaliza qualquer formato de hora para o padrão NhMM
+    // Ex: "10:30" → "10h30" | "10:30:00" → "10h30" | "9H" → "9h" | "10h30" → "10h30"
+    function normalizarHora(horaStr) {
+        if (!horaStr || typeof horaStr !== 'string') return horaStr || '';
+        const h = horaStr.trim().toLowerCase().replace(/\s/g, '');
+        if (!h) return '';
+        // Já está no formato NhMM ou Nh
+        if (/^\d{1,2}h\d{0,2}$/.test(h)) {
+            const [hora, min] = h.split('h');
+            return min ? `${hora}h${min}` : `${hora}h`;
+        }
+        // Formato HH:MM ou HH:MM:SS
+        if (h.includes(':')) {
+            const parts = h.split(':');
+            const hora = parts[0].replace(/^0/, '') || '0';
+            const min = (parts[1] || '').replace(/^0+$/, '00');
+            return min && min !== '00' ? `${hora}h${min}` : `${hora}h`;
+        }
+        // Só número (ex: "10")
+        if (/^\d{1,2}$/.test(h)) return `${h}h`;
+        return horaStr; // fallback: exibe como veio
+    }
+    // Normaliza o número da licitação: expande ano de 2 dígitos para 4
+    // Ex: "le 600/26" → "LE 600/2026" | "LP 029/2026" → "LP 029/2026" (sem alteração)
+    function normalizarLicitacao(str) {
+        if (!str) return '';
+        const upper = str.trim().toUpperCase();
+        // Substitui /XX (exatamente 2 dígitos no final) por /20XX
+        return upper.replace(/\/(\d{2})$/, (_, ano) => `/20${ano}`);
+    }
+    // Retorna o offset (em minutos) do fuso America/Sao_Paulo em relação ao UTC
+    // Ex: em horário padrão (sem horário de verão) retorna -180 (UTC-3)
+    function getSaoPauloOffsetMinutes(date) {
+        try {
+            // Estratégia: formatar a data em SP e em UTC; a diferença é o offset
+            const spStr = date.toLocaleString('en-US', { timeZone: 'America/Sao_Paulo', hour12: false });
+            const utcStr = date.toLocaleString('en-US', { timeZone: 'UTC', hour12: false });
+            const spMs = Date.parse(spStr);
+            const utcMs = Date.parse(utcStr);
+            if (isNaN(spMs) || isNaN(utcMs)) return -180; // fallback UTC-3
+            return (spMs - utcMs) / 60000;
+        } catch (e) {
+            return -180; // fallback UTC-3
+        }
+    }
+
+    function parseDateTime(dataStr, horaStr) {
+        if (!dataStr || !horaStr || typeof dataStr !== 'string' || typeof horaStr !== 'string') return null;
+        const partesData = dataStr.trim().split('/');
+        let ano = partesData[2] || '2025';
+        if (ano.length === 2) ano = '20' + ano;
+        let horas = 0, minutos = 0;
+        horaStr = horaStr.trim().toLowerCase().replace(/\s/g, '');
+        if (horaStr.includes('h')) {
+            const partesHoraH = horaStr.split('h');
+            horas = Number(partesHoraH[0]) || 0;
+            minutos = Number(partesHoraH[1]) || 0;
+        } else if (horaStr.includes(':')) {
+            const partsHoraPonto = horaStr.split(':');
+            horas = Number(partsHoraPonto[0]) || 0;
+            minutos = Number(partsHoraPonto[1]) || 0;
+        } else {
+            horas = Number(horaStr) || 0;
+        }
+        if (isNaN(horas) || isNaN(minutos) || horas > 23 || minutos > 59) return null;
+
+        // >>> CORREÇÃO FUSO HORÁRIO: construir a data garantindo interpretação em America/Sao_Paulo
+        // Em vez de depender do fuso do SO (que pode estar errado em máquinas da EMSERH),
+        // montamos via UTC e aplicamos o offset correto do fuso de SP.
+        const anoNum = Number(ano);
+        const mesNum = Number(partesData[1]) - 1;
+        const diaNum = Number(partesData[0]);
+        // Cria um Date "provisório" em UTC com os componentes desejados
+        const provisoria = new Date(Date.UTC(anoNum, mesNum, diaNum, horas, minutos, 0));
+        // Descobre o offset real de SP naquela data (pode mudar com horário de verão histórico)
+        const offsetMin = getSaoPauloOffsetMinutes(provisoria);
+        // Ajusta: se SP é UTC-3 (offset -180), precisamos somar 180 minutos para representar
+        // "aquele horário local em SP" como instante UTC correto
+        const data = new Date(provisoria.getTime() - offsetMin * 60000);
+        return isNaN(data.getTime()) ? null : data;
+    }
+    function parseDataParaComparacao(dataString) {
+        if (!dataString || typeof dataString !== 'string' || !dataString.includes('/')) return new Date('2100-01-01');
+        const parts = dataString.trim().split('/');
+        if (parts.length !== 3) return new Date('2100-01-01');
+        let [day, month, year] = parts;
+        if (year.length === 2) year = '20' + year;
+        return new Date(Number(year), Number(month) - 1, Number(day), 0, 0, 0, 0);
+    }
+    function atualizarStatusRede() {
+        const statusRede = document.getElementById('status-rede');
+        if (!statusRede) return;
+        statusRede.textContent = navigator.onLine ? 'On 🟢' : 'Off 🔴';
+        statusRede.title = navigator.onLine ? 'Online' : 'Offline';
+    }
+    function fecharToast() {
+        const toast = document.getElementById('toast');
+        if (!toast) return;
+        toast.style.opacity = 0;
+        toast.style.visibility = 'hidden';
+        clearTimeout(toastTimeout);
+    }
+    function mostrarToast(mensagem) {
+        const toast = document.getElementById('toast');
+        if (!toast) return;
+        toast.innerHTML = '';
+        const msgSpan = document.createElement('span');
+        msgSpan.textContent = mensagem;
+        toast.appendChild(msgSpan);
+        const closeSpan = document.createElement('span');
+        closeSpan.textContent = '×';
+        closeSpan.style.marginLeft = '10px';
+        closeSpan.style.cursor = 'pointer';
+        closeSpan.style.fontWeight = 'bold';
+        closeSpan.style.color = 'inherit';
+        closeSpan.onclick = fecharToast;
+        toast.appendChild(closeSpan);
+        toast.style.opacity = 1;
+        toast.style.visibility = 'visible';
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+            fecharToast();
+        }, 10000);
+    }
+    function fecharAlertaIminente() {
+        const alertaDiv = document.getElementById('alerta-iminente');
+        const alertaSom = document.getElementById('alertaSom');
+        if (!alertaDiv || !alertaSom) return;
+        alertaDiv.style.display = 'none';
+        alertaSom.pause();
+        alertaSom.currentTime = 0;
+        clearTimeout(alertaIminenteTimeout);
+    }
+    function mostrarAlertaIminente(mensagem) {
+        const alertaDiv = document.getElementById('alerta-iminente');
+        const alertaSom = document.getElementById('alertaSom');
+        if (!alertaDiv || !alertaSom) return;
+        alertaDiv.innerHTML = '';
+        const msgSpan = document.createElement('span');
+        msgSpan.textContent = mensagem;
+        const closeIcon = document.createElement('span');
+        closeIcon.id = 'alertaClose';
+        closeIcon.style.cssText = 'margin-left:10px;cursor:pointer;font-weight:bold;color:inherit;';
+        closeIcon.textContent = '✖';
+        closeIcon.onclick = fecharAlertaIminente;
+        
+        alertaDiv.appendChild(msgSpan);
+        alertaDiv.appendChild(closeIcon);
+        alertaDiv.style.display = 'block';
+        if (soundEnabled && !alertaSom.muted) {
+            if (alertaSom.readyState >= 2) {
+                alertaSom.play().catch(err => {});
+            } else {
+                alertaSom.load();
+            }
+        }
+        clearTimeout(alertaIminenteTimeout);
+        alertaIminenteTimeout = setTimeout(() => {
+            fecharAlertaIminente();
+        }, 90 * 1000);
+    }
+    function atualizarRelogio() {
+        AGORA = new Date();
+        // Mantém HOJE_START_OF_DAY sincronizado com a virada de dia
+        const d = new Date(); d.setHours(0,0,0,0);
+        HOJE_START_OF_DAY = d;
+
+        const clock = document.getElementById('clock');
+        if (!clock) return;
+        clock.textContent = AGORA.toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        // >>> CORREÇÃO: usar a hora em America/Sao_Paulo para decidir o brilho noturno,
+        // em vez de confiar em getHours() (que depende do fuso do SO).
+        let horaAtual;
+        try {
+            horaAtual = parseInt(AGORA.toLocaleString('en-US', { timeZone: 'America/Sao_Paulo', hour: '2-digit', hour12: false }), 10);
+        } catch (e) {
+            horaAtual = AGORA.getHours();
+        }
+        const painelReal = document.getElementById('painelReal');
+        if(painelReal) {
+            painelReal.style.filter = horaAtual >= 18 || horaAtual < 6 ? 'brightness(0.7)' : 'brightness(0.9)';
+        }
+        // >>> LETRA H: atualiza o "atualizado há Xs"
+        atualizarIndicadorUltimaAtualizacao();
+    }
+    setInterval(atualizarRelogio, 1000);
+    function alternarTelaCheia() {
+        const elem = document.documentElement;
+        const erro = document.getElementById('erro');
+        if (!erro) return;
+        if (!document.fullscreenEnabled) {
+            erro.textContent = '⚠️ Tela cheia não é suportada neste navegador ou contexto.';
+            return;
+        }
+        if (!document.fullscreenElement) {
+            elem.requestFullscreen().then(() => {
+                erro.textContent = '';
+            }).catch(err => {
+                erro.textContent = `⚠️ Erro ao ativar tela cheia: ${err.message}. Clique no botão "Tela Cheia" para tentar novamente.`;
+            });
+        } else {
+            document.exitFullscreen().then(() => {
+                erro.textContent = '';
+            }).catch(err => {
+                erro.textContent = `⚠️ Erro ao sair da tela cheia: ${err.message}`;
+            });
+        }
+    }
+    function alternarRotacao() {
+        const btn = document.getElementById('btnPause');
+        if (!btn) return;
+        rotacaoAtiva = !rotacaoAtiva;
+        btn.textContent = rotacaoAtiva ? '⏸️ Pausar' : '▶️ Retomar';
+        if (rotacaoAtiva) {
+            exibirPagina();
+        } else {
+            clearTimeout(intervaloPagina);
+            rotacaoEmAndamento = false;
+        }
+    }
+    function paginaAnterior() {
+        paginaAtual = (paginaAtual - 1 + dadosPaginados.length) % dadosPaginados.length;
+        aplicarFiltros();
+    }
+    function proximaPagina() {
+        paginaAtual = (paginaAtual + 1) % dadosPaginados.length;
+        aplicarFiltros();
+    }
+    function aplicarFiltros() {
+        const filtroLic = document.getElementById('filtroLicitação');
+        const filtroStatus = document.getElementById('filtroStatus');
+        if (!filtroLic || !filtroStatus) return;
+        const filtroLicValue = filtroLic.value.toUpperCase();
+        const filtroStatusValue = filtroStatus.value.toUpperCase();
+        const dadosProcessados = (cachedData || []).map(linha => {
+            const dataL = linha[1] || '';
+            const horaL = linha[2] || '';
+            const statusL = (linha[4] || '').toUpperCase();
+            const dateTimeL = parseDateTime(dataL, horaL);
+            if (dateTimeL && (AGORA.getTime() - dateTimeL.getTime()) >= TWO_HOURS_MS && statusL.includes('AGENDADA')) {
+                return [...linha.slice(0, 4), 'REALIZADA', linha[5]];
+            }
+            return linha;
+        });
+        const dadosFiltrados = dadosProcessados.filter(linha => {
+            const licitacao = (linha[0] || '').toUpperCase();
+            const agente = (linha[3] || '').toUpperCase();
+            const status = (linha[4] || '').toUpperCase();
+            const objeto = (linha[5] || '').toUpperCase();
+            const passaLic = !filtroLicValue || licitacao.includes(filtroLicValue) || objeto.includes(filtroLicValue) || agente.includes(filtroLicValue);
+            const passaStatus = !filtroStatusValue || status.includes(filtroStatusValue);
+            return passaLic && passaStatus;
+        });
+        dadosPaginados = [];
+        totalPaginasNormais = 0;
+        const normalAndFutureTenders = [];
+        const postponedTenders = [];
+        const realizedTenders = [];
+        dadosFiltrados.forEach(l => {
+            const statusL = (l[4] || '').toUpperCase();
+            if (statusL.includes('ADIADA')) {
+                postponedTenders.push(l);
+            } else if (statusL.includes('REALIZADA')) {
+                realizedTenders.push(l);
+            } else {
+                normalAndFutureTenders.push(l);
+            }
+        });
+        normalAndFutureTenders.sort((a, b) => (parseDateTime(a[1], a[2]) || 0) - (parseDateTime(b[1], b[2]) || 0));
+        postponedTenders.sort((a, b) => (parseDateTime(b[1], b[2]) || 0) - (parseDateTime(a[1], a[2]) || 0));
+        realizedTenders.sort((a, b) => (parseDateTime(b[1], b[2]) || 0) - (parseDateTime(a[1], a[2]) || 0));
+        
+        for (let i = 0; i < normalAndFutureTenders.length; i += tamanhoPagina) {
+            dadosPaginados.push(normalAndFutureTenders.slice(i, i + tamanhoPagina));
+            totalPaginasNormais++;
+        }
+        const specialTenders = postponedTenders.concat(realizedTenders);
+        for (let i = 0; i < specialTenders.length; i += tamanhoPagina) {
+            dadosPaginados.push(specialTenders.slice(i, i + tamanhoPagina));
+        }
+        if (dadosPaginados.length === 0) {
+            paginaAtual = 0;
+        } else if (paginaAtual >= dadosPaginados.length) {
+            paginaAtual = 0;
+        }
+        exibirPagina();
+    }
+    // Fontes dos dados, em ordem de preferência:
+    // 1) o arquivo que o coletor atualiza no GitHub ao longo do dia (fonte principal).
+    //    Assim o Netlify não precisa de novo deploy a cada atualização.
+    // 2) a cópia que foi junto com o painel no Netlify (reserva se o GitHub cair)
+    const FONTES_DADOS = [
+        'https://raw.githubusercontent.com/pedrooafonsoo/painel-de-licitacoes-emserh/main/dados/licitacoes.json',
+        'dados/licitacoes.json'
+    ];
+    // Marca de tempo por minuto: fura caches de CDN/proxy sem sobrecarregar ninguém
+    const comMarcaDeTempo = u => u + (u.includes('?') ? '&' : '?') + 't=' + Math.floor(Date.now() / 60000);
+
+    async function carregarDados() {
+        const loading = document.getElementById('loading');
+        const erro = document.getElementById('erro');
+        if (!loading || !erro) return;
+        loading.style.display = 'block';
+        erro.textContent = '';
+        try {
+            // >>> LETRA C: AbortSignal — cancela fetch anterior se este for disparado no meio
+            const signal = novoAbortSignal();
+            // Dados agora vêm do portal da EMSERH, coletados de meia em meia hora, das 8h às 19h
+            // (coletor/coletar.py + GitHub Actions). Tenta cada fonte na ordem.
+            let response = null, ultimoErro = null;
+            for (const fonte of FONTES_DADOS) {
+                if (!fonte) continue;
+                try {
+                    response = await fetchWithRetry(comMarcaDeTempo(fonte), 2, 1000, signal);
+                    break;
+                } catch (e) {
+                    if (e && e.name === 'AbortError') throw e;
+                    ultimoErro = e;
+                }
+            }
+            if (!response) throw (ultimoErro || new Error('Nenhuma fonte de dados respondeu'));
+            
+            // --- FIX DE PROTEÇÃO CONTRA ERRO DA API ---
+            if (!response.ok) {
+                 const errorText = await response.text();
+                 console.error("Erro API (Status " + response.status + "):", errorText);
+                 throw new Error("API retornou erro " + response.status + ": " + errorText);
+            }
+            
+            const dadosRaw = await response.json();
+            
+            if (!Array.isArray(dadosRaw)) {
+                console.error("Erro API: Resposta não é uma lista válida", dadosRaw);
+                throw new Error("Formato inválido recebido da API (JSON não é lista)");
+            }
+
+            const dados = dadosRaw.map(row => toRow(row));
+            if (!Array.isArray(dados) || dados.length === 0) {
+                erro.textContent = '⚠️ Nenhuma licitação encontrada no portal da EMSERH.';
+                return;
+            }
+            cachedData = dados;
+            localStorage.setItem('licitacoesCache', JSON.stringify(dados));
+            lastUpdate = new Date().getTime();
+            localStorage.setItem('lastUpdate', lastUpdate);
+            // >>> LETRA H: registrar timestamp da última atualização bem-sucedida
+            _ultimaAtualizacaoSucesso = Date.now();
+            atualizarIndicadorUltimaAtualizacao();
+            atualizarPainel(dados);
+            verificarAlertasProximos(dados);
+        } catch (err) {
+            // Se foi abortado intencionalmente, silencia (não é um erro real)
+            if (err && err.name === 'AbortError') {
+                console.log("Fetch abortado (nova requisição disparada)");
+                return;
+            }
+            console.warn("Entrando no modo offline devido a erro:", err);
+            if (!cachedData) {
+                 erro.textContent = '⚠️ ' + err.message;
+            }
+            
+            atualizarStatusRede();
+            if (cachedData) {
+                atualizarPainel(cachedData);
+                verificarAlertasProximos(cachedData);
+            }
+        } finally {
+            loading.style.display = 'none';
+        }
+    }
+    function verificarNumerosDuplicados(dadosCompletos) {
+        const numerosEncontrados = {};
+        const duplicatasIdentificadas = [];
+        dadosCompletos.forEach((linha) => {
+            const licitacaoIdCompleta = (linha[0] || '').toUpperCase().trim();
+            const match = licitacaoIdCompleta.match(/^(LP|LE)\s*(\d+)\/(\d{4})$/);
+            if (match) {
+                const tipo = match[1];
+                const numero = match[2];
+                const ano = match[3];
+                const chaveUnica = `${tipo} ${numero}/${ano}`;
+                if (numerosEncontrados[chaveUnica]) {
+                    numerosEncontrados[chaveUnica]++;
+                    if (numerosEncontrados[chaveUnica] === 2) duplicatasIdentificadas.push(chaveUnica);
+                } else {
+                    numerosEncontrados[chaveUnica] = 1;
+                }
+            }
+        });
+        return duplicatasIdentificadas;
+    }
+    function atualizarPainel(dados) {
+        // >>> ALTERAÇÃO: remove abort e normaliza cada linha para 6 campos
+        if (!Array.isArray(dados)) return;
+        dados = dados.map(r => toRow(r));
+
+        const normalAndFutureTenders = [];
+        const postponedTenders = [];
+        const realizedTenders = [];
+        dados.forEach(l => {
+            const dataL = l[1] || '';
+            const horaL = l[2] || '';
+            const statusL = (l[4] || '').toUpperCase();
+            const dateTimeL = parseDateTime(dataL, horaL);
+            if (dateTimeL && (AGORA.getTime() - dateTimeL.getTime()) >= TWO_HOURS_MS && statusL.includes('AGENDADA')) {
+                realizedTenders.push([...l.slice(0, 4), 'REALIZADA', l[5]]);
+            } else if (statusL.includes('ADIADA')) {
+                postponedTenders.push(l);
+            } else if (statusL.includes('REALIZADA')) {
+                realizedTenders.push(l);
+            } else {
+                normalAndFutureTenders.push(l);
+            }
+        });
+        normalAndFutureTenders.sort((a, b) => (parseDateTime(a[1], a[2]) || 0) - (parseDateTime(b[1], b[2]) || 0));
+        postponedTenders.sort((a, b) => (parseDateTime(b[1], b[2]) || 0) - (parseDateTime(a[1], a[2]) || 0));
+        realizedTenders.sort((a, b) => (parseDateTime(b[1], b[2]) || 0) - (parseDateTime(a[1], a[2]) || 0));
+        const dadosOrdenadosParaConflitos = normalAndFutureTenders.concat(postponedTenders, realizedTenders);
+        verificarConflitos(dadosOrdenadosParaConflitos);
+        const duplicatasEncontradas = verificarNumerosDuplicados(dadosOrdenadosParaConflitos);
+        const alertaDuplicidadeDiv = document.getElementById('alertaDuplicidade');
+        if (!alertaDuplicidadeDiv) return;
+        if (duplicatasEncontradas.length > 0) {
+            alertaDuplicidadeDiv.textContent = `⚠️ ATENÇÃO: Licitações duplicadas encontradas: ${duplicatasEncontradas.join(', ')}.`;
+            alertaDuplicidadeDiv.style.display = 'block';
+        } else {
+            alertaDuplicidadeDiv.style.display = 'none';
+        }
+        if (licitacoesAnteriores.length > 0) {
+            const anterioresMap = new Map(licitacoesAnteriores.map(l => [l[0], l]));
+            for (const nova of dadosOrdenadosParaConflitos) {
+                const id = (nova[0] || '').toUpperCase();
+                const tipo = id.startsWith('LE') ? 'LE' : id.startsWith('LP') ? 'LP' : '';
+                const numero = id.replace(/^(LE|LP)\s*/, '').trim();
+                const antiga = anterioresMap.get(id);
+                if (!antiga) {
+                    const chave = `${id}-nova`;
+                    if (!licitacoesNotificadas.has(chave)) {
+                        mostrarToast(`🔔 ${tipo} ${numero} adicionada!`);
+                        licitacoesNotificadas.add(chave);
+                    }
+                } else {
+                    // >>> CORREÇÃO: normalizar data e hora antes de comparar
+                    // Evita falso toast quando alguém digita "14/07/25" em vez de "14/07/2025"
+                    // ou "09h" em vez de "09h00".
+                    const dataNova = formatarDataBrasileira((nova[1] || '').trim());
+                    const dataAntiga = formatarDataBrasileira((antiga[1] || '').trim());
+                    const normalizarHora = (h) => {
+                        const s = (h || '').trim().toLowerCase().replace(/\s/g, '');
+                        if (!s) return '';
+                        // "9h" -> "09h00", "09h30" -> "09h30", "9:00" -> "09h00"
+                        let hh = 0, mm = 0;
+                        if (s.includes('h')) {
+                            const p = s.split('h');
+                            hh = Number(p[0]) || 0;
+                            mm = Number(p[1]) || 0;
+                        } else if (s.includes(':')) {
+                            const p = s.split(':');
+                            hh = Number(p[0]) || 0;
+                            mm = Number(p[1]) || 0;
+                        } else {
+                            hh = Number(s) || 0;
+                        }
+                        return String(hh).padStart(2,'0') + 'h' + String(mm).padStart(2,'0');
+                    };
+                    const horaNova = normalizarHora(nova[2]);
+                    const horaAntiga = normalizarHora(antiga[2]);
+                    const mudouData = dataNova !== dataAntiga;
+                    const mudouHora = horaNova !== horaAntiga;
+                    const chave = `${id}-${mudouData ? 'data' : ''}${mudouHora ? 'hora' : ''}`;
+                    if (!licitacoesNotificadas.has(chave) && (mudouData || mudouHora)) {
+                        if (mudouData && mudouHora) {
+                            mostrarToast(`📅🕒 ${tipo} ${numero} teve DATA e HORA alteradas!`);
+                        } else if (mudouData) {
+                            mostrarToast(`📅 ${tipo} ${numero} teve a DATA alterada!`);
+                        } else if (mudouHora) {
+                            mostrarToast(`🕒 ${tipo} ${numero} teve o HORÁRIO alterado!`);
+                        }
+                        licitacoesNotificadas.add(chave);
+                    }
+                }
+            }
+        }
+        licitacoesAnteriores = dadosOrdenadosParaConflitos.map(l => [...l]);
+        // >>> LETRA W: persiste histórico e Sets para sobreviver a F5 / reload do watchdog
+        try {
+            localStorage.setItem('licitacoesAnteriores', JSON.stringify(licitacoesAnteriores));
+            localStorage.setItem('licitacoesNotificadas', JSON.stringify(Array.from(licitacoesNotificadas)));
+            localStorage.setItem('licitacoesAlertadas', JSON.stringify(Array.from(licitacoesAlertadas)));
+        } catch (e) { /* localStorage cheio, ignorar silenciosamente */ }
+        aplicarFiltros();
+    }
+
+    function exibirPagina() {
+        // >>> ALTERAÇÃO: Reset do watchdog na virada de página
+        ultimaViradaDePagina = Date.now();
+
+        const painelCorpo = document.getElementById('painelCorpo');
+        const tituloPaginaDinamico = document.getElementById('tituloPaginaDinamico');
+        const infoPagina = document.getElementById('info-pagina');
+        if (!painelCorpo || !tituloPaginaDinamico || !infoPagina) return;
+        painelCorpo.innerHTML = '';
+        if (!dadosPaginados || dadosPaginados.length === 0 || !dadosPaginados[paginaAtual]) {
+            const noDataRow = document.createElement('tr');
+            const noDataCell = document.createElement('td');
+            noDataCell.colSpan = 7;
+            noDataCell.textContent = 'Nenhuma licitação encontrada ou dados não carregados.';
+            noDataCell.style.textAlign = 'center';
+            noDataCell.style.padding = '20px';
+            noDataRow.appendChild(noDataCell);
+            painelCorpo.appendChild(noDataRow);
+            infoPagina.textContent = `Página 0 de 0 — Total: 0 licitações`;
+            tituloPaginaDinamico.textContent = '';
+            tituloPaginaDinamico.style.display = 'none';
+            return;
+        }
+        const hojeString = AGORA.toLocaleDateString('pt-BR');
+        if (paginaAtual >= totalPaginasNormais) {
+            tituloPaginaDinamico.innerHTML = '<span style="color: var(--cor-adiada); text-shadow: 0 0 8px rgba(255, 0, 0, 0.35);">ADIADAS</span> <span style="color: white; margin: 0 4px;">|</span> <span style="color: var(--cor-agendada); text-shadow: 0 0 8px rgba(34, 221, 110, 0.3);">REALIZADAS</span>';
+            tituloPaginaDinamico.style.display = 'block';
+        } else {
+            tituloPaginaDinamico.textContent = '';
+            tituloPaginaDinamico.style.display = 'none';
+        }
+        const paginaAtualDados = dadosPaginados[paginaAtual] || [];
+        paginaAtualDados.forEach(linha => {
+            const tr = document.createElement('tr');
+            const dataFormatada = formatarDataBrasileira(linha[1] || '');
+            const ehHoje = dataFormatada === hojeString;
+            linha.forEach((celula, i) => {
+                const td = document.createElement('td');
+                td.className = 'celula';
+                if (ehHoje) td.classList.add('hoje');
+                if (i === 1) {
+                    td.textContent = celula || 'N/A'; // Já está formatada da base
+                    td.title = 'Data da licitação';
+                } else if (i === 0) {
+                    const id = celula || '';
+                    if (id.includes('LE')) td.classList.add('le');
+                    else if (id.includes('LP')) td.classList.add('lp');
+                    td.textContent = id || 'N/A';
+                    td.title = 'Identificador da licitação';
+                } else if (i === 4) {
+                    const originalStatus = celula || '';
+                    const dataLic = linha[1] || '';
+                    const horaLic = linha[2] || '';
+                    const dateTimeLic = parseDateTime(dataLic, horaLic);
+                    let displayStatus = originalStatus;
+                    let statusClass = '';
+                    if (dateTimeLic && (AGORA.getTime() - dateTimeLic.getTime()) >= TWO_HOURS_MS && originalStatus.includes('AGENDADA')) {
+                        displayStatus = 'REALIZADA';
+                        statusClass = 'realizada';
+                    } else if (originalStatus.includes('REABERTURA')) {
+                        statusClass = 'reabertura';
+                    } else if (originalStatus.includes('ADIADA')) {
+                        statusClass = 'adiada';
+                    } else if (originalStatus.includes('EM RECURSO')) {
+                        statusClass = 'em-recurso';
+                    } else if (originalStatus.includes('AGENDADA')) {
+                        statusClass = 'agendada';
+                    } else if (originalStatus.includes('REALIZADA')) {
+                        statusClass = 'realizada';
+                    }
+                    if (statusClass) td.classList.add(statusClass);
+                    td.textContent = displayStatus || 'N/A';
+                    td.title = 'Status da licitação';
+                } else if (i === 2) {
+                    const dataLic = parseDateTime(linha[1] || '', celula || '');
+                    if (dataLic) {
+                        const diffMinutos = (dataLic.getTime() - AGORA.getTime()) / (1000 * 60);
+                        if (diffMinutos > 0 && diffMinutos <= 30) td.classList.add('proximidade');
+                    }
+                    td.textContent = celula || 'N/A';
+                    td.title = 'Horário da licitação';
+                } else {
+                    if (i === 5) td.colSpan = 2;
+                    td.textContent = celula || 'N/A';
+                    td.title = i === 3 ? 'Agente responsável' : 'Descrição do objeto';
+                }
+                tr.appendChild(td);
+            });
+            painelCorpo.appendChild(tr);
+        });
+        infoPagina.textContent = `Página ${paginaAtual + 1} de ${dadosPaginados.length} — Total: ${dadosPaginados.flat().length} licitações`;
+        if (!rotacaoEmAndamento && rotacaoAtiva) {
+            clearTimeout(intervaloPagina);
+            let duracaoAtual;
+            if (paginaAtual === 0) duracaoAtual = duracoesPagina.primeiraPagina;
+            else if (paginaAtual === 1) duracaoAtual = duracoesPagina.segundaPagina;
+            else duracaoAtual = duracoesPagina.padraoOutrasPaginas;
+            rotacaoEmAndamento = true;
+            intervaloPagina = setTimeout(() => {
+                paginaAtual = (paginaAtual + 1) % dadosPaginados.length;
+                rotacaoEmAndamento = false;
+                exibirPagina();
+            }, duracaoAtual);
+        }
+    }
+
+    function verificarConflitos(dados) {
+        const mapa = new Map();
+        const conflitos = [];
+        const lpsByDateTime = new Map();
+        const allLPConflictKeys = [];
+        
+        dados.forEach(l => {
+            const licitacaoId = (l[0] || '').toUpperCase().trim();
+            const dataStr = l[1] || '';
+            const horaStr = l[2] || '';
+            const status = (l[4] || '').toUpperCase(); // Pega o status
+            const objeto = (l[5] || '').trim().toUpperCase();
+
+            // Apenas verifica conflitos em licitações ativas (não adiadas ou realizadas)
+            if (status !== 'ADIADA' && status !== 'REALIZADA') {
+                // Verificação de conflito geral (mesma data, hora e objeto)
+                const chaveGeral = `${formatarDataBrasileira(dataStr)}|${horaStr.trim()}|${objeto}`;
+                if (mapa.has(chaveGeral)) {
+                    const idConflitoGeral = mapa.get(chaveGeral);
+                    conflitos.push(`${idConflitoGeral} e ${licitacaoId}`);
+                } else {
+                    mapa.set(chaveGeral, licitacaoId);
+                }
+
+                // Verificação de conflito específica para LP (mesma data e hora)
+                if (licitacaoId.startsWith('LP')) {
+                    const chaveLPDateTime = `${formatarDataBrasileira(dataStr)}|${horaStr.trim()}`;
+                    if (!lpsByDateTime.has(chaveLPDateTime)) {
+                        lpsByDateTime.set(chaveLPDateTime, []);
+                    }
+                    lpsByDateTime.get(chaveLPDateTime).push(licitacaoId);
+                }
+            }
+        });
+
+        lpsByDateTime.forEach((lpList, dateTimeKey) => {
+            if (lpList.length > 1) {
+                lpList.sort(); 
+                for (let i = 0; i < lpList.length; i++) {
+                    for (let j = i + 1; j < lpList.length; j++) {
+                        const lp1 = lpList[i];
+                        const lp2 = lpList[j];
+                        const canonicalLPConflictKey = `${dateTimeKey}|${lp1},${lp2}`;
+                        if (!dismissedLPConflicts.has(canonicalLPConflictKey)) {
+                            allLPConflictKeys.push(canonicalLPConflictKey);
+                        }
+                    }
+                }
+            }
+        });
+        const alertaDiv = document.getElementById('alerta-conflito');
+        if (alertaDiv) {
+            if (conflitos.length > 0) {
+                let msg;
+                if (conflitos.length === 1) {
+                    msg = '⚠️ CONFLITO DETECTADO ⚠️: ' + conflitos[0] + ' possuem mesma Data, Horário e Objeto.';
+                } else {
+                    const lista = conflitos.map(c => '[' + c + ']').join(', ');
+                    msg = '⚠️ CONFLITOS DETECTADOS ⚠️: ' + lista + ' possuem mesmo Objeto, Data e Horário.';
+                }
+                alertaDiv.textContent = msg;
+                alertaDiv.style.display = 'block';
+            } else {
+                alertaDiv.textContent = '';
+                alertaDiv.style.display = 'none';
+            }
+        }
+        const alertaLPDiv = document.getElementById('alerta-lp-duplicado');
+        if (!alertaLPDiv) return;
+        const messagesToDisplay = new Set();
+        allLPConflictKeys.forEach(canonicalKey => {
+            const parts = canonicalKey.split('|');
+            const lpPair = parts[2].split(',');
+            messagesToDisplay.add('LP ' + lpPair[0].replace(/^LP\s*/, '') + ' e LP ' + lpPair[1].replace(/^LP\s*/, ''));
+        });
+        const finalLPMessages = Array.from(messagesToDisplay);
+        if (finalLPMessages.length > 0) {
+            let messageContent;
+            if (finalLPMessages.length === 1) {
+                messageContent = '⚠️ CONFLITO DE LP DETECTADO ⚠️: ' + finalLPMessages[0] + ' possuem mesma Data e Horário.';
+            } else {
+                const lista = finalLPMessages.map(m => '[' + m + ']').join(', ');
+                messageContent = '⚠️ CONFLITOS DE LP DETECTADOS ⚠️: ' + lista + ' possuem mesma Data e Horário.';
+            }
+            const keysToDismissOnInteraction = JSON.stringify(allLPConflictKeys);
+            
+            // Mitigação contra Falha de Segurança DOM XSS (injeção de Scripts nocivos da planilha)
+            alertaLPDiv.innerHTML = '';
+            const msgSpan = document.createElement('span');
+            msgSpan.textContent = messageContent;
+            
+            const fecharBtn = document.createElement('span');
+            fecharBtn.className = 'fechar';
+            fecharBtn.setAttribute('data-dismiss-keys', keysToDismissOnInteraction);
+            fecharBtn.textContent = '❎';
+            
+            fecharBtn.addEventListener('click', dismissLPConflictHandler);
+            
+            alertaLPDiv.appendChild(msgSpan);
+            alertaLPDiv.appendChild(fecharBtn);
+            alertaLPDiv.style.display = 'block';
+        } else {
+            alertaLPDiv.innerHTML = '';
+            alertaLPDiv.style.display = 'none';
+        }
+    }
+
+    function dismissLPConflictHandler(event) {
+        const keysToDismissStr = event.target.dataset.dismissKeys;
+        if (keysToDismissStr) {
+            try {
+                const keysToDismiss = JSON.parse(keysToDismissStr);
+                keysToDismiss.forEach(key => dismissedLPConflicts.add(key));
+                localStorage.setItem('dismissedLPConflicts', JSON.stringify(Array.from(dismissedLPConflicts)));
+            } catch (e) {
+                console.error("Erro ao analisar chaves de dispensa", e);
+            }
+        }
+        document.getElementById('alerta-lp-duplicado').style.display = 'none';
+        document.getElementById('alerta-lp-duplicado').innerHTML = '';
+    }
+    function verificarAlertasProximos(dadosCompletos) {
+        const alertaDiv = document.getElementById('alerta-iminente');
+        if (!alertaDiv) return;
+        let licitacoesParaAlertaCombinado = [];
+        if (alertaDiv.style.display === 'block' && !alertaIminenteTimeout) {
+            alertaDiv.style.display = 'none';
+        }
+        const licitacoesValidasParaColeta = dadosCompletos.filter(l => {
+            const status = (l[4] || '').toUpperCase();
+            const dataL = l[1] || '';
+            const horaL = l[2] || '';
+            const dateTimeL = parseDateTime(dataL, horaL);
+            const isPastL = dateTimeL && dateTimeL.getTime() < AGORA.getTime();
+            const isSpecialPastTender = isPastL && (status.includes('ADIADA') || status.includes('AGENDADA'));
+            return !isSpecialPastTender && !status.includes('ADIADA');
+        });
+        for (const licitacao of licitacoesValidasParaColeta) {
+            const [licitacaoId, dataStr, horaStr] = [licitacao[0], licitacao[1], licitacao[2]];
+            const normalizedDataStr = (dataStr || '').trim();
+            const normalizedHoraStr = (horaStr || '').trim().toLowerCase().replace(/\s/g, '');
+            const dateTimeLicitacao = parseDateTime(normalizedDataStr, normalizedHoraStr);
+            if (!dateTimeLicitacao) continue;
+            const diffMinutos = (dateTimeLicitacao.getTime() - AGORA.getTime()) / (1000 * 60);
+            const chaveAlerta = `${licitacaoId}|${normalizedDataStr}|${normalizedHoraStr}`;
+            // >>> AJUSTE: janela reduzida de -5 para -1 minuto.
+            // Assim o alerta "EM BREVE" não dispara mais para licitações que já começaram há minutos.
+            // O +11 mantém folga para o setInterval de 35s não perder nenhuma licitação.
+            if (diffMinutos > -1 && diffMinutos <= 11) {
+                if (!licitacoesAlertadas.has(chaveAlerta)) {
+                    const tipo = licitacaoId.startsWith('LE') ? 'LE' : licitacaoId.startsWith('LP') ? 'LP' : '';
+                    const numero = licitacaoId.replace(/^(LE|LP)\s*/, '').trim();
+                    licitacoesParaAlertaCombinado.push({
+                        id: chaveAlerta,
+                        displayString: `${tipo} ${numero} às ${horaStr}`
+                    });
+                }
+            }
+        }
+        if (licitacoesParaAlertaCombinado.length > 0) {
+            let mensagemAlerta;
+            if (licitacoesParaAlertaCombinado.length === 1) {
+                mensagemAlerta = '🚨 ATENÇÃO! LICITAÇÃO EM BREVE! - ' + licitacoesParaAlertaCombinado[0].displayString;
+            } else {
+                const lista = licitacoesParaAlertaCombinado.map(t => t.displayString).join(', ');
+                mensagemAlerta = '🚨 ATENÇÃO! LICITAÇÕES EM BREVE!: ' + lista + '!';
+            }
+            mostrarAlertaIminente(mensagemAlerta);
+            licitacoesParaAlertaCombinado.forEach(t => licitacoesAlertadas.add(t.id));
+        }
+    }
+    function toggleSound() {
+        soundEnabled = !soundEnabled;
+        const btn = document.getElementById('btnToggleSound');
+        const alertaSom = document.getElementById('alertaSom');
+        if (!btn || !alertaSom) return;
+        btn.textContent = soundEnabled ? '🔊' : '🔇';
+        const tip = document.getElementById('soundTooltip');
+        if (tip) tip.dataset.tooltip = soundEnabled ? 'Desativar som' : 'Ativar som';
+        alertaSom.muted = !soundEnabled;
+        if (soundEnabled && !audioUnlocked) {
+            if (alertaSom.readyState >= 2) {
+                alertaSom.play().then(() => {
+                    audioUnlocked = true;
+                    alertaSom.pause();
+                    alertaSom.currentTime = 0;
+                }).catch(err => {});
+            } else {
+                alertaSom.load();
+            }
+        }
+    }
+    function forcarAtualizacao() {
+        // >>> LETRA X: prevenir cliques duplos (desabilita botão por 2s)
+        const btn = document.getElementById('btnAtualizar');
+        if (btn) {
+            if (btn.disabled) return; // já está desabilitado, ignora clique
+            btn.disabled = true;
+            btn.style.opacity = '0.5';
+            btn.style.cursor = 'not-allowed';
+            setTimeout(() => {
+                btn.disabled = false;
+                btn.style.opacity = '';
+                btn.style.cursor = '';
+            }, 2000);
+        }
+        const mensagemAtualizar = document.getElementById('mensagem-atualizar');
+        if (mensagemAtualizar) {
+            mensagemAtualizar.textContent = 'Atualizando dados... Isso pode levar até 30 segundos devido a limitações do OpenSheet.';
+            mensagemAtualizar.classList.add('visivel');
+            setTimeout(() => {
+                mensagemAtualizar.classList.remove('visivel');
+                mensagemAtualizar.textContent = '';
+            }, 10000);
+        }
+        carregarDados();
+    }
+    
+    // --- INÍCIO: FUNÇÕES DE DOWNLOAD ---
+    function salvarArquivo(blob, nomeArquivo) {
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = nomeArquivo;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+    function obterDadosParaDownload(scope) {
+        const filtroLicValue = document.getElementById('filtroLicitação').value.toUpperCase();
+        const filtroStatusValue = document.getElementById('filtroStatus').value.toUpperCase();
+        const dadosProcessados = (cachedData || []).map(linha => {
+            const dataL = linha[1] || '', horaL = linha[2] || '', statusL = (linha[4] || '').toUpperCase();
+            const dateTimeL = parseDateTime(dataL, horaL);
+            if (dateTimeL && (AGORA.getTime() - dateTimeL.getTime()) >= TWO_HOURS_MS && statusL.includes('AGENDADA')) {
+                return [...linha.slice(0, 4), 'REALIZADA', linha[5]];
+            }
+            return linha;
+        });
+        const dadosFiltrados = dadosProcessados.filter(linha => {
+            const licitacao = (linha[0] || '').toUpperCase();
+            const status = (linha[4] || '').toUpperCase();
+            const objeto = (linha[5] || '').toUpperCase();
+            const passaLic = !filtroLicValue || licitacao.includes(filtroLicValue) || objeto.includes(filtroLicValue);
+            const passaStatus = !filtroStatusValue || status.includes(filtroStatusValue);
+            return passaLic && passaStatus;
+        });
+        if (scope === 'page') {
+            return dadosPaginados[paginaAtual] || [];
+        } else {
+            const normalAndFutureTenders = [];
+            const postponedTenders = [];
+            const realizedTenders = [];
+            dadosFiltrados.forEach(l => {
+                const statusL = (l[4] || '').toUpperCase();
+                if (statusL.includes('ADIADA')) postponedTenders.push(l);
+                else if (statusL.includes('REALIZADA')) realizedTenders.push(l);
+                else normalAndFutureTenders.push(l);
+            });
+            normalAndFutureTenders.sort((a, b) => (parseDateTime(a[1], a[2]) || 0) - (parseDateTime(b[1], b[2]) || 0));
+            postponedTenders.sort((a, b) => (parseDateTime(b[1], b[2]) || 0) - (parseDateTime(a[1], a[2]) || 0));
+            realizedTenders.sort((a, b) => (parseDateTime(b[1], b[2]) || 0) - (parseDateTime(a[1], a[2]) || 0));
+            return [...normalAndFutureTenders, ...postponedTenders, ...realizedTenders];
+        }
+    }
+    function gerarExcel(dados, nomeArquivo) {
+        const cabecalho = ["LICITAÇÃO", "DATA", "HORA", "AGENTE", "STATUS", "OBJETO"];
+        const dadosFormatados = dados.map(linha => [
+            linha[0] || '', formatarDataBrasileira(linha[1] || ''), linha[2] || '', linha[3] || '', linha[4] || '', linha[5] || ''
+        ]);
+        const worksheet = XLSX.utils.aoa_to_sheet([cabecalho, ...dadosFormatados]);
+        for (let key in worksheet) {
+            if (key[0] === '!') continue;
+            worksheet[key].s = { 
+                font: { name: "Tahoma", sz: 12 }, 
+                alignment: { horizontal: key.startsWith('F') ? "justify" : "center", vertical: "center", wrapText: true } 
+            };
+        }
+        worksheet['!cols'] = [{wch:16}, {wch:14}, {wch:10}, {wch:16}, {wch:16}, {wch:55}];
+        const workbook = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(workbook, worksheet, "Licitações");
+        XLSX.writeFile(workbook, `${nomeArquivo}.xlsx`);
+    }
+    function gerarPDF(dados, nomeArquivo) {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({ orientation: 'landscape', unit: 'pt', format: 'a4' });
+        const cabecalho = [["Licitação", "Data", "Hora", "Agente", "Status", "Objeto"]];
+        const corpo = dados.map(linha => [
+            linha[0] || '', formatarDataBrasileira(linha[1] || ''), linha[2] || '', linha[3] || '', linha[4] || '', linha[5] || ''
+        ]);
+        doc.autoTable({
+            head: cabecalho, body: corpo, 
+            styles: { font: 'helvetica', fontSize: 12, halign: 'center', valign: 'middle' }, 
+            headStyles: { fillColor: [30, 64, 89], halign: 'center' }, 
+            columnStyles: { 5: { cellWidth: 'auto', halign: 'justify' } },
+            didDrawPage: (data) => { 
+                doc.setFontSize(14);
+                doc.text(`Painel de Licitações - ${new Date().toLocaleString('pt-BR')}`, data.settings.margin.left, 25); 
+            }
+        });
+        doc.save(`${nomeArquivo}.pdf`);
+    }
+    async function gerarWord(dados, nomeArquivo) {
+        const { Document, Packer, Paragraph, Table, TableCell, TableRow, WidthType, AlignmentType, TextRun } = docx;
+        const cabecalho = ["LICITAÇÃO", "DATA", "HORA", "AGENTE", "STATUS", "OBJETO"];
+
+        const makeRun = (text, bold = false) => new TextRun({ text: text, font: "Tahoma", size: 24, bold: bold });
+        const makeP = (text, isObj = false, bold = false) => new Paragraph({
+            children: [makeRun(text, bold)],
+            alignment: isObj ? AlignmentType.JUSTIFIED : AlignmentType.CENTER
+        });
+
+        const linhas = dados.map(linha => new TableRow({
+            children: [
+                new TableCell({ children: [makeP(linha[0] || '')] }), new TableCell({ children: [makeP(formatarDataBrasileira(linha[1] || ''))] }),
+                new TableCell({ children: [makeP(linha[2] || '')] }), new TableCell({ children: [makeP(linha[3] || '')] }),
+                new TableCell({ children: [makeP(linha[4] || '')] }), new TableCell({ children: [makeP(linha[5] || '', true)] }),
+            ],
+        }));
+        const tabela = new Table({
+            rows: [ new TableRow({ children: cabecalho.map(texto => new TableCell({ children: [makeP(texto, false, true)] })), tableHeader: true, }), ...linhas ],
+            width: { size: 100, type: WidthType.PERCENTAGE, },
+        });
+        const doc = new Document({
+            sections: [{ children: [ new Paragraph({ children: [new TextRun({ text: `Painel de Licitações - ${new Date().toLocaleString('pt-BR')}`, font: "Tahoma", size: 28, bold: true })], alignment: AlignmentType.CENTER }), tabela ] }]
+        });
+        const blob = await Packer.toBlob(doc);
+        salvarArquivo(blob, `${nomeArquivo}.docx`);
+    }
+
+    // >>> LETRA T: Loader dinâmico de libs de download (carrega só quando necessário)
+    const _libsCarregadas = { xlsx: false, jspdf: false, docx: false };
+    function carregarScript(url) {
+        return new Promise((resolve, reject) => {
+            const s = document.createElement('script');
+            s.src = url;
+            s.async = true;
+            s.onload = () => resolve();
+            s.onerror = () => reject(new Error('Falha ao carregar: ' + url));
+            document.head.appendChild(s);
+        });
+    }
+    async function garantirLib(format) {
+        if (format === 'excel' && !_libsCarregadas.xlsx) {
+            await carregarScript('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js');
+            _libsCarregadas.xlsx = true;
+        } else if (format === 'pdf' && !_libsCarregadas.jspdf) {
+            await carregarScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+            await carregarScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js');
+            _libsCarregadas.jspdf = true;
+        } else if (format === 'word' && !_libsCarregadas.docx) {
+            await carregarScript('https://unpkg.com/docx@7.3.0/build/index.js');
+            _libsCarregadas.docx = true;
+        }
+    }
+
+    async function iniciarDownload(scope, format) {
+        const dados = obterDadosParaDownload(scope);
+        if (dados.length === 0) {
+            mostrarToast("⚠️ Não há dados para baixar.");
+            return;
+        }
+        const dataAtual = new Date().toISOString().slice(0, 10);
+        const nomeBase = `Painel_Licitacoes_${scope === 'page' ? `Pagina_${paginaAtual + 1}` : 'Completo'}_${dataAtual}`;
+        mostrarToast(`📥 Preparando download em ${format.toUpperCase()}...`);
+        try {
+            await garantirLib(format);
+            if (format === 'excel') gerarExcel(dados, nomeBase);
+            else if (format === 'pdf') gerarPDF(dados, nomeBase);
+            else if (format === 'word') gerarWord(dados, nomeBase);
+        } catch (error) {
+            console.error("Erro ao gerar arquivo:", error);
+            mostrarToast("❌ Erro ao gerar o arquivo. Verifique a internet.");
+        }
+    }
+    // --- FIM: FUNÇÕES DE DOWNLOAD ---
+    
+    // === WATCHDOG / CÃO DE GUARDA + RELOAD PREVENTIVO ===
+    // Se a página não virar por 3 minutos E a rotação estiver ativa, força recarregamento.
+    // Também faz reload preventivo entre 3h-4h da manhã se o painel já está rodando há >24h
+    // (previne vazamentos em PCs deixados ligados por 14 dias seguidos).
+    const _inicioPagina = Date.now();
+    let _reloadPreventivoFeito = false;
+
+    setInterval(() => {
+        // >>> LETRA J: respeita pausa manual do usuário
+        if (rotacaoAtiva) {
+            const tempoLimite = 3 * 60 * 1000; // 3 minutos
+            const tempoSemVirar = Date.now() - ultimaViradaDePagina;
+            if (tempoSemVirar > tempoLimite) {
+                console.warn("Watchdog: Painel travado detectado. Recarregando...", {
+                    tempoSemVirar, rotacaoAtiva, paginaAtual, totalPaginas: dadosPaginados.length
+                });
+                window.location.reload();
+                return;
+            }
+        }
+
+        // >>> RELOAD PREVENTIVO NA MADRUGADA
+        // Só dispara entre 3h e 4h da manhã (horário de SP), e só depois de 24h rodando.
+        const horasRodando = (Date.now() - _inicioPagina) / (1000 * 60 * 60);
+        if (!_reloadPreventivoFeito && horasRodando > 24) {
+            let horaAtualSP;
+            try {
+                horaAtualSP = parseInt(new Date().toLocaleString('en-US', { timeZone: 'America/Sao_Paulo', hour: '2-digit', hour12: false }), 10);
+            } catch (e) { horaAtualSP = new Date().getHours(); }
+            if (horaAtualSP === 3) {
+                _reloadPreventivoFeito = true; // evita loop se o reload não acontecer em milissegundos
+                console.log("Reload preventivo: painel rodando há", horasRodando.toFixed(1), "horas. Reiniciando às 3h.");
+                window.location.reload();
+            }
+        }
+    }, 60000); // Checa a cada 1 minuto
+
+    // >>> LETRA N: FAXINA PERIÓDICA DOS SETS (evita vazamento ao longo de 5+ dias)
+    // A cada 1 hora, remove entradas de licitações cuja data já passou há mais de 48h.
+    setInterval(() => {
+        const limite = Date.now() - (48 * 60 * 60 * 1000);
+        const dadosAtuais = cachedData || [];
+        const mapaDatas = new Map();
+        dadosAtuais.forEach(l => {
+            const id = ((l[0] || '') + '').toUpperCase();
+            const dt = parseDateTime(l[1], l[2]);
+            if (dt) mapaDatas.set(id, dt.getTime());
+        });
+
+        let removidasN = 0, removidasA = 0;
+
+        licitacoesNotificadas.forEach(chave => {
+            // Chaves são tipo "LE 105/2025-data", "LP 158/2025-hora", "LP 177/2025-nova"
+            const id = chave.split('-')[0].toUpperCase();
+            const ts = mapaDatas.get(id);
+            if (ts === undefined) {
+                // Licitação não existe mais na planilha: pode limpar
+                licitacoesNotificadas.delete(chave);
+                removidasN++;
+            } else if (ts < limite) {
+                licitacoesNotificadas.delete(chave);
+                removidasN++;
+            }
+        });
+
+        licitacoesAlertadas.forEach(chave => {
+            // Chaves são tipo "LE 105/2025|14/07/2025|09h00"
+            const id = (chave.split('|')[0] || '').toUpperCase();
+            const ts = mapaDatas.get(id);
+            if (ts === undefined || ts < limite) {
+                licitacoesAlertadas.delete(chave);
+                removidasA++;
+            }
+        });
+
+        if (removidasN > 0 || removidasA > 0) {
+            console.log(`Faxina de Sets: ${removidasN} notificações e ${removidasA} alertas removidos. Restantes: notificadas=${licitacoesNotificadas.size}, alertadas=${licitacoesAlertadas.size}`);
+        }
+    }, 60 * 60 * 1000); // a cada 1 hora
+
+    function inicializar() {
+        const storedDismissed = localStorage.getItem('dismissedLPConflicts');
+        if (storedDismissed) {
+            try {
+                dismissedLPConflicts = new Set(JSON.parse(storedDismissed));
+            } catch (e) {
+                console.error("Falha ao analisar conflitos de LP dispensados do localStorage", e);
+                localStorage.removeItem('dismissedLPConflicts');
+            }
+        }
+        const erro = document.getElementById('erro');
+        if (!erro) return;
+        erro.textContent = "📺 Clique no botão 'Tela Cheia' para ativar o modo de tela cheia.";
+        atualizarRelogio();
+        atualizarStatusRede();
+        window.addEventListener('online', atualizarStatusRede);
+        window.addEventListener('offline', atualizarStatusRede);
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('./sw.js').catch(err => {
+                erro.textContent = `⚠️ Falha ao registrar Service Worker: ${err.message}.`;
+            });
+        } else {
+            erro.textContent = '⚠️ Este navegador não suporta Service Workers. Funcionalidade offline não estará disponível.';
+        }
+        document.getElementById('btnAtualizar').addEventListener('click', forcarAtualizacao);
+        document.getElementById('filtroLicitação').addEventListener('input', debounce(aplicarFiltros, 300));
+        document.getElementById('filtroStatus').addEventListener('change', aplicarFiltros);
+        document.getElementById('btnToggleSound').addEventListener('click', toggleSound);
+        
+        const btnDownload = document.getElementById('btnDownload');
+        const downloadMenu = document.getElementById('download-menu');
+        if (btnDownload && downloadMenu) {
+            btnDownload.addEventListener('click', (event) => {
+                event.stopPropagation();
+                const isVisible = downloadMenu.style.display === 'block';
+                downloadMenu.style.display = isVisible ? 'none' : 'block';
+            });
+            document.querySelectorAll('.download-option').forEach(button => {
+                button.addEventListener('click', () => {
+                    const scope = button.dataset.scope;
+                    const format = button.dataset.format;
+                    iniciarDownload(scope, format);
+                    downloadMenu.style.display = 'none';
+                });
+            });
+            document.addEventListener('click', (event) => {
+                if (!downloadMenu.contains(event.target) && event.target !== btnDownload) {
+                    downloadMenu.style.display = 'none';
+                }
+            });
+        }
+        
+        document.body.addEventListener('click', () => {
+            if (!audioUnlocked) {
+                const alertaSom = document.getElementById('alertaSom');
+                if (alertaSom && alertaSom.readyState >= 2) {
+                    alertaSom.play().then(() => {
+                        audioUnlocked = true;
+                        alertaSom.pause();
+                        alertaSom.currentTime = 0;
+                    }).catch(err => {});
+                }
+            }
+        }, { once: true });
+        carregarDados();
+        setInterval(carregarDados, 35000);
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+        const texto = 'PAINEL DE LICITAÇÕES';
+        const container = document.getElementById('painelAnimado');
+        texto.split('').forEach((char, i) => {
+            const span = document.createElement('span');
+            // usa espaço não quebrável para preservar spacing
+            span.textContent = char === ' ' ? '\u00A0'.replace('\\u00A0', '\u00A0') : char;
+            span.style.animationDelay = `${0.1 + i * 0.08}s`;
+            container.appendChild(span);
+        });
+
+        // >>> LETRA M: pré-carrega dados em paralelo à intro (7s)
+        // Restaura cache antigo já na UI (se houver) e dispara primeira busca.
+        // Assim, quando a intro terminar, o painel já pode aparecer preenchido.
+        if (cachedData && Array.isArray(cachedData) && cachedData.length > 0) {
+            try { atualizarPainel(cachedData); } catch (e) { console.warn("Preload de cache falhou:", e); }
+        }
+        // Dispara o primeiro carregarDados em background (não bloqueia a intro)
+        try { carregarDados(); } catch (e) { console.warn("Preload de fetch falhou:", e); }
+
+        setTimeout(() => {
+            document.getElementById('intro').classList.add('fade-out');
+        }, 5500);
+        // Timeline:
+        //  5500ms → intro começa a sumir (0.6s)
+        //  6100ms → troca intro → painelReal
+        setTimeout(() => {
+            document.getElementById('intro').style.display = 'none';
+            document.getElementById('painelReal').style.display = 'block';
+            inicializar();
+        }, 6100);
+    });
+    document.getElementById('infoIcon').addEventListener('click', function() {
+        document.getElementById('infoWindow').style.display = 'block';
+    });
+    document.getElementById('fecharInfo').addEventListener('click', function() {
+        document.getElementById('infoWindow').style.display = 'none';
+    });
+
+    // === Neve sazonal (13/11 a 03/02) ===
+    (function() {
+        // Evita a neve se o usuário prefere pouca animação
+        const reduceMotion = window.matchMedia &&
+          window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        const now = new Date();
+        const inSeason =
+          (now >= new Date(now.getFullYear(), 10, 25)) || // 25 de novembro
+          (now <= new Date(now.getFullYear(), 0, 3, 23, 59)); // 3 de janeiro
+
+        if (reduceMotion || !inSeason) return;
+
+        const snowContainer = document.getElementById('snow');
+        if (!snowContainer) return;
+
+        const flakeCount = Math.min(
+            Math.max(Math.round((window.innerWidth * window.innerHeight) / 12000), 60),
+            150
+        );
+
+        for (let i = 0; i < flakeCount; i++) {
+            const flake = document.createElement('div');
+            flake.className = 'flake';
+            flake.style.left = (Math.random() * 100) + 'vw';
+            const size = 4 + Math.random() * 6; // flocos de 4px a 10px
+            flake.style.width = flake.style.height = size + 'px';
+            flake.style.animationDuration = (6 + Math.random() * 10) + 's';
+            flake.style.animationDelay = (Math.random() * 5) + 's';
+            flake.style.opacity = (0.4 + Math.random() * 0.6).toFixed(2);
+            snowContainer.appendChild(flake);
+        }
+    })();
+
+    // === Tema natalino sazonal (13/11 a 03/02) ===
+    (function () {
+        const now = new Date();
+        const inSeason =
+            (now >= new Date(now.getFullYear(), 10, 25)) || // 25 de novembro
+            (now <= new Date(now.getFullYear(), 0, 3, 23, 59)); // 3 de janeiro
+
+        if (!inSeason) return;
+        document.body.classList.add('tema-natal');
+    })();
+</script>
+</body>
+</html>

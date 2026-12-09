@@ -1,0 +1,17 @@
+/sw.js
+  Cache-Control: max-age=0, must-revalidate
+  Content-Type: application/javascript
+/index.html
+  Cache-Control: max-age=0, must-revalidate
+/beep.mp3
+  Cache-Control: public, max-age=604800
+/*
+  Permissions-Policy: fullscreen=(self)
+
+/manifest.json
+  Content-Type: application/manifest+json
+  Cache-Control: max-age=0, must-revalidate
+
+/icon-512.png
+  Content-Type: image/png
+  Cache-Control: public, max-age=604800

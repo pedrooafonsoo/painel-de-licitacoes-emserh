@@ -1,0 +1,48 @@
+name: Atualizar licitações
+
+on:
+  schedule:
+    # O GitHub usa horário UTC. Brasília = UTC-3 (soma 3 horas para converter).
+    # Horas cheias, Brasília 8h às 19h  (UTC 11h às 22h)
+    - cron: "0 11-22 * * *"
+    # E meia, Brasília 8h30 9h30 10h30 11h30  (UTC 11h30 a 14h30)
+    - cron: "30 11-14 * * *"
+    # E meia, Brasília 13h30 14h30 15h30 16h30 17h30  (UTC 16h30 a 20h30)
+    - cron: "30 16-20 * * *"
+  workflow_dispatch: {}   # botão "Run workflow" para atualizar na hora
+
+permissions:
+  contents: write
+
+concurrency:
+  group: atualizar-licitacoes
+  cancel-in-progress: false
+
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar leitor de PDF
+        run: pip install -r coletor/requirements.txt
+
+      - name: Buscar licitações no portal da EMSERH
+        run: python coletor/coletar.py
+
+      - name: Salvar se mudou
+        run: |
+          git config user.name "coletor-licitacoes"
+          git config user.email "coletor-licitacoes@users.noreply.github.com"
+          git add dados/
+          if git diff --cached --quiet -- dados/licitacoes.json dados/agentes_cache.json; then
+            echo "Nada mudou no portal desde a última coleta."
+          else
+            git commit -m "Licitações atualizadas em $(TZ=America/Sao_Paulo date '+%d/%m/%Y %H:%M')"
+            git push
+          fi
