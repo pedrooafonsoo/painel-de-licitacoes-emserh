@@ -256,8 +256,6 @@
             --cor-fundo-cabecalho-claro: #2a6aa3;   /* usado em gradientes */
             --cor-texto-principal: #fff;
             --cor-adiada: red;
-            --cor-em-recurso-fundo: #e6b800;
-            --cor-em-recurso-texto: #000;
             --cor-agendada: #00ff00;
             --cor-le: #66ccff;
             --cor-lp: #e0e0e0;
@@ -509,10 +507,11 @@
             font-weight: bold;
             text-shadow: 0 0 8px rgba(255, 255, 0, 0.4);
         }
+        /* Texto colorido como os outros status (o fundo da célula é sempre escuro) */
         .em-recurso {
-            background-color: var(--cor-em-recurso-fundo);
-            color: #000;
+            color: #ff9800;
             font-weight: bold;
+            text-shadow: 0 0 8px rgba(255, 152, 0, 0.4);
         }
         .agendada {
             color: var(--cor-agendada);
