@@ -3419,6 +3419,16 @@
   "tipo": "aviso",
   "v": 2
  },
+ "0d5ddb23-d363-4ab6-8cf6-276eb89926dd": {
+  "agente": "Marcia Joyce Oliveira Bizerra",
+  "assinado": "09/12/2026",
+  "data": "",
+  "hora": "",
+  "motivo": "A pedido do setor demandante",
+  "numero_doc": "208/2026",
+  "tipo": "adiada_ud",
+  "v": 3
+ },
  "0d60e722-8c23-4510-8ac9-9b40cda87516": {
   "agente": "Lauro César Costa",
   "assinado": "25/04/2016",
@@ -7899,6 +7909,18 @@
   "tipo": "aviso",
   "v": 2
  },
+ "211b13f1-1210-414a-8c3e-ec9ff9d562f1": {
+  "assinado": "09/12/2026",
+  "assunto": "Resultado da análise documental da proposta de preços readequada e da apresentação do corpo clínico",
+  "numero_doc": "171/2026",
+  "reab_data": "",
+  "reab_hora": "",
+  "reab_tipo": "mudanca",
+  "recurso": "",
+  "tipo": "notificacao",
+  "v": 3,
+  "vn": 3
+ },
  "211f11e8-20a8-4bf5-ae66-b1c4396ad71b": {
   "agente": "",
   "assinado": "03/05/2021",
@@ -11752,6 +11774,18 @@
   "numero_doc": "9/2023",
   "tipo": "aviso",
   "v": 2
+ },
+ "327a4c1e-852e-484f-9a04-62977678fe55": {
+  "assinado": "09/12/2026",
+  "assunto": "CONVOCAÇÃO PARA APRESENTAÇÃO DE DOCUMENTAÇÃO",
+  "numero_doc": "184/2026",
+  "reab_data": "",
+  "reab_hora": "",
+  "reab_tipo": "mudanca",
+  "recurso": "",
+  "tipo": "notificacao",
+  "v": 3,
+  "vn": 3
  },
  "329c3e80-8f40-4e19-884a-2d5a354bca53": {
   "assinado": "14/01/2026",
@@ -20627,6 +20661,16 @@
   "motivo": "",
   "numero_doc": "153/2020",
   "tipo": "aviso",
+  "v": 3
+ },
+ "58707076-a255-4a53-ac43-630448ea6040": {
+  "agente": "Francisco Assis do Amaral Neto",
+  "assinado": "09/12/2026",
+  "data": "",
+  "hora": "",
+  "motivo": "IMPUGNAÇÃO AO EDITAL",
+  "numero_doc": "110/2026",
+  "tipo": "adiada_ud",
   "v": 3
  },
  "58746857-72e2-49c4-8ea7-7370b1f284a8": {
@@ -29728,6 +29772,16 @@
   "tipo": "notificacao",
   "v": 3,
   "vn": 3
+ },
+ "7f2948cf-e033-4713-9b8d-e8a04a3d73e5": {
+  "agente": "Edynaira Fernandes Rocha de Oliveira Sousa",
+  "assinado": "09/12/2026",
+  "data": "",
+  "hora": "",
+  "motivo": "Correção do Novo Edital",
+  "numero_doc": "35/2026",
+  "tipo": "adiada_ud",
+  "v": 3
  },
  "7f2e651a-839a-4a0c-b9ef-dc842d0144b6": {
   "agente": "Francisco Assis do Amaral Neto",
@@ -40214,6 +40268,18 @@
   "tipo": "aviso",
   "v": 2
  },
+ "aead3c8e-90db-4013-acb4-73db58866c64": {
+  "assinado": "09/12/2026",
+  "assunto": "PEDIDO DE DESISTÊNCIA PELA EMPRESA ARREMATANTE",
+  "numero_doc": "144/2026",
+  "reab_data": "11/12/2026",
+  "reab_hora": "16h30",
+  "reab_tipo": "reabertura",
+  "recurso": "",
+  "tipo": "notificacao",
+  "v": 3,
+  "vn": 3
+ },
  "aebe0239-face-45a8-b398-b0d33a6dacf3": {
   "agente": "Lauro César Costa",
   "assinado": "03/05/2022",
@@ -48096,6 +48162,18 @@
   "tipo": "aviso",
   "v": 2
  },
+ "cf4fe28c-2c7a-4baa-a1a1-c722103a8772": {
+  "assinado": "09/12/2026",
+  "assunto": "Resultado da Análise Documental da Proposta de Preços Readequada e da Apresentação do Corpo Clínico",
+  "numero_doc": "139/2026",
+  "reab_data": "",
+  "reab_hora": "",
+  "reab_tipo": "mudanca",
+  "recurso": "",
+  "tipo": "notificacao",
+  "v": 3,
+  "vn": 3
+ },
  "cf5810b8-e64c-42ab-ad4e-35e574239630": {
   "agente": "Fernando Wlysses Filgueira da Conceição",
   "assinado": "06/10/2025",
@@ -50641,6 +50719,18 @@
   "numero_doc": "27/2017",
   "tipo": "aviso",
   "v": 3
+ },
+ "d9b2ec04-e00e-4690-9192-bfc8a94799a4": {
+  "assinado": "09/12/2026",
+  "assunto": "Resultado da Análise Documental da Proposta de Preços Readequada e da Apresentação do Corpo Clínico",
+  "numero_doc": "193/2026",
+  "reab_data": "",
+  "reab_hora": "",
+  "reab_tipo": "mudanca",
+  "recurso": "",
+  "tipo": "notificacao",
+  "v": 3,
+  "vn": 3
  },
  "d9b85d48-ce45-4095-ac12-1aba3ceab211": {
   "assinado": "08/07/2025",
