@@ -1,4 +1,32 @@
 {
+ "6079": [
+  [
+   "11/12/2026 00:58",
+   "data",
+   "26/08/2025 9h",
+   "07/01/2027 8h30"
+  ],
+  [
+   "11/12/2026 00:58",
+   "situacao",
+   "Adiado Até Ulterior Deliberação",
+   "Agendada"
+  ],
+  [
+   "11/12/2026 00:58",
+   "arquivo_novo",
+   "",
+   "NOVO_EDITAL.1.pdf",
+   "3cbc5e1e-cf28-4630-94f4-dac7c2801ffa"
+  ],
+  [
+   "11/12/2026 00:58",
+   "arquivo_novo",
+   "",
+   "AVISO_DE_REMARCACAO.pdf",
+   "3c58fedf-ca62-4036-a5fe-0eccdcaaec61"
+  ]
+ ],
  "6143": [
   [
    "09/12/2026 22:10",
@@ -100,6 +128,28 @@
    "aead3c8e-90db-4013-acb4-73db58866c64"
   ]
  ],
+ "6720": [
+  [
+   "11/12/2026 00:58",
+   "situacao",
+   "Em Andamento",
+   "Homologado"
+  ],
+  [
+   "11/12/2026 00:58",
+   "arquivo_novo",
+   "",
+   "HOMOLOGACAO.pdf",
+   "64f78dd3-d717-4fe6-b645-717db3f37946"
+  ],
+  [
+   "11/12/2026 00:58",
+   "arquivo_novo",
+   "",
+   "RESULTADO_DA_LICITACAO.pdf",
+   "c389112d-ed41-40d7-889e-bd67bf55a15e"
+  ]
+ ],
  "6732": [
   [
    "09/12/2026 22:10",
@@ -116,6 +166,21 @@
    "",
    "NOTIFICACAO_002.pdf",
    "327a4c1e-852e-484f-9a04-62977678fe55"
+  ]
+ ],
+ "6759": [
+  [
+   "11/12/2026 00:58",
+   "situacao",
+   "Agendada",
+   "Adjudicado"
+  ],
+  [
+   "11/12/2026 00:58",
+   "arquivo_novo",
+   "",
+   "NOTIFICACAO_001.pdf",
+   "6503ce0f-5aea-4958-ad9e-f82242126fec"
   ]
  ],
  "6766": [

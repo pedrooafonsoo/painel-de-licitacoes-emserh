@@ -14143,6 +14143,16 @@
   "tipo": "aviso",
   "v": 3
  },
+ "3c58fedf-ca62-4036-a5fe-0eccdcaaec61": {
+  "agente": "Rafael Costa Nascimento",
+  "assinado": "04/12/2026",
+  "data": "07/01/2027",
+  "hora": "8h30",
+  "motivo": "",
+  "numero_doc": "174/2025",
+  "tipo": "remarcacao",
+  "v": 3
+ },
  "3c6e6867-1056-40d1-8fbb-2d495a4527b4": {
   "agente": "Rafael Costa Nascimento",
   "assinado": "01/09/2026",
@@ -23803,6 +23813,18 @@
   "tipo": "remarcacao",
   "v": 2
  },
+ "6503ce0f-5aea-4958-ad9e-f82242126fec": {
+  "assinado": "10/12/2026",
+  "assunto": "Resultado da Análise Documental da Proposta de Preços Readequada e da Apresentação do Corpo Clínico",
+  "numero_doc": "189/2026",
+  "reab_data": "",
+  "reab_hora": "",
+  "reab_tipo": "mudanca",
+  "recurso": "",
+  "tipo": "notificacao",
+  "v": 3,
+  "vn": 3
+ },
  "651f175f-5029-403c-b6dd-799e000b4faa": {
   "agente": "",
   "assinado": "26/01/2021",
@@ -28468,6 +28490,16 @@
   "numero_doc": "80/2019",
   "tipo": "aviso",
   "v": 2
+ },
+ "7961d55a-0888-4900-aebf-abe107dc159e": {
+  "agente": "Marcia Joyce Oliveira Bizerra",
+  "assinado": "04/12/2026",
+  "data": "06/01/2027",
+  "hora": "14h30",
+  "motivo": "",
+  "numero_doc": "222/2026",
+  "tipo": "aviso",
+  "v": 3
  },
  "79634724-91ea-409b-8408-e4e23d43ea83": {
   "assinado": "09/02/2026",
