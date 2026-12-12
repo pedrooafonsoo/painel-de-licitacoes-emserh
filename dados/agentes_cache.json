@@ -377,6 +377,16 @@
   "tipo": "aviso",
   "v": 2
  },
+ "01857faa-9851-4088-bb42-98cd4b0b654e": {
+  "agente": "Thyago Monte Souza",
+  "assinado": "04/12/2026",
+  "data": "06/01/2027",
+  "hora": "10h30",
+  "motivo": "",
+  "numero_doc": "223/2026",
+  "tipo": "aviso",
+  "v": 3
+ },
  "0187d0d8-2f3c-4a7f-8a5a-99f4f652a29d": {
   "agente": "Lauro César Costa",
   "assinado": "04/05/2022",
@@ -1044,6 +1054,18 @@
   "numero_doc": "76/2021",
   "tipo": "aviso",
   "v": 3
+ },
+ "03e14542-4621-4de7-a9f5-76c6a80ad5fe": {
+  "assinado": "11/12/2026",
+  "assunto": "Inabilitação da empresa arrematante por NÃO apresentar a documentação Corpo Clínico no prazo do item 12 do edital",
+  "numero_doc": "162/2026",
+  "reab_data": "",
+  "reab_hora": "",
+  "reab_tipo": "mudanca",
+  "recurso": "",
+  "tipo": "notificacao",
+  "v": 3,
+  "vn": 3
  },
  "03e54390-df99-43c7-b057-a02c8160780a": {
   "agente": "Edynaira Fernandes Rocha de Oliveira Sousa",
@@ -4364,6 +4386,18 @@
   "numero_doc": "49/2024",
   "tipo": "aviso",
   "v": 2
+ },
+ "11ffa1ad-fb21-415d-89cd-b285968f1e97": {
+  "assinado": "11/12/2026",
+  "assunto": "Resultado da Análise Documental da Proposta de Preços Readequada e da Apresentação do Corpo Clínico",
+  "numero_doc": "174/2026",
+  "reab_data": "",
+  "reab_hora": "",
+  "reab_tipo": "mudanca",
+  "recurso": "",
+  "tipo": "notificacao",
+  "v": 3,
+  "vn": 3
  },
  "121ab1d2-f1ec-4d4e-8aea-352047f72f54": {
   "agente": "Lauro César Costa",
@@ -29089,6 +29123,16 @@
   "v": 3,
   "vn": 3
  },
+ "7baede04-fe86-4b18-b4d4-ab308ac8972d": {
+  "agente": "Thyago Monte Souza",
+  "assinado": "01/12/2026",
+  "data": "04/01/2027",
+  "hora": "9h",
+  "motivo": "",
+  "numero_doc": "209/2026",
+  "tipo": "aviso",
+  "v": 3
+ },
  "7bcc0352-1ff6-4f0e-9ed6-5a2cbd4d05bd": {
   "assinado": "08/11/2024",
   "assunto": "",
@@ -42190,6 +42234,16 @@
   "tipo": "adiada_ud",
   "v": 2
  },
+ "b60bca3d-f662-40b8-8bed-ec8cc05c32ef": {
+  "agente": "Valeska Moreira Lindoso Bezerra",
+  "assinado": "04/12/2026",
+  "data": "21/12/2026",
+  "hora": "9h",
+  "motivo": "",
+  "numero_doc": "211/2026",
+  "tipo": "aviso",
+  "v": 3
+ },
  "b615c761-7a11-421f-8cdb-b3d9e5ee89ba": {
   "agente": "",
   "assinado": "17/11/2023",
@@ -43055,6 +43109,18 @@
   "numero_doc": "",
   "tipo": "aviso",
   "v": 3
+ },
+ "ba02d085-7b40-40f0-b56a-22e5ad6d26d7": {
+  "assinado": "11/12/2026",
+  "assunto": "AVISO DOS PRAZOS RECURSAIS",
+  "numero_doc": "191/2026",
+  "reab_data": "",
+  "reab_hora": "",
+  "reab_tipo": "mudanca",
+  "recurso": "aberto",
+  "tipo": "notificacao",
+  "v": 3,
+  "vn": 3
  },
  "ba03ec60-6bbc-417b-bb4f-a5a8e080ea3c": {
   "agente": "Vanessa Leite Maranhão",

@@ -128,6 +128,28 @@
    "aead3c8e-90db-4013-acb4-73db58866c64"
   ]
  ],
+ "6713": [
+  [
+   "12/12/2026 00:49",
+   "situacao",
+   "Em Andamento",
+   "Fracassado"
+  ],
+  [
+   "12/12/2026 00:49",
+   "arquivo_novo",
+   "",
+   "NOTIFICAÇÃO_003.pdf",
+   "03e14542-4621-4de7-a9f5-76c6a80ad5fe"
+  ],
+  [
+   "12/12/2026 00:49",
+   "arquivo_novo",
+   "",
+   "RESULTADO_DA_LICITACAO.pdf",
+   "d326c881-6610-428d-bef4-9b59d0ac5281"
+  ]
+ ],
  "6720": [
   [
    "11/12/2026 00:58",
@@ -150,6 +172,28 @@
    "c389112d-ed41-40d7-889e-bd67bf55a15e"
   ]
  ],
+ "6731": [
+  [
+   "12/12/2026 00:49",
+   "situacao",
+   "Adjudicado",
+   "Homologado"
+  ],
+  [
+   "12/12/2026 00:49",
+   "arquivo_novo",
+   "",
+   "HOMOLOGACAO.pdf",
+   "307106c5-1455-4944-942c-7356e06fb9e6"
+  ],
+  [
+   "12/12/2026 00:49",
+   "arquivo_novo",
+   "",
+   "RESULTADO_DA_LICITACAO.pdf",
+   "d2a011ba-95a5-478a-9d80-712141252eda"
+  ]
+ ],
  "6732": [
   [
    "09/12/2026 22:10",
@@ -157,6 +201,15 @@
    "",
    "NOTIFICACAO_001.pdf",
    "211b13f1-1210-414a-8c3e-ec9ff9d562f1"
+  ]
+ ],
+ "6733": [
+  [
+   "12/12/2026 00:49",
+   "arquivo_novo",
+   "",
+   "NOTIFICACAO_001.pdf",
+   "11ffa1ad-fb21-415d-89cd-b285968f1e97"
   ]
  ],
  "6753": [
@@ -198,6 +251,21 @@
    "d9b2ec04-e00e-4690-9192-bfc8a94799a4"
   ]
  ],
+ "6776": [
+  [
+   "12/12/2026 00:49",
+   "situacao",
+   "Agendada",
+   "Em Andamento"
+  ],
+  [
+   "12/12/2026 00:49",
+   "arquivo_novo",
+   "",
+   "NOTIFICACAO_001.pdf",
+   "ba02d085-7b40-40f0-b56a-22e5ad6d26d7"
+  ]
+ ],
  "6785": [
   [
    "09/12/2026 22:10",
@@ -234,6 +302,33 @@
    "situacao",
    "Agendada",
    "Em Andamento"
+  ]
+ ],
+ "6796": [
+  [
+   "12/12/2026 00:49",
+   "arquivo_novo",
+   "",
+   "ERRATA_001.pdf",
+   "111b4efe-65fc-44dd-8a80-56dbe148c90f"
+  ]
+ ],
+ "6824": [
+  [
+   "12/12/2026 00:49",
+   "arquivo_trocado",
+   "EDITAL.pdf",
+   "EDITAL.pdf",
+   "29a8f437-e7f0-4c5a-adc4-3f722921382e",
+   "f8d1a10c-782f-4e67-9e33-c176a7d1142a"
+  ],
+  [
+   "12/12/2026 00:49",
+   "arquivo_trocado",
+   "AVISO_DE_LICITACAO.pdf",
+   "AVISO_DE_LICITACAO.pdf",
+   "c1b49262-d971-4b8c-92b2-0d2e8aae04ed",
+   "7baede04-fe86-4b18-b4d4-ab308ac8972d"
   ]
  ]
 }
