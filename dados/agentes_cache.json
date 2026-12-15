@@ -6955,6 +6955,16 @@
   "v": 3,
   "vn": 3
  },
+ "1cc99eb2-5369-4567-9586-de7d621ca5d3": {
+  "agente": "Thyago Monte Souza",
+  "assinado": "04/12/2026",
+  "data": "06/01/2027",
+  "hora": "10h30",
+  "motivo": "",
+  "numero_doc": "223/2026",
+  "tipo": "aviso",
+  "v": 3
+ },
  "1ccc71e8-4ab9-4507-b983-c2f6b3b69de2": {
   "agente": "",
   "assinado": "21/01/2022",
@@ -8924,6 +8934,16 @@
   "numero_doc": "696/2023",
   "tipo": "remarcacao",
   "v": 2
+ },
+ "24c845f3-9408-431b-b134-d5d5ecb38fd1": {
+  "agente": "Gabrielle Duarte Pires Cutrim",
+  "assinado": "09/12/2026",
+  "data": "07/01/2027",
+  "hora": "14h30",
+  "motivo": "",
+  "numero_doc": "225/2026",
+  "tipo": "aviso",
+  "v": 3
  },
  "24d81beb-08bd-4daf-af4c-ac07b7e042b2": {
   "agente": "",
@@ -17812,6 +17832,16 @@
   "numero_doc": "102/2026",
   "tipo": "aviso",
   "v": 2
+ },
+ "4b6e3b8b-04fa-4df4-872b-dc437b6b5e10": {
+  "agente": "Valeska Moreira Lindoso Bezerra",
+  "assinado": "14/12/2026",
+  "data": "",
+  "hora": "",
+  "motivo": "Alteração no descritivo dos itens 03 e 04 conforme manifestação do setor técnico demandante",
+  "numero_doc": "204/2026",
+  "tipo": "adiada_ud",
+  "v": 3
  },
  "4b6fdae7-c708-4757-867c-8e364dcfe234": {
   "agente": "",
@@ -31208,6 +31238,18 @@
   "tipo": "aviso",
   "v": 2
  },
+ "847c5282-1245-4e76-80ae-b8c3366ddf9f": {
+  "assinado": "14/12/2026",
+  "assunto": "RESULTADO DA ANÁLISE DOCUMENTAL DA PROPOSTA DE PREÇOS READEQUADA E DA APRESENTAÇÃO DO CORPO CLÍNICO",
+  "numero_doc": "196/2026",
+  "reab_data": "",
+  "reab_hora": "",
+  "reab_tipo": "mudanca",
+  "recurso": "",
+  "tipo": "notificacao",
+  "v": 3,
+  "vn": 3
+ },
  "84902b66-8977-49a0-8cde-d8fca76db09c": {
   "agente": "Gabrielle Duarte Pires Cutrim",
   "assinado": "21/10/2026",
@@ -36061,6 +36103,16 @@
   "numero_doc": "70/2025",
   "tipo": "adiamento",
   "v": 2
+ },
+ "9aae2ae3-a83f-49eb-b1ca-ec6a7408afab": {
+  "agente": "Gabrielle Duarte Pires Cutrim",
+  "assinado": "14/12/2026",
+  "data": "",
+  "hora": "",
+  "motivo": "Readequação das especificações técnicas",
+  "numero_doc": "187/2026",
+  "tipo": "adiada_ud",
+  "v": 3
  },
  "9ab73bea-8520-4bee-be46-d93c0843fa2a": {
   "agente": "Lauro César Costa",
@@ -43151,6 +43203,18 @@
   "numero_doc": "176/2026",
   "tipo": "adiamento",
   "v": 2
+ },
+ "ba295cb3-bd1d-45bd-98e4-09e74a3825ea": {
+  "assinado": "14/12/2026",
+  "assunto": "RESULTADO DA ANÁLISE DOCUMENTAL DA PROPOSTA DE PREÇOS READEQUADA E DA APRESENTAÇÃO DO CORPO CLÍNICO",
+  "numero_doc": "194/2026",
+  "reab_data": "",
+  "reab_hora": "",
+  "reab_tipo": "mudanca",
+  "recurso": "",
+  "tipo": "notificacao",
+  "v": 3,
+  "vn": 3
  },
  "ba5c347e-bf16-4a7c-a8de-6471f520d1c3": {
   "agente": "Lauro César Costa",
@@ -52790,6 +52854,16 @@
   "tipo": "aviso",
   "v": 2
  },
+ "e1b03d9d-caef-4da0-826b-1e5285529d9f": {
+  "agente": "Edynaira Fernandes Rocha de Oliveira Sousa",
+  "assinado": "09/12/2026",
+  "data": "08/01/2027",
+  "hora": "8h30",
+  "motivo": "",
+  "numero_doc": "224/2026",
+  "tipo": "aviso",
+  "v": 3
+ },
  "e1b308d1-3786-4c67-8dd9-3d857e92c620": {
   "assinado": "25/01/2023",
   "assunto": "Julgamento Impulgnacao.1",
@@ -58513,6 +58587,16 @@
   "tipo": "notificacao",
   "v": 3,
   "vn": 3
+ },
+ "f9af0cc1-9a96-42de-988e-9c4a43b7b213": {
+  "agente": "Rafael Costa Nascimento",
+  "assinado": "10/12/2026",
+  "data": "08/01/2027",
+  "hora": "10h30",
+  "motivo": "",
+  "numero_doc": "230/2026",
+  "tipo": "aviso",
+  "v": 3
  },
  "f9bd6aae-9606-4edd-8b9d-ad0805586b8f": {
   "assinado": "10/07/2025",
