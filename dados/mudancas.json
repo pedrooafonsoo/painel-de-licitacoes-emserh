@@ -132,6 +132,27 @@
    "58707076-a255-4a53-ac43-630448ea6040"
   ]
  ],
+ "6637": [
+  [
+   "15/12/2026 09:55",
+   "data",
+   "18/11/2026 14h30",
+   "14/01/2027 10h30"
+  ],
+  [
+   "15/12/2026 09:55",
+   "situacao",
+   "Adiado Até Ulterior Deliberação",
+   "Agendada"
+  ],
+  [
+   "15/12/2026 09:55",
+   "arquivo_novo",
+   "",
+   "AVISO_DE_REMARCACAO.2.pdf",
+   "8c3cd110-123e-4434-8b64-7781ce5b82d5"
+  ]
+ ],
  "6674": [
   [
    "09/12/2026 22:10",
@@ -148,6 +169,28 @@
    "",
    "NOTIFICACAO_004.pdf",
    "aead3c8e-90db-4013-acb4-73db58866c64"
+  ]
+ ],
+ "6696": [
+  [
+   "15/12/2026 09:55",
+   "situacao",
+   "Em Andamento",
+   "Homologado"
+  ],
+  [
+   "15/12/2026 09:55",
+   "arquivo_novo",
+   "",
+   "HOMOLOGACAO.pdf",
+   "8276d61b-c935-4f02-a3f0-58a071b586bb"
+  ],
+  [
+   "15/12/2026 09:55",
+   "arquivo_novo",
+   "",
+   "RESULTADO_DA_LICITACAO.pdf",
+   "1e9ef3cc-be15-4b29-81fc-bd9e19fb28ee"
   ]
  ],
  "6713": [
@@ -250,6 +293,12 @@
    "",
    "AVISO_DE_ADIAMENTO_U.D.2.pdf",
    "9aae2ae3-a83f-49eb-b1ca-ec6a7408afab"
+  ],
+  [
+   "15/12/2026 09:55",
+   "situacao",
+   "Agendada",
+   "Adiado Até Ulterior Deliberação"
   ]
  ],
  "6759": [
@@ -402,6 +451,21 @@
    "",
    "AVISO_DE_ADIAMENTO_U.D.pdf",
    "4b6e3b8b-04fa-4df4-872b-dc437b6b5e10"
+  ]
+ ],
+ "6819": [
+  [
+   "15/12/2026 09:55",
+   "data",
+   "16/12/2026 9h",
+   "29/12/2026 9h"
+  ],
+  [
+   "15/12/2026 09:55",
+   "arquivo_novo",
+   "",
+   "AVISO_DE_ADIAMENTO.pdf",
+   "42057d89-27c3-4d83-9bc5-59a66bdb2334"
   ]
  ],
  "6824": [
