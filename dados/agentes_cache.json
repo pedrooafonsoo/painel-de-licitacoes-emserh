@@ -14241,6 +14241,18 @@
   "tipo": "aviso",
   "v": 3
  },
+ "3c5500a5-327f-40ca-9e4e-3ba93647b6a7": {
+  "assinado": "16/12/2026",
+  "assunto": "Inabilitação da empresa arrematante por NÃO apresentar a documentação Corpo Clínico no prazo do item 12 do edital",
+  "numero_doc": "154/2026",
+  "reab_data": "18/12/2026",
+  "reab_hora": "10h30",
+  "reab_tipo": "reabertura",
+  "recurso": "",
+  "tipo": "notificacao",
+  "v": 3,
+  "vn": 3
+ },
  "3c5589a5-939a-4347-8b8b-ff95930fd02d": {
   "agente": "",
   "assinado": "04/05/2020",
