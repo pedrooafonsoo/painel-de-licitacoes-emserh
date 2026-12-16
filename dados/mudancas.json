@@ -80,6 +80,34 @@
    "ace09c24-26e5-4e80-92a6-87acc18024ea"
   ]
  ],
+ "6220": [
+  [
+   "16/12/2026 01:53",
+   "data",
+   "19/09/2025 9h",
+   "14/01/2027 16h30"
+  ],
+  [
+   "16/12/2026 01:53",
+   "situacao",
+   "Adiado Até Ulterior Deliberação",
+   "Agendada"
+  ],
+  [
+   "16/12/2026 01:53",
+   "arquivo_novo",
+   "",
+   "NOVO_EDITAL.pdf",
+   "d42ad22a-195c-4e05-b94d-c9921697c8f5"
+  ],
+  [
+   "16/12/2026 01:53",
+   "arquivo_novo",
+   "",
+   "AVISO_DE_REMARCACAO.pdf",
+   "8bd3c4b2-64d1-454c-8a53-8dc7e722724d"
+  ]
+ ],
  "6419": [
   [
    "09/12/2026 22:10",
@@ -93,6 +121,56 @@
    "",
    "AVISO_DE_ADIAMENTO_U.D.2.pdf",
    "7f2948cf-e033-4713-9b8d-e8a04a3d73e5"
+  ]
+ ],
+ "6434": [
+  [
+   "16/12/2026 01:53",
+   "data",
+   "26/05/2026 9h",
+   "15/01/2027 14h30"
+  ],
+  [
+   "16/12/2026 01:53",
+   "situacao",
+   "Adiado Até Ulterior Deliberação",
+   "Agendada"
+  ],
+  [
+   "16/12/2026 01:53",
+   "arquivo_novo",
+   "",
+   "NOVO_EDITAL.1.pdf",
+   "9fc60a65-7130-44ad-9826-ed5afb1419f0"
+  ],
+  [
+   "16/12/2026 01:53",
+   "arquivo_novo",
+   "",
+   "AVISO_DE_REMARCACAO.pdf",
+   "6209bf99-bf77-4bee-8a81-7b5c64a1e0fa"
+  ]
+ ],
+ "6473": [
+  [
+   "16/12/2026 01:53",
+   "situacao",
+   "Em Andamento",
+   "Revogado"
+  ],
+  [
+   "16/12/2026 01:53",
+   "arquivo_novo",
+   "",
+   "TERMO_REVOGACAO.pdf",
+   "e3bea1d7-e96b-417a-b247-06c6a32c8952"
+  ],
+  [
+   "16/12/2026 01:53",
+   "arquivo_novo",
+   "",
+   "RESULTADO_DA_LICITACAO.pdf",
+   "9cc1f514-2978-45fe-88fb-c9821f2bb3f3"
   ]
  ],
  "6577": [
@@ -130,6 +208,13 @@
    "",
    "AVISO_DE_ADIAMENTO_U.D.pdf",
    "58707076-a255-4a53-ac43-630448ea6040"
+  ],
+  [
+   "16/12/2026 01:53",
+   "arquivo_removido",
+   "AVISO_DE_REMARCACAO.2.pdf",
+   "",
+   "44ef278d-6ecb-4bef-b44e-34e3d74b0537"
   ]
  ],
  "6637": [
@@ -171,6 +256,28 @@
    "aead3c8e-90db-4013-acb4-73db58866c64"
   ]
  ],
+ "6685": [
+  [
+   "16/12/2026 01:53",
+   "situacao",
+   "Adjudicado",
+   "Homologado"
+  ],
+  [
+   "16/12/2026 01:53",
+   "arquivo_novo",
+   "",
+   "HOMOLOGACAO.pdf",
+   "961a292f-b56e-46bf-9a14-3c8440b4d34a"
+  ],
+  [
+   "16/12/2026 01:53",
+   "arquivo_novo",
+   "",
+   "RESULTADO_DA_LICITACAO.pdf",
+   "1bc741a0-85f7-4bbd-8c7f-9941c1ae8bd3"
+  ]
+ ],
  "6696": [
   [
    "15/12/2026 09:55",
@@ -191,6 +298,21 @@
    "",
    "RESULTADO_DA_LICITACAO.pdf",
    "1e9ef3cc-be15-4b29-81fc-bd9e19fb28ee"
+  ]
+ ],
+ "6709": [
+  [
+   "16/12/2026 01:53",
+   "situacao",
+   "Em Andamento",
+   "Adjudicado"
+  ],
+  [
+   "16/12/2026 01:53",
+   "arquivo_novo",
+   "",
+   "NOTIFICACAO_003.pdf",
+   "b4c207eb-d4b2-4906-ba8b-018e82a28fe0"
   ]
  ],
  "6713": [
@@ -376,6 +498,21 @@
    "ba02d085-7b40-40f0-b56a-22e5ad6d26d7"
   ]
  ],
+ "6781": [
+  [
+   "16/12/2026 01:53",
+   "situacao",
+   "Em Andamento",
+   "Adjudicado"
+  ],
+  [
+   "16/12/2026 01:53",
+   "arquivo_novo",
+   "",
+   "NOTIFICACAO_001.pdf",
+   "d5b6f890-32a6-4b82-a435-86e01b634dc8"
+  ]
+ ],
  "6785": [
   [
    "09/12/2026 22:10",
@@ -438,6 +575,14 @@
    "b059f114-5320-403b-bebe-e3aae4fdd923"
   ]
  ],
+ "6806": [
+  [
+   "16/12/2026 01:53",
+   "situacao",
+   "Agendada",
+   "Em Andamento"
+  ]
+ ],
  "6812": [
   [
    "15/12/2026 05:05",
@@ -466,6 +611,20 @@
    "",
    "AVISO_DE_ADIAMENTO.pdf",
    "42057d89-27c3-4d83-9bc5-59a66bdb2334"
+  ],
+  [
+   "16/12/2026 01:53",
+   "arquivo_novo",
+   "",
+   "JULGAMENTO_IMPUGNACAO.1 .pdf",
+   "3acb6f8d-f6a2-4035-ba5a-040fc2c1eead"
+  ],
+  [
+   "16/12/2026 01:53",
+   "arquivo_novo",
+   "",
+   "ERRATA_001.pdf",
+   "75d166ce-c1e7-4cd8-a227-c3e93ac3c11f"
   ]
  ],
  "6824": [

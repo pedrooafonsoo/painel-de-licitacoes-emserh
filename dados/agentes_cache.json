@@ -13871,6 +13871,18 @@
   "tipo": "aviso",
   "v": 2
  },
+ "3acb6f8d-f6a2-4035-ba5a-040fc2c1eead": {
+  "assinado": "15/12/2026",
+  "assunto": "Julgamento Impugnacao.1",
+  "numero_doc": "",
+  "reab_data": "",
+  "reab_hora": "",
+  "reab_tipo": "reabertura",
+  "recurso": "",
+  "tipo": "notificacao",
+  "v": 3,
+  "vn": 3
+ },
  "3aee3525-2c5c-4177-8db2-11040ec691d5": {
   "agente": "Gilson de Holanda Lopes Júnior",
   "assinado": "",
@@ -23190,6 +23202,16 @@
   "numero_doc": "165/2026",
   "tipo": "aviso",
   "v": 2
+ },
+ "6209bf99-bf77-4bee-8a81-7b5c64a1e0fa": {
+  "agente": "Edynaira Fernandes Rocha de Oliveira Sousa",
+  "assinado": "15/12/2026",
+  "data": "15/01/2027",
+  "hora": "14h30",
+  "motivo": "",
+  "numero_doc": "42/2026",
+  "tipo": "remarcacao",
+  "v": 3
  },
  "620cb966-0d7e-4b2e-832a-2dfbdf34c168": {
   "agente": "Igor Manoel Sousa rocha",
@@ -32840,6 +32862,16 @@
   "tipo": "aviso",
   "v": 3
  },
+ "8bd3c4b2-64d1-454c-8a53-8dc7e722724d": {
+  "agente": "Valeska Moreira Lindoso Bezerra",
+  "assinado": "15/12/2026",
+  "data": "14/01/2027",
+  "hora": "16h30",
+  "motivo": "",
+  "numero_doc": "203/2025",
+  "tipo": "remarcacao",
+  "v": 3
+ },
  "8bd4a8f4-508c-4511-983a-7dd1b336806b": {
   "agente": "",
   "assinado": "17/06/2022",
@@ -38038,6 +38070,16 @@
   "v": 3,
   "vn": 3
  },
+ "a317ce50-e93f-4d27-93e7-de27d752b9bf": {
+  "agente": "Fernando Wlysses Filgueira da Conceição",
+  "assinado": "10/12/2026",
+  "data": "29/12/2026",
+  "hora": "9h",
+  "motivo": "",
+  "numero_doc": "212/2026",
+  "tipo": "aviso",
+  "v": 3
+ },
  "a31a040e-8e21-4fe6-a274-0502188938b1": {
   "agente": "",
   "assinado": "16/05/2019",
@@ -42023,6 +42065,18 @@
   "numero_doc": "141/2024",
   "tipo": "aviso",
   "v": 2
+ },
+ "b4c207eb-d4b2-4906-ba8b-018e82a28fe0": {
+  "assinado": "15/12/2026",
+  "assunto": "Resultado da Análise Documental da Proposta de Preços Readequada e da Apresentação do Corpo Clínico",
+  "numero_doc": "159/2026",
+  "reab_data": "",
+  "reab_hora": "",
+  "reab_tipo": "mudanca",
+  "recurso": "",
+  "tipo": "notificacao",
+  "v": 3,
+  "vn": 3
  },
  "b4ccd30c-9423-4e8f-ad61-2fd199bac0dd": {
   "assinado": "08/08/2024",
@@ -49957,6 +50011,18 @@
   "numero_doc": "",
   "tipo": "aviso",
   "v": 3
+ },
+ "d5b6f890-32a6-4b82-a435-86e01b634dc8": {
+  "assinado": "15/12/2026",
+  "assunto": "Resultado da análise documental da proposta de preços readequada e da apresentação do corpo clínico",
+  "numero_doc": "201/2026",
+  "reab_data": "",
+  "reab_hora": "",
+  "reab_tipo": "mudanca",
+  "recurso": "",
+  "tipo": "notificacao",
+  "v": 3,
+  "vn": 3
  },
  "d5b9371d-503b-4244-8eeb-98f1847bb9ae": {
   "agente": "Francisco Assis do Amaral Neto",
