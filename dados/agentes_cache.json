@@ -847,6 +847,16 @@
   "tipo": "aviso",
   "v": 2
  },
+ "0318db86-1484-4c1a-aa02-7f5eac14afdd": {
+  "agente": "Fernando Wlysses Filgueira da Conceição",
+  "assinado": "11/12/2026",
+  "data": "12/01/2027",
+  "hora": "10h30",
+  "motivo": "",
+  "numero_doc": "229/2026",
+  "tipo": "aviso",
+  "v": 3
+ },
  "0319cec6-b078-4b89-aa5e-b06297edf1fb": {
   "assinado": "16/07/2026",
   "assunto": "Resultado da Análise Documental da Proposta de Preços Readequada e da Apresentação do Corpo Clínico",
@@ -13428,6 +13438,18 @@
   "numero_doc": "55/2021",
   "tipo": "aviso",
   "v": 2
+ },
+ "395d5dd4-6a80-4ed7-80b3-ceb4af7386ac": {
+  "assinado": "16/12/2026",
+  "assunto": "DESCONSIDERAÇÃO DA NOTIFICAÇÃO Nº 002 E DO AVISO DE REMARCAÇÃO",
+  "numero_doc": "110/2026",
+  "reab_data": "",
+  "reab_hora": "",
+  "reab_tipo": "reabertura",
+  "recurso": "",
+  "tipo": "notificacao",
+  "v": 3,
+  "vn": 3
  },
  "39772b56-ec7d-4952-8307-933c0fb094a5": {
   "agente": "Francisco Assis do Amaral Neto",
@@ -32070,6 +32092,16 @@
   "v": 3,
   "vn": 3
  },
+ "8806e3e1-aa98-4053-b2f8-0ecec114cd76": {
+  "agente": "Francimara Marques Leite",
+  "assinado": "14/12/2026",
+  "data": "13/01/2027",
+  "hora": "14h30",
+  "motivo": "",
+  "numero_doc": "234/2026",
+  "tipo": "aviso",
+  "v": 3
+ },
  "880888da-2401-418e-b8f5-6175b782c5d7": {
   "agente": "Márcia Joyce Oliveira Bizerra",
   "assinado": "29/01/2026",
@@ -36316,6 +36348,18 @@
   "reab_hora": "",
   "reab_tipo": "reabertura",
   "recurso": "julgado",
+  "tipo": "notificacao",
+  "v": 3,
+  "vn": 3
+ },
+ "9b9cfbb1-d97c-4ade-b509-f9f86ab0730f": {
+  "assinado": "16/12/2026",
+  "assunto": "Resultado da Análise Documental da Proposta de Preços Readequada e da Apresentação do Corpo Clínico",
+  "numero_doc": "199/2026",
+  "reab_data": "",
+  "reab_hora": "",
+  "reab_tipo": "mudanca",
+  "recurso": "",
   "tipo": "notificacao",
   "v": 3,
   "vn": 3
@@ -41142,6 +41186,16 @@
   "v": 3,
   "vn": 3
  },
+ "b145fafd-036a-416e-992f-5167121fa2f0": {
+  "agente": "Fernando Wlysses Filgueira da Conceição",
+  "assinado": "11/12/2026",
+  "data": "12/01/2027",
+  "hora": "8h30",
+  "motivo": "",
+  "numero_doc": "228/2026",
+  "tipo": "aviso",
+  "v": 3
+ },
  "b1470ee1-f5b4-4e2f-b566-eb0346a97249": {
   "agente": "Francisco Assis do Amaral Neto",
   "assinado": "12/05/2020",
@@ -44116,6 +44170,16 @@
   "tipo": "aviso",
   "v": 2
  },
+ "bdcd102c-eca8-40e4-8a6a-666ae3fde537": {
+  "agente": "Valeska Moreira Lindoso Bezerra",
+  "assinado": "11/12/2026",
+  "data": "14/01/2027",
+  "hora": "8h30",
+  "motivo": "",
+  "numero_doc": "233/2026",
+  "tipo": "aviso",
+  "v": 3
+ },
  "bdd15d90-41da-42ef-ab9a-ef628c03843a": {
   "agente": "Lauro César Costa",
   "assinado": "16/01/2025",
@@ -46072,6 +46136,16 @@
   "motivo": "",
   "numero_doc": "",
   "tipo": "aviso",
+  "v": 3
+ },
+ "c56b203b-49d5-412a-b879-cb5ffaa9c6a9": {
+  "agente": "Edynaira Fernandes Rocha de Oliveira Sousa",
+  "assinado": "16/12/2026",
+  "data": "18/01/2027",
+  "hora": "8h30",
+  "motivo": "",
+  "numero_doc": "35/2026",
+  "tipo": "remarcacao",
   "v": 3
  },
  "c56d5a34-6d57-44ae-8a5f-b7295dc74f61": {
@@ -50255,6 +50329,18 @@
   "numero_doc": "21/2017",
   "tipo": "aviso",
   "v": 3
+ },
+ "d6b7927b-c6b1-47a0-8f32-4d84569ec475": {
+  "assinado": "16/12/2026",
+  "assunto": "Resultado da Análise Documental da Proposta de Preços Readequada e da Apresentação do Corpo Clínico",
+  "numero_doc": "109/2026",
+  "reab_data": "",
+  "reab_hora": "",
+  "reab_tipo": "mudanca",
+  "recurso": "",
+  "tipo": "notificacao",
+  "v": 3,
+  "vn": 3
  },
  "d6bbf3cd-e7b2-4af1-b455-31304edf8dfc": {
   "assinado": "03/11/2026",

@@ -121,6 +121,32 @@
    "",
    "AVISO_DE_ADIAMENTO_U.D.2.pdf",
    "7f2948cf-e033-4713-9b8d-e8a04a3d73e5"
+  ],
+  [
+   "16/12/2026 17:05",
+   "data",
+   "09/12/2026 16h30",
+   "18/01/2027 8h30"
+  ],
+  [
+   "16/12/2026 17:05",
+   "situacao",
+   "Adiado Até Ulterior Deliberação",
+   "Agendada"
+  ],
+  [
+   "16/12/2026 17:05",
+   "arquivo_novo",
+   "",
+   "NOVO_EDITAL.2.pdf",
+   "336354f6-dbfe-4255-8483-dae5d0ea2bfd"
+  ],
+  [
+   "16/12/2026 17:05",
+   "arquivo_novo",
+   "",
+   "AVISO_DE_REMARCACAO.2.pdf",
+   "c56b203b-49d5-412a-b879-cb5ffaa9c6a9"
   ]
  ],
  "6434": [
@@ -215,6 +241,22 @@
    "AVISO_DE_REMARCACAO.2.pdf",
    "",
    "44ef278d-6ecb-4bef-b44e-34e3d74b0537"
+  ],
+  [
+   "16/12/2026 17:05",
+   "arquivo_novo",
+   "",
+   "RETIFICACAO_DA_NOTIFICACAO.pdf",
+   "395d5dd4-6a80-4ed7-80b3-ceb4af7386ac"
+  ]
+ ],
+ "6607": [
+  [
+   "16/12/2026 17:05",
+   "arquivo_novo",
+   "",
+   "NOTIFICAÇÃO_002.pdf",
+   "d6b7927b-c6b1-47a0-8f32-4d84569ec475"
   ]
  ],
  "6637": [
@@ -399,6 +441,14 @@
    "11ffa1ad-fb21-415d-89cd-b285968f1e97"
   ]
  ],
+ "6744": [
+  [
+   "16/12/2026 17:05",
+   "situacao",
+   "Agendada",
+   "Em Andamento"
+  ]
+ ],
  "6753": [
   [
    "09/12/2026 22:10",
@@ -498,6 +548,21 @@
    "ba02d085-7b40-40f0-b56a-22e5ad6d26d7"
   ]
  ],
+ "6779": [
+  [
+   "16/12/2026 17:05",
+   "situacao",
+   "Agendada",
+   "Adjudicado"
+  ],
+  [
+   "16/12/2026 17:05",
+   "arquivo_novo",
+   "",
+   "NOTIFICACAO_001.pdf",
+   "9b9cfbb1-d97c-4ade-b509-f9f86ab0730f"
+  ]
+ ],
  "6781": [
   [
    "16/12/2026 01:53",
@@ -526,6 +591,14 @@
    "",
    "RESULTADO_DA_LICITACAO.pdf",
    "c0a99396-4466-45b4-af86-54169414d955"
+  ]
+ ],
+ "6786": [
+  [
+   "16/12/2026 17:05",
+   "situacao",
+   "Agendada",
+   "Em Andamento"
   ]
  ],
  "6794": [
@@ -661,6 +734,15 @@
    "AVISO_DE_LICITACAO.pdf",
    "01857faa-9851-4088-bb42-98cd4b0b654e",
    "1cc99eb2-5369-4567-9586-de7d621ca5d3"
+  ]
+ ],
+ "6829": [
+  [
+   "16/12/2026 17:05",
+   "arquivo_novo",
+   "",
+   "PUBLICAÇÃO NO DOE_MA.pdf",
+   "5559d0ee-b5ec-4c11-b1e9-762578a37fab"
   ]
  ]
 }
