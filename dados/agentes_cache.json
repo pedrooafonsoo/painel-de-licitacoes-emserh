@@ -22943,6 +22943,16 @@
   "tipo": "adiamento",
   "v": 2
  },
+ "60aa6b9a-f71c-4f37-9ebb-8a531e6fc0a8": {
+  "agente": "Fernando Wlysses Filgueira da Conceição",
+  "assinado": "14/12/2026",
+  "data": "12/01/2027",
+  "hora": "14h30",
+  "motivo": "",
+  "numero_doc": "231/2026",
+  "tipo": "aviso",
+  "v": 3
+ },
  "60bb69ee-f708-4a1b-8e21-da06a005ceb4": {
   "agente": "Vinicius Boueres Diogo Fontes",
   "assinado": "26/03/2024",
@@ -27334,6 +27344,18 @@
   "numero_doc": "193/2023",
   "tipo": "remarcacao",
   "v": 2
+ },
+ "73694c87-e354-45c8-8dd2-bd05a5b6b593": {
+  "assinado": "17/12/2026",
+  "assunto": "Convocação para apresentação da Proposta de Preços Readequada e da documentação referente ao Corpo Clínico",
+  "numero_doc": "215/2026",
+  "reab_data": "",
+  "reab_hora": "",
+  "reab_tipo": "mudanca",
+  "recurso": "",
+  "tipo": "notificacao",
+  "v": 3,
+  "vn": 3
  },
  "7372080c-99ca-4383-9f7f-de1803dd0cbd": {
   "agente": "Eduardo Henrique de Melo Santos",
