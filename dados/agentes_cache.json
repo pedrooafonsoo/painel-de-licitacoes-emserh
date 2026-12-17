@@ -3731,6 +3731,18 @@
   "tipo": "aviso",
   "v": 2
  },
+ "0eab54fe-d38c-4e12-982a-e7485e2fd987": {
+  "assinado": "17/12/2026",
+  "assunto": "INABILITAÇÃO DA EMPRESA ARREMATANTE POR NÃO APRESENTAR A DOCUMENTAÇÃO CORPO CLÍNICO NO PRAZO DO ITEM 12 DO EDITAL",
+  "numero_doc": "207/2026",
+  "reab_data": "18/12/2026",
+  "reab_hora": "14h30",
+  "reab_tipo": "reabertura",
+  "recurso": "",
+  "tipo": "notificacao",
+  "v": 3,
+  "vn": 3
+ },
  "0eaeee20-fa96-4cfe-93fb-bc035522cdd6": {
   "assinado": "18/11/2021",
   "assunto": "2163 Julgamento De Impugnacao Licitacaoeletronica 376 2021",
@@ -19024,6 +19036,16 @@
   "numero_doc": "181/2023",
   "tipo": "aviso",
   "v": 2
+ },
+ "5072d450-9a52-409b-89fb-d0e35940f80b": {
+  "agente": "Rafael Costa Nascimento",
+  "assinado": "15/12/2026",
+  "data": "14/01/2027",
+  "hora": "14h30",
+  "motivo": "",
+  "numero_doc": "137/2026",
+  "tipo": "remarcacao",
+  "v": 3
  },
  "5078cd6b-97ee-4f9c-8f69-d06abebb3b5d": {
   "agente": "Francisco Assis do Amaral Neto",
@@ -52356,6 +52378,18 @@
   "tipo": "aviso",
   "v": 3
  },
+ "deebb968-a254-48a8-9194-40c0a3046819": {
+  "assinado": "17/12/2026",
+  "assunto": "APRESENTAÇÃO DO CORPO CLÍNICO",
+  "numero_doc": "206/2026",
+  "reab_data": "",
+  "reab_hora": "",
+  "reab_tipo": "mudanca",
+  "recurso": "",
+  "tipo": "notificacao",
+  "v": 3,
+  "vn": 3
+ },
  "df02e447-23fc-4905-833e-f1441d4cc9dd": {
   "agente": "Osmália Roberta de Oliveira Borges",
   "assinado": "17/12/2020",
@@ -52995,6 +53029,18 @@
   "numero_doc": "75/2019",
   "tipo": "aviso",
   "v": 2
+ },
+ "e179014c-c2c6-4cab-9f51-0c512845af65": {
+  "assinado": "17/12/2026",
+  "assunto": "Julgamento de Recurso e Apresentação do Corpo Clínico",
+  "numero_doc": "168/2026",
+  "reab_data": "",
+  "reab_hora": "",
+  "reab_tipo": "mudanca",
+  "recurso": "julgado",
+  "tipo": "notificacao",
+  "v": 3,
+  "vn": 3
  },
  "e17ea227-d8be-4fa2-8c30-65caf46b3f07": {
   "agente": "Igor Manoel Sousa Rocha",
@@ -56693,6 +56739,16 @@
   "tipo": "notificacao",
   "v": 3,
   "vn": 3
+ },
+ "f086c67f-e6d8-4353-9177-a5547c28fd7f": {
+  "agente": "Lucas Mateus Almeida Pereira",
+  "assinado": "14/12/2026",
+  "data": "13/01/2027",
+  "hora": "8h30",
+  "motivo": "",
+  "numero_doc": "232/2026",
+  "tipo": "aviso",
+  "v": 3
  },
  "f08d030c-400a-4178-ad07-8c8e144f5bb3": {
   "agente": "Thyago Monte Souza",
