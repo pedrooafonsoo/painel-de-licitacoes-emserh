@@ -31584,6 +31584,18 @@
   "tipo": "aviso",
   "v": 2
  },
+ "85491c65-fcb4-4a74-8ecf-81dd165e4b6d": {
+  "assinado": "18/12/2026",
+  "assunto": "AVISO DOS PRAZOS RECURSAIS",
+  "numero_doc": "154/2026",
+  "reab_data": "",
+  "reab_hora": "",
+  "reab_tipo": "mudanca",
+  "recurso": "aberto",
+  "tipo": "notificacao",
+  "v": 3,
+  "vn": 3
+ },
  "854ce948-dcf9-4928-a4ec-20c8b0b9105d": {
   "agente": "",
   "assinado": "",
@@ -34871,6 +34883,18 @@
   "numero_doc": "40/2019",
   "tipo": "aviso",
   "v": 3
+ },
+ "945be221-e1aa-4c7b-9b84-854f573a8db9": {
+  "assinado": "18/12/2026",
+  "assunto": "",
+  "numero_doc": "124/2026",
+  "reab_data": "",
+  "reab_hora": "",
+  "reab_tipo": "mudanca",
+  "recurso": "",
+  "tipo": "notificacao",
+  "v": 3,
+  "vn": 3
  },
  "945e95ac-1a7f-4161-8d54-b01c385db95e": {
   "agente": "Rafael Costa Nascimento",
@@ -46803,6 +46827,16 @@
   "tipo": "notificacao",
   "v": 3,
   "vn": 3
+ },
+ "c756456c-2719-42bd-a062-abb7ac617ab8": {
+  "agente": "Valeska Moreira Lindoso Bezerra",
+  "assinado": "18/12/2026",
+  "data": "05/01/2027",
+  "hora": "9h",
+  "motivo": "",
+  "numero_doc": "124/2026",
+  "tipo": "remarcacao",
+  "v": 3
  },
  "c7572e42-1836-4a04-8c7a-31bf0d00e07e": {
   "agente": "Gabrielle Duarte Pires Cutrim",

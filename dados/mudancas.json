@@ -279,6 +279,20 @@
    "",
    "TERMO_DE_REVOGACAO_PARCIAL.1.pdf",
    "d97708eb-3d58-42b4-a0de-b1e9d63e0aa0"
+  ],
+  [
+   "18/12/2026 17:42",
+   "arquivo_novo",
+   "",
+   "AVISO_DE_REMARCACAO.pdf",
+   "c756456c-2719-42bd-a062-abb7ac617ab8"
+  ],
+  [
+   "18/12/2026 17:42",
+   "arquivo_novo",
+   "",
+   "NOTIFICAÇÃO_002.pdf",
+   "945be221-e1aa-4c7b-9b84-854f573a8db9"
   ]
  ],
  "6607": [
@@ -436,6 +450,19 @@
    "",
    "NOTIFICACAO_001.pdf",
    "3c5500a5-327f-40ca-9e4e-3ba93647b6a7"
+  ],
+  [
+   "18/12/2026 17:42",
+   "situacao",
+   "Em Andamento",
+   "Fracassado"
+  ],
+  [
+   "18/12/2026 17:42",
+   "arquivo_novo",
+   "",
+   "NOTIFICACAO_002.pdf",
+   "85491c65-fcb4-4a74-8ecf-81dd165e4b6d"
   ]
  ],
  "6709": [
@@ -637,6 +664,26 @@
    "",
    "NOTIFICACAO_004.pdf",
    "ba295cb3-bd1d-45bd-98e4-09e74a3825ea"
+  ],
+  [
+   "18/12/2026 17:42",
+   "situacao",
+   "Adjudicado",
+   "Homologado"
+  ],
+  [
+   "18/12/2026 17:42",
+   "arquivo_novo",
+   "",
+   "RESULTADO_DA_LICITACAO.pdf",
+   "c786b4ae-a053-4085-a8cf-f640f4024a4f"
+  ],
+  [
+   "18/12/2026 17:42",
+   "arquivo_novo",
+   "",
+   "TERMO_HOMOLOGACAO.pdf",
+   "22742441-d146-495d-8146-593e217f68c5"
   ]
  ],
  "6766": [
