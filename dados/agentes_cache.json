@@ -28517,6 +28517,16 @@
   "v": 3,
   "vn": 3
  },
+ "789ef609-4fec-43c3-ba98-26869da9b313": {
+  "agente": "Edynaira Fernandes Rocha de Oliveira Sousa",
+  "assinado": "16/12/2026",
+  "data": "15/01/2027",
+  "hora": "8h30",
+  "motivo": "",
+  "numero_doc": "235/2026",
+  "tipo": "aviso",
+  "v": 3
+ },
  "789f3ef5-9939-4803-bd88-0ffe89ae2924": {
   "agente": "Francisco Assis do Amaral Neto",
   "assinado": "03/04/2019",
@@ -28526,6 +28536,16 @@
   "numero_doc": "24/2019",
   "tipo": "aviso",
   "v": 2
+ },
+ "78ac474b-323a-4e30-a047-07517f7955cc": {
+  "agente": "Rafael Costa Nascimento",
+  "assinado": "18/12/2026",
+  "data": "19/01/2027",
+  "hora": "8h30",
+  "motivo": "",
+  "numero_doc": "176/2025",
+  "tipo": "remarcacao",
+  "v": 3
  },
  "78af8329-3228-4d70-a566-344b539afc37": {
   "assinado": "10/10/2024",
@@ -54885,6 +54905,18 @@
   "numero_doc": "96/2026",
   "tipo": "remarcacao",
   "v": 2
+ },
+ "e8c4fcd6-5276-42dd-973e-449cccdea9ad": {
+  "assinado": "18/12/2026",
+  "assunto": "",
+  "numero_doc": "185/2026",
+  "reab_data": "",
+  "reab_hora": "",
+  "reab_tipo": "reabertura",
+  "recurso": "julgado",
+  "tipo": "notificacao",
+  "v": 3,
+  "vn": 3
  },
  "e8c71d36-a1d0-4c9b-9e5d-c66d1b9634f5": {
   "agente": "Lauro César Costa",
