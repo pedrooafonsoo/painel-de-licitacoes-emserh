@@ -17407,6 +17407,18 @@
   "v": 3,
   "vn": 3
  },
+ "49227420-2977-45e1-a6ba-71bc4ef8cecb": {
+  "assinado": "16/12/2026",
+  "assunto": "Inabilitação da empresa arrematante por NÃO apresentar a documentação Corpo Clínico no prazo do item 12 do edital",
+  "numero_doc": "158/2026",
+  "reab_data": "23/12/2026",
+  "reab_hora": "10h30",
+  "reab_tipo": "reabertura",
+  "recurso": "",
+  "tipo": "notificacao",
+  "v": 3,
+  "vn": 3
+ },
  "49381e17-09ca-4977-9274-377922694f09": {
   "agente": "Vinicius Boueres Diogo Fontes",
   "assinado": "09/04/2025",
@@ -39112,6 +39124,18 @@
   "tipo": "remarcacao",
   "v": 2
  },
+ "a712ebc2-6ffc-4008-8ee9-6c81c73b86e3": {
+  "assinado": "21/12/2026",
+  "assunto": "RESULTADO DA ANÁLISE DOCUMENTAL DA PROPOSTA DE PREÇOS READEQUADA E DA APRESENTAÇÃO DO CORPO CLÍNICO",
+  "numero_doc": "165/2026",
+  "reab_data": "",
+  "reab_hora": "",
+  "reab_tipo": "mudanca",
+  "recurso": "",
+  "tipo": "notificacao",
+  "v": 3,
+  "vn": 3
+ },
  "a734367f-924b-43dc-9621-be9b3f387d52": {
   "agente": "Vanessa Leite Maranhão",
   "assinado": "11/11/2025",
@@ -43483,6 +43507,16 @@
   "numero_doc": "130/2025",
   "tipo": "aviso",
   "v": 2
+ },
+ "ba713ca5-3c14-4a0a-80c3-510bf6ce6282": {
+  "agente": "Thyago Monte Souza",
+  "assinado": "21/12/2026",
+  "data": "",
+  "hora": "",
+  "motivo": "SOLICITAÇÃO DO SETOR DEMANDANTE",
+  "numero_doc": "216/2026",
+  "tipo": "adiada_ud",
+  "v": 3
  },
  "ba78a104-dcaa-46c7-9fad-40d3822db874": {
   "agente": "",
@@ -53581,6 +53615,18 @@
   "numero_doc": "239/2022",
   "tipo": "aviso",
   "v": 2
+ },
+ "e2d65a04-d68d-422f-9163-f0d4bdfe2bd1": {
+  "assinado": "21/12/2026",
+  "assunto": "Inabilitação da empresa arrematante por NÃO apresentar a documentação Corpo Clínico no prazo do item 12 do edital",
+  "numero_doc": "182/2026",
+  "reab_data": "23/12/2026",
+  "reab_hora": "14h30",
+  "reab_tipo": "reabertura",
+  "recurso": "",
+  "tipo": "notificacao",
+  "v": 3,
+  "vn": 3
  },
  "e2d913fe-6965-4af9-baff-0f45e2a02273": {
   "assinado": "21/07/2025",
