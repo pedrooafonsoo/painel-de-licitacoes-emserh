@@ -1873,6 +1873,18 @@
   "tipo": "aviso",
   "v": 2
  },
+ "07024a7a-d1c3-4bd9-b3c1-cdc2909c30fb": {
+  "assinado": "22/12/2026",
+  "assunto": "JULGAMENTO DE RECURSO E CONVOCAÇÃO DE CORPO CLÍNICO",
+  "numero_doc": "185/2026",
+  "reab_data": "",
+  "reab_hora": "",
+  "reab_tipo": "mudanca",
+  "recurso": "julgado",
+  "tipo": "notificacao",
+  "v": 3,
+  "vn": 3
+ },
  "071abd66-e635-425d-ad5e-103e81f50a27": {
   "assinado": "22/04/2025",
   "assunto": "",
@@ -7588,6 +7600,18 @@
   "numero_doc": "27/2018",
   "tipo": "aviso",
   "v": 3
+ },
+ "1f389cf5-11a6-4b8e-a0e1-d1143fd1a2cc": {
+  "assinado": "22/12/2026",
+  "assunto": "JULGAMENTO DE RECURSO",
+  "numero_doc": "190/2026",
+  "reab_data": "",
+  "reab_hora": "",
+  "reab_tipo": "mudanca",
+  "recurso": "julgado",
+  "tipo": "notificacao",
+  "v": 3,
+  "vn": 3
  },
  "1f88e0ec-99bc-42cd-9853-2a161055ac88": {
   "agente": "Thyago Monte Souza",
