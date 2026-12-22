@@ -1077,6 +1077,16 @@
   "v": 3,
   "vn": 3
  },
+ "03e2ec01-63c5-4fbe-a828-f5065182782f": {
+  "agente": "Rafael Costa Nascimento",
+  "assinado": "17/12/2026",
+  "data": "18/01/2027",
+  "hora": "14h30",
+  "motivo": "",
+  "numero_doc": "63/2026",
+  "tipo": "remarcacao",
+  "v": 3
+ },
  "03e54390-df99-43c7-b057-a02c8160780a": {
   "agente": "Edynaira Fernandes Rocha de Oliveira Sousa",
   "assinado": "18/05/2026",
@@ -3124,6 +3134,16 @@
   "numero_doc": "202/2026",
   "tipo": "aviso",
   "v": 2
+ },
+ "0b7c437f-3a68-4a94-b265-9f7893dd4dcf": {
+  "agente": "Gabrielle Duarte Pires Cutrim",
+  "assinado": "22/12/2026",
+  "data": "20/01/2027",
+  "hora": "9h",
+  "motivo": "Reanálise das propostas",
+  "numero_doc": "203/2026",
+  "tipo": "adiamento",
+  "v": 3
  },
  "0b8f0b02-b393-4b30-af33-21d8d4b2a07d": {
   "assinado": "15/10/2018",
@@ -14502,6 +14522,18 @@
   "numero_doc": "73/2022",
   "tipo": "aviso",
   "v": 3
+ },
+ "3d91e1fe-36e5-4c71-8c1f-9d17e7c49248": {
+  "assinado": "22/12/2026",
+  "assunto": "Julgamento Impugnacao.2",
+  "numero_doc": "",
+  "reab_data": "29/12/2026",
+  "reab_hora": "",
+  "reab_tipo": "reabertura",
+  "recurso": "julgado",
+  "tipo": "notificacao",
+  "v": 3,
+  "vn": 3
  },
  "3dafda48-c30b-463f-9a1b-ae944914904c": {
   "agente": "",
@@ -49981,6 +50013,16 @@
   "numero_doc": "181/2025",
   "tipo": "aviso",
   "v": 2
+ },
+ "d4b7249d-2daf-446c-9b55-a89d3ca7fa59": {
+  "agente": "Fernando Wlysses Filgueira da Conceição",
+  "assinado": "17/12/2026",
+  "data": "15/01/2027",
+  "hora": "10h30",
+  "motivo": "",
+  "numero_doc": "236/2026",
+  "tipo": "aviso",
+  "v": 3
  },
  "d4c51215-db5a-4ff9-bb4b-0e1309f20040": {
   "agente": "",

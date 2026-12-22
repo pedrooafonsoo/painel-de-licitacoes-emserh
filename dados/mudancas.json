@@ -130,6 +130,15 @@
    "8bd3c4b2-64d1-454c-8a53-8dc7e722724d"
   ]
  ],
+ "6391": [
+  [
+   "22/12/2026 14:45",
+   "arquivo_novo",
+   "",
+   "NOVO_RESULTADO_LICITACAO.1.pdf",
+   "56bad844-624a-454e-8220-efa9cb41c8fd"
+  ]
+ ],
  "6419": [
   [
    "09/12/2026 22:10",
@@ -219,6 +228,28 @@
    "",
    "RESULTADO_DA_LICITACAO.pdf",
    "9cc1f514-2978-45fe-88fb-c9821f2bb3f3"
+  ]
+ ],
+ "6474": [
+  [
+   "22/12/2026 14:45",
+   "situacao",
+   "Adiado Até Ulterior Deliberação",
+   "Agendada"
+  ],
+  [
+   "22/12/2026 14:45",
+   "arquivo_novo",
+   "",
+   "AVISO_DE_REMARCACAO.pdf",
+   "03e2ec01-63c5-4fbe-a828-f5065182782f"
+  ],
+  [
+   "22/12/2026 14:45",
+   "arquivo_novo",
+   "",
+   "NOVO_EDITAL.pdf",
+   "ba896a8d-0adf-411c-bf8f-57da5fd74152"
   ]
  ],
  "6577": [
@@ -1028,6 +1059,15 @@
    "4b6e3b8b-04fa-4df4-872b-dc437b6b5e10"
   ]
  ],
+ "6813": [
+  [
+   "22/12/2026 14:45",
+   "arquivo_novo",
+   "",
+   "AVISO_DE_ADIAMENTO.pdf",
+   "0b7c437f-3a68-4a94-b265-9f7893dd4dcf"
+  ]
+ ],
  "6819": [
   [
    "15/12/2026 09:55",
@@ -1055,6 +1095,13 @@
    "",
    "ERRATA_001.pdf",
    "75d166ce-c1e7-4cd8-a227-c3e93ac3c11f"
+  ],
+  [
+   "22/12/2026 14:45",
+   "arquivo_novo",
+   "",
+   "JULGAMENTO_IMPUGNACAO.2.pdf",
+   "3d91e1fe-36e5-4c71-8c1f-9d17e7c49248"
   ]
  ],
  "6824": [
