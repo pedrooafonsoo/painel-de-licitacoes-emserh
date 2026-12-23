@@ -11843,6 +11843,16 @@
   "tipo": "reabertura",
   "v": 3
  },
+ "323e40cd-6074-48fd-9aee-1ecbe5326b12": {
+  "agente": "Edynaira Fernandes Rocha de Oliveira Sousa",
+  "assinado": "23/12/2026",
+  "data": "",
+  "hora": "",
+  "motivo": "Impugnação ao Edital não respondido em tempo hábil",
+  "numero_doc": "206/2026",
+  "tipo": "adiada_ud",
+  "v": 3
+ },
  "32462494-9fde-4fd6-86e3-5a5d780ba044": {
   "agente": "",
   "assinado": "05/08/2020",
@@ -37444,6 +37454,18 @@
   "v": 3,
   "vn": 3
  },
+ "9f900c5b-364c-4b9a-b66a-380444ebfb9c": {
+  "assinado": "23/12/2026",
+  "assunto": "",
+  "numero_doc": "217/2026",
+  "reab_data": "28/12/2026",
+  "reab_hora": "15h30",
+  "reab_tipo": "reabertura",
+  "recurso": "",
+  "tipo": "notificacao",
+  "v": 3,
+  "vn": 3
+ },
  "9f908cf3-4e76-4dd6-919c-c5f70c2a5efe": {
   "assinado": "14/05/2024",
   "assunto": "Aviso de Resultado de Julgamento de Recurso Administrativo",
@@ -40139,6 +40161,18 @@
   "numero_doc": "92/2021",
   "tipo": "aviso",
   "v": 2
+ },
+ "ab9f089a-90c4-495b-93ea-5a18ef459795": {
+  "assinado": "23/12/2026",
+  "assunto": "JULGAMENTO DE RECURSO",
+  "numero_doc": "177/2026",
+  "reab_data": "",
+  "reab_hora": "",
+  "reab_tipo": "mudanca",
+  "recurso": "julgado",
+  "tipo": "notificacao",
+  "v": 3,
+  "vn": 3
  },
  "abb3c41b-92fb-4fb1-b6ba-4c1f760eab07": {
   "agente": "",
@@ -51917,6 +51951,18 @@
   "numero_doc": "50/2026",
   "tipo": "aviso",
   "v": 2
+ },
+ "dba1b98d-b23f-4e47-9265-4edaad95814a": {
+  "assinado": "23/12/2026",
+  "assunto": "PEDIDO DE ESCLARECIMENTO INTEMPESTIVO",
+  "numero_doc": "217/2026",
+  "reab_data": "",
+  "reab_hora": "",
+  "reab_tipo": "mudanca",
+  "recurso": "",
+  "tipo": "notificacao",
+  "v": 3,
+  "vn": 3
  },
  "dbb22332-030c-4ef3-bf6e-27169801fb66": {
   "agente": "Márcia Joyce Oliveira Bizerra",

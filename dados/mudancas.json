@@ -435,6 +435,26 @@
    "",
    "NOTIFICAÇÃO_003.pdf",
    "cf4fe28c-2c7a-4baa-a1a1-c722103a8772"
+  ],
+  [
+   "23/12/2026 14:39",
+   "situacao",
+   "Em Andamento",
+   "Homologado"
+  ],
+  [
+   "23/12/2026 14:39",
+   "arquivo_novo",
+   "",
+   "HOMOLOGAÇÃO.pdf",
+   "f8a90b4a-01d9-43b6-9690-53b7a913e95d"
+  ],
+  [
+   "23/12/2026 14:39",
+   "arquivo_novo",
+   "",
+   "RESULTADO_DA_LICITACAO.pdf",
+   "7827b227-0b75-437f-97dc-ad005436541a"
   ]
  ],
  "6680": [
@@ -662,6 +682,21 @@
    "situacao",
    "Agendada",
    "Em Andamento"
+  ]
+ ],
+ "6747": [
+  [
+   "23/12/2026 14:39",
+   "objeto",
+   "SERVIÇOS MÉDICOS EM CLINICA MÉDICA PARA O HOSPITAL REGIONAL DE CARUTAPERA",
+   "SERVIÇOS MÉDICOS EM CLINICA MÉDICA PARA O HOSPITAL REGIONAL DE CARUTAPERA"
+  ],
+  [
+   "23/12/2026 14:39",
+   "arquivo_novo",
+   "",
+   "NOTIFICACAO_002.pdf",
+   "ab9f089a-90c4-495b-93ea-5a18ef459795"
   ]
  ],
  "6751": [
@@ -1088,6 +1123,37 @@
    "",
    "AVISO_DE_ADIAMENTO.pdf",
    "0b7c437f-3a68-4a94-b265-9f7893dd4dcf"
+  ]
+ ],
+ "6816": [
+  [
+   "23/12/2026 14:39",
+   "arquivo_novo",
+   "",
+   "NOTIFICACAO_001.pdf",
+   "dba1b98d-b23f-4e47-9265-4edaad95814a"
+  ],
+  [
+   "23/12/2026 14:39",
+   "arquivo_novo",
+   "",
+   "NOTIFICAÇÃO_002.pdf",
+   "9f900c5b-364c-4b9a-b66a-380444ebfb9c"
+  ]
+ ],
+ "6817": [
+  [
+   "23/12/2026 14:39",
+   "situacao",
+   "Agendada",
+   "Adiado Até Ulterior Deliberação"
+  ],
+  [
+   "23/12/2026 14:39",
+   "arquivo_novo",
+   "",
+   "AVISO_DE_ADIAMENTO_U.D.pdf",
+   "323e40cd-6074-48fd-9aee-1ecbe5326b12"
   ]
  ],
  "6819": [
