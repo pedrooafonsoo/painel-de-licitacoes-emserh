@@ -665,6 +665,26 @@
    "",
    "NOTIFICACAO_001.pdf",
    "211b13f1-1210-414a-8c3e-ec9ff9d562f1"
+  ],
+  [
+   "23/12/2026 18:26",
+   "situacao",
+   "Em Andamento",
+   "Homologado"
+  ],
+  [
+   "23/12/2026 18:26",
+   "arquivo_novo",
+   "",
+   "RESULTADO_DA_LICITACAO.pdf",
+   "d38373de-7a37-4765-85ec-16c4eb085db7"
+  ],
+  [
+   "23/12/2026 18:26",
+   "arquivo_novo",
+   "",
+   "TERMO_HOMOLOGACAO.pdf",
+   "4589b721-8fc4-4aa6-89ef-18bc17399870"
   ]
  ],
  "6733": [
@@ -939,6 +959,13 @@
    "",
    "NOTIFICACAO_001.pdf",
    "e2d65a04-d68d-422f-9163-f0d4bdfe2bd1"
+  ],
+  [
+   "23/12/2026 18:26",
+   "arquivo_novo",
+   "",
+   "NOTIFICACAO_002.pdf",
+   "fed40e24-d311-485e-93bf-c2bd85a4ae86"
   ]
  ],
  "6781": [
@@ -1069,6 +1096,21 @@
    "situacao",
    "Agendada",
    "Em Andamento"
+  ]
+ ],
+ "6807": [
+  [
+   "23/12/2026 18:26",
+   "situacao",
+   "Agendada",
+   "Fracassado"
+  ],
+  [
+   "23/12/2026 18:26",
+   "arquivo_novo",
+   "",
+   "RESULTADO_DA_LICITACAO.pdf",
+   "d887cee9-d83b-4dfb-bd7b-4d6168f0931f"
   ]
  ],
  "6808": [
