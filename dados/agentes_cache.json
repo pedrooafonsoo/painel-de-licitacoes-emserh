@@ -11873,6 +11873,18 @@
   "tipo": "aviso",
   "v": 3
  },
+ "324e6b6e-e271-4d28-9ea2-eb0ecd65f1d4": {
+  "assinado": "28/12/2026",
+  "assunto": "",
+  "numero_doc": "217/2026",
+  "reab_data": "28/12/2026",
+  "reab_hora": "15h30",
+  "reab_tipo": "reabertura",
+  "recurso": "",
+  "tipo": "notificacao",
+  "v": 3,
+  "vn": 3
+ },
  "32518fea-0879-43c1-af2e-0843c02541b4": {
   "assinado": "03/02/2026",
   "assunto": "",
@@ -18591,6 +18603,16 @@
   "tipo": "aviso",
   "v": 2
  },
+ "4df5f3d0-20e6-48bc-9c89-9a30da6858a0": {
+  "agente": "Valeska Moreira Lindoso Bezerra",
+  "assinado": "28/12/2026",
+  "data": "25/01/2027",
+  "hora": "10h30",
+  "motivo": "",
+  "numero_doc": "187/2026",
+  "tipo": "remarcacao",
+  "v": 3
+ },
  "4df7f309-cda2-458d-86ea-45f8ef726c3b": {
   "agente": "",
   "assinado": "21/06/2021",
@@ -24493,6 +24515,18 @@
   "tipo": "aviso",
   "v": 3
  },
+ "6678ebd6-5fa7-4354-b2bd-8e1072f28c88": {
+  "assinado": "28/12/2026",
+  "assunto": "",
+  "numero_doc": "218/2026",
+  "reab_data": "29/12/2026",
+  "reab_hora": "8h30",
+  "reab_tipo": "reabertura",
+  "recurso": "",
+  "tipo": "notificacao",
+  "v": 3,
+  "vn": 3
+ },
  "667c08d3-f7cf-4a64-9c0b-3a752f97eff3": {
   "assinado": "20/10/2023",
   "assunto": "Julgamento Impugnacao.2",
@@ -25358,6 +25392,18 @@
   "numero_doc": "",
   "tipo": "adiada_ud",
   "v": 2
+ },
+ "6a4820fa-f214-4e1a-b3f8-cc748b02d50b": {
+  "assinado": "28/12/2026",
+  "assunto": "JULGAMENTO DE RECURSO E CONVOCAÇÃO CORPO CLINICO",
+  "numero_doc": "181/2026",
+  "reab_data": "",
+  "reab_hora": "",
+  "reab_tipo": "mudanca",
+  "recurso": "julgado",
+  "tipo": "notificacao",
+  "v": 3,
+  "vn": 3
  },
  "6a4c7482-61e9-4acc-876a-b59965c79f1c": {
   "agente": "Maiane Rodrigues Corrêa Lobão",
@@ -33165,6 +33211,16 @@
   "numero_doc": "57/2020",
   "tipo": "aviso",
   "v": 2
+ },
+ "8c102552-e06f-477d-a4d1-f2c8f34ab41a": {
+  "agente": "Francimara Marques Leite",
+  "assinado": "28/12/2026",
+  "data": "",
+  "hora": "",
+  "motivo": "Pedido de esclarecimento não respondido em tempo hábil",
+  "numero_doc": "205/2026",
+  "tipo": "adiada_ud",
+  "v": 3
  },
  "8c2635e9-8b17-4576-85ec-721295b4cd87": {
   "assinado": "29/04/2022",

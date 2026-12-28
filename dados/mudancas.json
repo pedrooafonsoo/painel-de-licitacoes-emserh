@@ -598,6 +598,28 @@
    "d326c881-6610-428d-bef4-9b59d0ac5281"
   ]
  ],
+ "6715": [
+  [
+   "28/12/2026 18:14",
+   "situacao",
+   "Adjudicado",
+   "Homologado"
+  ],
+  [
+   "28/12/2026 18:14",
+   "arquivo_novo",
+   "",
+   "HOMOLOGACAO.pdf",
+   "b8ce1d2d-4fee-4d63-9576-08ecc69ff700"
+  ],
+  [
+   "28/12/2026 18:14",
+   "arquivo_novo",
+   "",
+   "RESULTADO_DA_LICITACAO.pdf",
+   "d6ad7beb-e0c5-4497-8fd1-684625d3bd32"
+  ]
+ ],
  "6720": [
   [
    "11/12/2026 00:58",
@@ -727,6 +749,21 @@
    "ab9f089a-90c4-495b-93ea-5a18ef459795"
   ]
  ],
+ "6749": [
+  [
+   "28/12/2026 18:14",
+   "situacao",
+   "Agendada",
+   "Em Andamento"
+  ],
+  [
+   "28/12/2026 18:14",
+   "arquivo_novo",
+   "",
+   "NOTIFICACAO_001.pdf",
+   "6a4820fa-f214-4e1a-b3f8-cc748b02d50b"
+  ]
+ ],
  "6751": [
   [
    "17/12/2026 13:59",
@@ -793,6 +830,32 @@
    "situacao",
    "Agendada",
    "Adiado Até Ulterior Deliberação"
+  ],
+  [
+   "28/12/2026 18:14",
+   "data",
+   "16/12/2026 14h30",
+   "25/01/2027 10h30"
+  ],
+  [
+   "28/12/2026 18:14",
+   "situacao",
+   "Adiado Até Ulterior Deliberação",
+   "Agendada"
+  ],
+  [
+   "28/12/2026 18:14",
+   "arquivo_novo",
+   "",
+   "EDITAL_NOVO.pdf",
+   "019d0278-a9dc-47de-af01-9cc81637e6cb"
+  ],
+  [
+   "28/12/2026 18:14",
+   "arquivo_novo",
+   "",
+   "AVISO_DE_REMARCACAO.pdf",
+   "4df5f3d0-20e6-48bc-9c89-9a30da6858a0"
   ]
  ],
  "6757": [
@@ -989,6 +1052,26 @@
    "",
    "NOTIFICACAO_001.pdf",
    "d5b6f890-32a6-4b82-a435-86e01b634dc8"
+  ],
+  [
+   "28/12/2026 18:14",
+   "situacao",
+   "Adjudicado",
+   "Homologado"
+  ],
+  [
+   "28/12/2026 18:14",
+   "arquivo_novo",
+   "",
+   "HOMOLOGACAO.pdf",
+   "a4d40e1f-dd73-4475-b650-0377466b5df7"
+  ],
+  [
+   "28/12/2026 18:14",
+   "arquivo_novo",
+   "",
+   "RESULTADO_DA_LICITACAO.pdf",
+   "c6b243f3-eda5-427c-bd2f-ddd3d10952ef"
   ]
  ],
  "6785": [
@@ -1173,6 +1256,27 @@
    "",
    "AVISO_DE_ADIAMENTO.pdf",
    "0b7c437f-3a68-4a94-b265-9f7893dd4dcf"
+  ],
+  [
+   "28/12/2026 18:14",
+   "data",
+   "22/12/2026 9h",
+   "20/01/2027 9h"
+  ]
+ ],
+ "6815": [
+  [
+   "28/12/2026 18:14",
+   "situacao",
+   "Agendada",
+   "Adiado Até Ulterior Deliberação"
+  ],
+  [
+   "28/12/2026 18:14",
+   "arquivo_novo",
+   "",
+   "AVISO_DE_ADIAMENTO_U.D.pdf",
+   "8c102552-e06f-477d-a4d1-f2c8f34ab41a"
   ]
  ],
  "6816": [
@@ -1189,6 +1293,19 @@
    "",
    "NOTIFICAÇÃO_002.pdf",
    "9f900c5b-364c-4b9a-b66a-380444ebfb9c"
+  ],
+  [
+   "28/12/2026 18:14",
+   "situacao",
+   "Agendada",
+   "Em Andamento"
+  ],
+  [
+   "28/12/2026 18:14",
+   "arquivo_novo",
+   "",
+   "NOTIFICACAO_003.pdf",
+   "324e6b6e-e271-4d28-9ea2-eb0ecd65f1d4"
   ]
  ],
  "6817": [
@@ -1204,6 +1321,15 @@
    "",
    "AVISO_DE_ADIAMENTO_U.D.pdf",
    "323e40cd-6074-48fd-9aee-1ecbe5326b12"
+  ]
+ ],
+ "6818": [
+  [
+   "28/12/2026 18:14",
+   "arquivo_novo",
+   "",
+   "NOTIFICAÇÃO_001.pdf",
+   "6678ebd6-5fa7-4354-b2bd-8e1072f28c88"
   ]
  ],
  "6819": [
