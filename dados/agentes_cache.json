@@ -33400,6 +33400,18 @@
   "tipo": "remarcacao",
   "v": 2
  },
+ "8d11081e-7fd5-4c8c-a7b0-d04e113685da": {
+  "assinado": "29/12/2026",
+  "assunto": "Resultado da Análise Documental da Proposta de Preços Readequada e da Apresentação do Corpo Clínico",
+  "numero_doc": "195/2026",
+  "reab_data": "",
+  "reab_hora": "",
+  "reab_tipo": "mudanca",
+  "recurso": "",
+  "tipo": "notificacao",
+  "v": 3,
+  "vn": 3
+ },
  "8d137cdc-5724-4744-a343-15463ae27ed2": {
   "agente": "Francisco Assis do Amaral Neto",
   "assinado": "19/10/2021",
@@ -44623,6 +44635,16 @@
   "numero_doc": "112/2025",
   "tipo": "adiada_ud",
   "v": 2
+ },
+ "be6ef30c-1eaf-41c1-adcc-62dfcaf41df7": {
+  "agente": "Fernando Wlysses Filgueira da Conceição",
+  "assinado": "29/12/2026",
+  "data": "",
+  "hora": "",
+  "motivo": "Solicitação do Setor Técnico",
+  "numero_doc": "219/2026",
+  "tipo": "adiada_ud",
+  "v": 3
  },
  "be81c5d6-c08b-4964-955c-9ea6b2a2de73": {
   "agente": "Lauro César Costa",
