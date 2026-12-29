@@ -333,6 +333,26 @@
    "",
    "NOTIFICAÇÃO_002.pdf",
    "d6b7927b-c6b1-47a0-8f32-4d84569ec475"
+  ],
+  [
+   "29/12/2026 15:59",
+   "situacao",
+   "Em Andamento",
+   "Homologado"
+  ],
+  [
+   "29/12/2026 15:59",
+   "arquivo_novo",
+   "",
+   "HOMOLOGACAO.pdf",
+   "fbb21f2c-e0ab-4dd9-a427-f06ac9e8794c"
+  ],
+  [
+   "29/12/2026 15:59",
+   "arquivo_novo",
+   "",
+   "RESULTADO_DA_LICITACAO.pdf",
+   "4576312b-6da0-461f-a463-26b4a5dbc1e2"
   ]
  ],
  "6632": [
@@ -412,6 +432,28 @@
    "",
    "AVISO_DE_REMARCACAO.pdf",
    "5072d450-9a52-409b-89fb-d0e35940f80b"
+  ]
+ ],
+ "6663": [
+  [
+   "29/12/2026 15:59",
+   "situacao",
+   "Adjudicado",
+   "Homologado"
+  ],
+  [
+   "29/12/2026 15:59",
+   "arquivo_novo",
+   "",
+   "HOMOLOGACAO.pdf",
+   "4fba124e-bee3-41a8-943d-bbcbbc82e847"
+  ],
+  [
+   "29/12/2026 15:59",
+   "arquivo_novo",
+   "",
+   "RESULTADO_DA_LICITACAO.pdf",
+   "9ffe1476-3591-49f0-9f4d-0f86f8d63303"
   ]
  ],
  "6665": [
