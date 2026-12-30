@@ -10349,6 +10349,18 @@
   "tipo": "aviso",
   "v": 3
  },
+ "2b119a00-0b4f-45db-8de4-d7db1537f51c": {
+  "assinado": "30/12/2026",
+  "assunto": "Inabilitação da empresa arrematante por NÃO apresentar a documentação Corpo Clínico no prazo do item 12 do edital",
+  "numero_doc": "191/2026",
+  "reab_data": "05/01/2027",
+  "reab_hora": "14h30",
+  "reab_tipo": "reabertura",
+  "recurso": "",
+  "tipo": "notificacao",
+  "v": 3,
+  "vn": 3
+ },
  "2b187dd5-3cf1-4002-a6e4-d9e522d4f4b6": {
   "agente": "Thyago Monte Souza",
   "assinado": "02/10/2023",
@@ -13890,6 +13902,18 @@
   "numero_doc": "144/2021",
   "tipo": "adiamento",
   "v": 2
+ },
+ "3a950b06-1a84-41dc-93d2-e9920ce43d68": {
+  "assinado": "30/12/2026",
+  "assunto": "Resultado da Análise Documental da Proposta de Preços Readequada e da Apresentação do Corpo Clínico",
+  "numero_doc": "202/2026",
+  "reab_data": "",
+  "reab_hora": "",
+  "reab_tipo": "mudanca",
+  "recurso": "",
+  "tipo": "notificacao",
+  "v": 3,
+  "vn": 3
  },
  "3a9813c6-80e1-4e57-96e5-13b5a204b802": {
   "agente": "Edynaira Fernandes Rocha de Oliveira Sousa",
